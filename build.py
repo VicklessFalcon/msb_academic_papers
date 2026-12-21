@@ -1,0 +1,46 @@
+"""Build the site: python build.py [source folder, default papers] [output folder, default .]
+Each paper is <source>/<slug>.md with a front matter block (title, date, modes, summary)
+and becomes <slug>.html. index.html lists every paper, newest first."""
+import html, pathlib, re, sys
+import markdown
+
+src = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "papers")
+out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else ".")
+CSS = (pathlib.Path(__file__).parent / "style.css").read_text(encoding="utf-8")
+esc = html.escape
+
+
+def page(title, summary, body):
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(summary)}">
+<style>
+{CSS}</style></head><body><main>
+{body}
+<footer>Fan-made research using data from the Project Rio community database. Not affiliated with Nintendo or Project Rio. Stats are defined in the <a href="https://vicklessfalcon.github.io/msb_stats_glossary/">stats glossary</a>.</footer>
+</main></body></html>
+"""
+
+
+papers = []
+for f in sorted(src.glob("*.md")):
+    _, meta, text = f.read_text(encoding="utf-8").split("---\n", 2)
+    m = dict(line.split(": ", 1) for line in meta.strip().splitlines())
+    body = markdown.markdown(text, extensions=["tables"])
+    body = re.sub(r"<table>.*?</table>", lambda t: f'<div class="scroll">{t[0]}</div>', body, flags=re.S)
+    head = (f'<p class="back"><a href="index.html">All papers</a></p><h1>{esc(m["title"])}</h1>'
+            f'<p class="meta">VicklessFalcon · {esc(m["date"])} · {esc(m["modes"])}</p>'
+            f'<section class="abstract"><h2>Summary</h2><p>{esc(m["summary"])}</p></section>')
+    (out / f"{f.stem}.html").write_text(page(m["title"], m["summary"], head + body), encoding="utf-8")
+    papers.append((m["date"], f.stem, m))
+
+papers.sort(key=lambda p: p[:2], reverse=True)
+items = "".join(f'<li><h2><a href="{s}.html">{esc(m["title"])}</a></h2><p class="meta">{esc(d)} · {esc(m["modes"])}</p>'
+                f'<p>{esc(m["summary"])}</p></li>' for d, s, m in papers)
+intro = "Research on how Mario Superstar Baseball works and how it is played, measured from Project Rio netplay games."
+(out / "index.html").write_text(page("Mario Superstar Baseball research papers", intro,
+    f"<h1>Mario Superstar Baseball research papers</h1><p>{intro}</p>"
+    + (f'<ul class="papers">{items}</ul>' if items else "<p>The first papers are on the way.</p>")), encoding="utf-8")
+print(f"{len(papers)} papers built")
