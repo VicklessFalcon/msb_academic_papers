@@ -26,12 +26,27 @@ def page(title, summary, body):
 """
 
 
+def margins(body):
+    """Show 'value ± margin' as 'value (±margin)'. In tables, a signed value no bigger than its margin is marked unclear."""
+    pair = r"([+−]?\d+(?:\.\d+)?%?) ± (\d+(?:\.\d+)?)"
+    num = lambda v: abs(float(v.strip("+−%")))
+
+    def cell(m):
+        signed = m[1][0] in "+−" or num(m[1]) == 0
+        cls = ' class="unclear"' if signed and num(m[1]) <= float(m[2]) else ""
+        return f'<td{cls}>{m[1]} <small>(±{m[2]})</small></td>'
+
+    body = re.sub(rf"<td>{pair}</td>", cell, body)
+    return re.sub(pair, r"\1 (±\2)", body)
+
+
 papers = []
 for f in sorted(src.glob("*.md")):
     _, meta, text = f.read_text(encoding="utf-8").split("---\n", 2)
     m = dict(line.split(": ", 1) for line in meta.strip().splitlines())
     body = markdown.markdown(text, extensions=["tables"])
     body = re.sub(r"<td>([^<]*;)", r'<td class="list">\1', body)
+    body = margins(body)
     body = re.sub(r"<table>.*?</table>", lambda t: f'<div class="scroll">{t[0]}</div>', body, flags=re.S)
     head = (f'<p class="back"><a href="index.html">All papers</a></p><h1>{esc(m["title"])}</h1>'
             f'<p class="meta">VicklessFalcon · {esc(m["date"])} · {esc(m["modes"])}</p>'

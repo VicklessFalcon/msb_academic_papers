@@ -20,6 +20,8 @@ th, td { padding: 7px 9px; text-align: left; font-variant-numeric: tabular-nums;
 th { border-bottom: 1px solid var(--ink); vertical-align: bottom; }
 td { white-space: nowrap; }
 td.list { white-space: normal; }
+td small { color: var(--muted); font-size: 12.5px; }
+td.unclear { color: var(--muted); font-style: italic; }
 tr + tr td { border-top: 1px solid var(--line); }
 .papers { list-style: none; padding: 0; }
 .papers li { border-top: 1px solid var(--line); padding: 18px 0; }
