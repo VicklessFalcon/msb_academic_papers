@@ -31,6 +31,7 @@ for f in sorted(src.glob("*.md")):
     _, meta, text = f.read_text(encoding="utf-8").split("---\n", 2)
     m = dict(line.split(": ", 1) for line in meta.strip().splitlines())
     body = markdown.markdown(text, extensions=["tables"])
+    body = re.sub(r"<td>([^<]*;)", r'<td class="list">\1', body)
     body = re.sub(r"<table>.*?</table>", lambda t: f'<div class="scroll">{t[0]}</div>', body, flags=re.S)
     head = (f'<p class="back"><a href="index.html">All papers</a></p><h1>{esc(m["title"])}</h1>'
             f'<p class="meta">VicklessFalcon · {esc(m["date"])} · {esc(m["modes"])}</p>'
