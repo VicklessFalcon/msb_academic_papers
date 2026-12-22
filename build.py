@@ -12,7 +12,7 @@ esc = html.escape
 
 COLORS = {"Red": "r", "Blue": "b", "Green": "g", "Yellow": "y", "Purple": "p", "Black": "bk", "Gray": "gy"}
 # One portrait stands in where a paper groups several colors or brothers together
-FACES = {"Magikoopa": "magikoopa-b", "Any Bro": "bro-h", "Bro": "bro-h", "Hammer Bro": "bro-h", "Fire Bro": "bro-f",
+FACES = {"Magikoopa": "magikoopa-b", "Any Bro": "bro-h", "Bro": "bro-h", "Noki": "noki-g", "Hammer Bro": "bro-h", "Fire Bro": "bro-f",
          "Boomerang Bro": "bro-b", "Dry Bones": "dry-bones-g", "Pianta": "pianta-r", "Bowser Jr": "bowser-jr"}
 KNOWN = {f.stem for f in (pathlib.Path(__file__).parent / "img").glob("*.png")}
 
@@ -26,13 +26,16 @@ def face(name):
 
 
 def portraits(body):
-    """Put a portrait in front of the character in a table cell, alone ('DK', 'Mario, captain') or in a list ('DK +0.18; Birdo +0.06')."""
+    """Put a portrait in front of the character in a table cell, alone ('DK', 'Mario, captain'), as a team ('DK, Yoshi') or in a list ('DK +0.18; Birdo +0.06')."""
     def cell(m):
         if ";" in m[2]:
             items = [re.fullmatch(r"\s*(.+?)( [+−]?[\d.]+)", x) for x in m[2].split(";")]
             if all(items) and all(face(i[1]) for i in items):
                 return m[1] + " ".join(f'<span class="who">{face(i[1])}{i[1]}{i[2]}</span>' for i in items) + "</td>"
-        return m[1] + face(m[2].split(",")[0]) + m[2] + "</td>"
+        parts = m[2].split(", ")
+        if len(parts) > 1 and all(face(n) for n in parts):
+            return m[1] + f'<span class="team">{"".join(face(n) for n in parts)}</span>{m[2]}</td>'
+        return m[1] + face(parts[0]) + m[2] + "</td>"
     return re.sub(r"(<td[^>]*>)([^<]+)</td>", cell, body)
 
 
