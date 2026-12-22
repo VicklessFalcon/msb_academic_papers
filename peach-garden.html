@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Peach Garden competitive?</title>
+<meta name="description" content="Yes. The better player wins at Peach Garden about as often as anywhere else, at every skill level and in all three modes. What changes is how the game is played. There are far fewer home runs, and power hitters lose much of their edge. Bowser drops from more than twice as valuable as any other hitter to level with Birdo and captain Mario. That also changes the draft, because Bowser is no longer the pick that decides it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #14171c); --ink: light-dark(#1b1b1b, #e8e6e1); --muted: light-dark(#5c5c5c, #a9a69f); --line: light-dark(#cfcfcf, #3a3f47); --panel: light-dark(#f3f3f1, #1e2229); --link: light-dark(#1f4e8c, #8db8ee);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; --cond: "Lalezar", "Arial Black", sans-serif; }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+main { max-width: 880px; margin: 0 auto; padding: 40px 20px 60px; }
+h1, h2, h3 { font-family: var(--cond); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(34px, 7vw, 50px); line-height: 1.05; margin: 0 0 8px; }
+h2 { font-size: 29px; line-height: 1.15; margin: 40px 0 8px; }
+h3 { font-size: 22px; line-height: 1.2; margin: 28px 0 6px; }
+a { color: var(--link); }
+.meta, .back, footer { color: var(--muted); font-size: 15px; }
+.abstract { background: var(--panel); padding: 16px 20px; margin: 24px 0; }
+.abstract h2 { margin: 0; font-size: 22px; }
+.abstract p { margin: 4px 0 0; }
+.scroll { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; border-block: 2px solid var(--ink); }
+th, td { padding: 7px 9px; text-align: left; font-variant-numeric: tabular-nums; }
+th { border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+th.top { border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+th.top, th[rowspan] { white-space: normal; }
+thead tr + tr th { font-weight: 400; color: var(--muted); font-size: 13.5px; padding-top: 3px; white-space: nowrap; }
+.g { border-left: 1px solid var(--line); padding-left: 10px; }
+td { white-space: nowrap; }
+td.list { white-space: normal; }
+td small { color: var(--muted); font-size: 12.5px; }
+td.unclear { background: light-dark(#fdf3d3, #3b331c); }
+tr + tr td { border-top: 1px solid var(--line); }
+.papers { list-style: none; padding: 0; }
+.papers li { border-top: 1px solid var(--line); padding: 18px 0; }
+.papers h2, .papers p { margin: 0 0 4px; }
+footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 14px; }
+.dumb { --off: light-dark(#eb6834, #d95926); --on: light-dark(#2a78d6, #3987e5); margin: 20px 0; font-size: 14px; line-height: 1.3; }
+.dumb figcaption { font-weight: 600; font-size: 16px; }
+.dumb p { margin: 0; }
+.dumb .key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 14px; }
+.dumb .key .on { margin-left: 12px; }
+.dumb .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 32px; }
+.dumb .pt { font-weight: 600; font-size: 16px; }
+.dumb .pg { color: var(--muted); margin: 10px 0 2px; }
+.dumb .dr { white-space: nowrap; display: grid; grid-template-columns: 112px 1fr; align-items: center; height: 30px; }
+.dumb .track { position: relative; height: 30px; margin: 0 38px 0 26px; }
+.dumb .track::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--line); }
+.dumb .bar { position: absolute; top: calc(50% - 1px); height: 3px; background: var(--muted); }
+.dumb .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--on); }
+.dumb .off { background: var(--off); }
+.dumb .track .dot { position: absolute; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--bg); }
+.dumb .track b { position: absolute; top: 50%; font-weight: 400; font-variant-numeric: tabular-nums; background: var(--bg); padding: 0 2px; }
+.dumb .track .l { transform: translate(calc(-100% - 9px), -50%); }
+.dumb .track .r { transform: translate(9px, -50%); }
+.c { display: inline-block; width: 27px; height: 27px; margin: -4px 7px -4px 0; vertical-align: middle; background: center / contain no-repeat; }
+.who { display: block; white-space: nowrap; line-height: 2; }
+.faces { margin: 0 0 10px; }
+.faces .c { width: 48px; height: 48px; margin: 0 6px 0 0; }
+.papers .faces .c { width: 34px; height: 34px; }
+.team { display: block; }
+.team .c { margin: 0 4px 0 0; }
+.spider, .spkey { --a: light-dark(#2a78d6, #3987e5); --b: light-dark(#6b6b6b, #a9a69f); --low: light-dark(#eb6834, #d95926); }
+.spider { margin: 0; }
+.spider svg { display: block; width: 100%; height: auto; }
+.spider .ring { fill: none; stroke: var(--line); stroke-width: .8; }
+.spider .a { fill: var(--a); fill-opacity: .2; stroke: var(--a); stroke-width: 2; stroke-linejoin: round; }
+.spider .b { fill: none; stroke: var(--b); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.spider.big .b { stroke: var(--low); stroke-width: 2; stroke-dasharray: none; fill: var(--low); fill-opacity: .12; }
+.spider .dot { fill: var(--a); stroke: var(--bg); stroke-width: 1; }
+.spider .hit { fill: transparent; }
+.spider text { fill: var(--ink); font: 12px var(--sans); }
+.spider .v { fill: var(--muted); font-weight: 600; }
+.spider.type { float: right; width: 354px; margin: -34px 0 8px 24px; }
+h3:has(+ .type), h2 { clear: both; }
+.spkey { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+.spkey i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--a); margin-right: 7px; vertical-align: middle; }
+.spkey .avg { border-top: 2px dashed var(--b); }
+.spkey .low { border-color: var(--low); }
+.spiders { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 24px; }
+.spider figcaption { font-weight: 600; text-align: center; }
+@media (max-width: 640px) { .spider.type { float: none; width: auto; max-width: 340px; margin: 0 auto; } }
+.c-birdo { background-image: url(img/birdo.png); }
+.c-boo { background-image: url(img/boo.png); }
+.c-bowser { background-image: url(img/bowser.png); }
+.c-bro-b { background-image: url(img/bro-b.png); }
+.c-bro-f { background-image: url(img/bro-f.png); }
+.c-bro-h { background-image: url(img/bro-h.png); }
+.c-dk { background-image: url(img/dk.png); }
+.c-dry-bones-g { background-image: url(img/dry-bones-g.png); }
+.c-king-boo { background-image: url(img/king-boo.png); }
+.c-luigi { background-image: url(img/luigi.png); }
+.c-magikoopa-b { background-image: url(img/magikoopa-b.png); }
+.c-mario { background-image: url(img/mario.png); }
+.c-noki-g { background-image: url(img/noki-g.png); }
+.c-paratroopa-g { background-image: url(img/paratroopa-g.png); }
+.c-petey { background-image: url(img/petey.png); }
+.c-pianta-r { background-image: url(img/pianta-r.png); }
+.c-toadsworth { background-image: url(img/toadsworth.png); }
+.c-wario { background-image: url(img/wario.png); }
+.c-yoshi { background-image: url(img/yoshi.png); }
+</style></head><body><main>
+<p class="back"><a href="index.html">All papers</a></p><p class="faces"><i class="c c-bowser"></i><i class="c c-birdo"></i><i class="c c-dk"></i><i class="c c-yoshi"></i></p><h1>Is Peach Garden competitive?</h1><p class="meta">VicklessFalcon · 2026-12-21 · Superstars Off, Superstars On, Big Balla</p><section class="abstract"><h2>Summary</h2><p>Yes. The better player wins at Peach Garden about as often as anywhere else, at every skill level and in all three modes. What changes is how the game is played. There are far fewer home runs, and power hitters lose much of their edge. Bowser drops from more than twice as valuable as any other hitter to level with Birdo and captain Mario. That also changes the draft, because Bowser is no longer the pick that decides it.</p></section><h2>The question</h2>
+<p>Peach Garden is the hardest park to hit a home run in, and the one people argue about most. Some players find it slow, and some want it banned. We wanted to know whether the better player still wins there, whether games are closer, and what the park does to the characters.</p>
+<h2>Data and method</h2>
+<p>We used ranked and tournament games from the Project Rio database, March 2023 to December 2026, on the six regular stadiums.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Games</th>
+<th>Peach Garden</th>
+<th>Other five stadiums</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Superstars Off</td>
+<td>3,283</td>
+<td>26,093</td>
+</tr>
+<tr>
+<td>Superstars On</td>
+<td>530</td>
+<td>4,229</td>
+</tr>
+<tr>
+<td>Big Balla</td>
+<td>366</td>
+<td>2,583</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Rating:</strong> one lifetime rating per player across all modes. The favorite is the player with the higher rating.</li>
+<li><strong>Hitting value:</strong> runs added per 100 plate appearances compared with the average hitter in the same park, adjusted for the batting and pitching players.</li>
+<li><strong>Top players:</strong> 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community. The "Top matchups" columns are games where both players are on that list: 5,014 in Superstars Off, 777 in Superstars On and 548 in Big Balla, with 441, 94 and 69 of them at Peach Garden.</li>
+</ul>
+<p>The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.</p>
+<h2>How the park plays</h2>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Per team, per 9 innings</th><th colspan="2" class="g top">Peach Garden</th><th colspan="2" class="g top">Other stadiums</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Runs, Superstars Off</td>
+<td class="g">7.6</td>
+<td>7.1</td>
+<td class="g">7.9 to 8.9</td>
+<td>7.8 to 9.0</td>
+</tr>
+<tr>
+<td>Runs, Superstars On</td>
+<td class="g">6.7</td>
+<td>7.1</td>
+<td class="g">7.3 to 10.5</td>
+<td>9.0 to 12.1</td>
+</tr>
+<tr>
+<td>Runs, Big Balla</td>
+<td class="g">4.7</td>
+<td>4.7</td>
+<td class="g">6.1 to 7.9</td>
+<td>6.2 to 8.6</td>
+</tr>
+<tr>
+<td>Home runs, Superstars Off</td>
+<td class="g">0.4</td>
+<td>0.5</td>
+<td class="g">1.4 to 2.1</td>
+<td>1.5 to 2.4</td>
+</tr>
+<tr>
+<td>Home runs, Superstars On</td>
+<td class="g">1.2</td>
+<td>1.7</td>
+<td class="g">1.6 to 4.5</td>
+<td>2.2 to 6.5</td>
+</tr>
+<tr>
+<td>Home runs, Big Balla</td>
+<td class="g">1.1</td>
+<td>1.4</td>
+<td class="g">1.4 to 3.7</td>
+<td>1.9 to 4.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>It isn't a dead park in Superstars Off. Batters hit .394 there, better than at Mario Stadium, Yoshi Park, DK Jungle or Wario Palace. The runs come from stringing hits together instead of from home runs. Walks and hit batters are also about half as common, probably because there is less reason to pitch around anyone.</p>
+<h2>Does the better player win?</h2>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">How often the favorite wins</th><th colspan="2" class="g top">Peach Garden</th><th colspan="2" class="g top">Other stadiums</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Superstars Off</td>
+<td class="g">77.4% <small>(±1.5)</small></td>
+<td>65.1% <small>(±4.5)</small></td>
+<td class="g">76.2%</td>
+<td>63.7%</td>
+</tr>
+<tr>
+<td>Superstars On</td>
+<td class="g">72.5% <small>(±3.9)</small></td>
+<td>55.3% <small>(±10.3)</small></td>
+<td class="g">74.7%</td>
+<td>66.9%</td>
+</tr>
+<tr>
+<td>Big Balla</td>
+<td class="g">71.0% <small>(±4.7)</small></td>
+<td>56.5% <small>(±12.0)</small></td>
+<td class="g">67.8%</td>
+<td>62.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Across all players, none of these gaps is bigger than its margin. In top matchups the favorite did win less often at Peach Garden in Superstars On, but that is 94 games and right at the edge of its margin. Superstars Off, with far more games, shows nothing like it. We also checked whether a rating lead of a given size is worth less there. In Superstars Off, a player rated 100 points higher wins 66% of the time at Peach Garden and 65% elsewhere.</p>
+<p>Superstars On is the one mode where a rating lead might count for a little less at Peach Garden, 61% to 63%, and that is right at the edge of what 530 games can show.</p>
+<h2>Skill level</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>How often the favorite wins, Superstars Off</th>
+<th>Peach Garden</th>
+<th>Other stadiums</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both players under 1500</td>
+<td>75.5% <small>(±2.7)</small></td>
+<td>74.1%</td>
+</tr>
+<tr>
+<td>One top player</td>
+<td>85.3% <small>(±2.1)</small></td>
+<td>84.3%</td>
+</tr>
+<tr>
+<td>Both top players</td>
+<td>65.1% <small>(±4.5)</small></td>
+<td>63.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Top players get no special advantage or disadvantage from the park.</strong> When two top players meet, the favorite wins about 65% of the time in either case. Adding Superstars On and Big Balla games between top players, it is 63% at Peach Garden and 64% elsewhere.</p>
+<h2>Are games closer?</h2>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2"></th><th colspan="2" class="g top">Peach Garden</th><th colspan="2" class="g top">Other stadiums</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>One-run games, Superstars Off</td>
+<td class="g">16.5%</td>
+<td>18.1% <small>(±3.7)</small></td>
+<td class="g">15.5%</td>
+<td>16.9%</td>
+</tr>
+<tr>
+<td>One-run games, Superstars On</td>
+<td class="g">23.4%</td>
+<td class="unclear">23.4% <small>(±8.7)</small></td>
+<td class="g">21.7%</td>
+<td>22.3%</td>
+</tr>
+<tr>
+<td>One-run games, Big Balla</td>
+<td class="g">31.4%</td>
+<td class="unclear">33.3% <small>(±11.3)</small></td>
+<td class="g">24.8%</td>
+<td>27.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Slightly in the first two modes and clearly in Big Balla, where so few runs score. Top matchups lean the same way, but none of those gaps is bigger than its margin.</p>
+<p>Coming back isn't clearly harder. In Superstars Off, a team that is two runs down at the start of the 4th wins 21% of the time at Peach Garden and 25% elsewhere, but a team that is one or three down does slightly better there. The two even out.</p>
+<h2>Who gains and who loses</h2>
+<p>Hitting value in Superstars Off, in runs per 100 plate appearances, from the biggest gain at Peach Garden to the biggest loss:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Character</th><th colspan="2" class="g top">Peach Garden</th><th colspan="2" class="g top">Other stadiums</th><th colspan="2" class="g top">Difference</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td><i class="c c-boo"></i>Boo</td>
+<td class="g">+0.6</td>
+<td>−3.5</td>
+<td class="g">−4.5</td>
+<td>−8.1</td>
+<td class="g">+5.1 <small>(±1.2)</small></td>
+<td>+4.6 <small>(±3.0)</small></td>
+</tr>
+<tr>
+<td><i class="c c-birdo"></i>Birdo</td>
+<td class="g">+10.4</td>
+<td>+10.9</td>
+<td class="g">+5.6</td>
+<td>+4.6</td>
+<td class="g">+4.8 <small>(±1.4)</small></td>
+<td>+6.3 <small>(±3.5)</small></td>
+</tr>
+<tr>
+<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
+<td class="g">+4.8</td>
+<td>+6.6</td>
+<td class="g">+0.5</td>
+<td>+0.2</td>
+<td class="g">+4.4 <small>(±1.1)</small></td>
+<td>+6.4 <small>(±3.0)</small></td>
+</tr>
+<tr>
+<td><i class="c c-yoshi"></i>Yoshi</td>
+<td class="g">+0.6</td>
+<td>−4.1</td>
+<td class="g">−3.5</td>
+<td>−8.3</td>
+<td class="g">+4.1 <small>(±1.1)</small></td>
+<td>+4.2 <small>(±2.8)</small></td>
+</tr>
+<tr>
+<td><i class="c c-paratroopa-g"></i>Paratroopa (Green)</td>
+<td class="g">−0.9</td>
+<td>too few</td>
+<td class="g">−4.9</td>
+<td>too few</td>
+<td class="g">+4.0 <small>(±2.7)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-noki-g"></i>Noki (Green)</td>
+<td class="g">+0.2</td>
+<td>−3.7</td>
+<td class="g">−3.1</td>
+<td>−5.9</td>
+<td class="g">+3.3 <small>(±1.3)</small></td>
+<td class="unclear">+2.2 <small>(±3.0)</small></td>
+</tr>
+<tr>
+<td><i class="c c-mario"></i>Mario, not captain</td>
+<td class="g">−2.3</td>
+<td>−7.7</td>
+<td class="g">−5.6</td>
+<td>−10.1</td>
+<td class="g">+3.2 <small>(±1.5)</small></td>
+<td class="unclear">+2.4 <small>(±4.2)</small></td>
+</tr>
+<tr>
+<td><i class="c c-toadsworth"></i>Toadsworth</td>
+<td class="g">+4.3</td>
+<td>+2.4</td>
+<td class="g">+1.4</td>
+<td>+0.5</td>
+<td class="g">+2.9 <small>(±1.2)</small></td>
+<td class="unclear">+1.9 <small>(±2.9)</small></td>
+</tr>
+<tr>
+<td><i class="c c-luigi"></i>Luigi</td>
+<td class="g">−1.4</td>
+<td>−5.7</td>
+<td class="g">−4.3</td>
+<td>−8.0</td>
+<td class="g">+2.9 <small>(±1.2)</small></td>
+<td class="unclear">+2.3 <small>(±2.7)</small></td>
+</tr>
+<tr>
+<td><i class="c c-mario"></i>Mario, captain</td>
+<td class="g">+10.5</td>
+<td>+10.6</td>
+<td class="g">+7.7</td>
+<td>+4.3</td>
+<td class="g">+2.8 <small>(±2.1)</small></td>
+<td>+6.4 <small>(±4.8)</small></td>
+</tr>
+<tr>
+<td><i class="c c-dk"></i>DK</td>
+<td class="g">+7.8</td>
+<td>+10.9</td>
+<td class="g">+5.0</td>
+<td>+5.9</td>
+<td class="g">+2.8 <small>(±1.2)</small></td>
+<td>+5.0 <small>(±2.9)</small></td>
+</tr>
+<tr>
+<td><i class="c c-wario"></i>Wario</td>
+<td class="g">−4.4</td>
+<td>−5.6</td>
+<td class="g">−5.5</td>
+<td>−8.3</td>
+<td class="g unclear">+1.1 <small>(±1.2)</small></td>
+<td class="unclear">+2.8 <small>(±3.0)</small></td>
+</tr>
+<tr>
+<td><i class="c c-pianta-r"></i>Pianta (Red)</td>
+<td class="g">−6.4</td>
+<td>−1.0</td>
+<td class="g">−7.0</td>
+<td>−6.1</td>
+<td class="g unclear">+0.6 <small>(±1.8)</small></td>
+<td class="unclear">+5.1 <small>(±5.2)</small></td>
+</tr>
+<tr>
+<td><i class="c c-king-boo"></i>King Boo</td>
+<td class="g">−4.7</td>
+<td>−6.5</td>
+<td class="g">+1.3</td>
+<td>+2.6</td>
+<td class="g">−6.1 <small>(±1.2)</small></td>
+<td>−9.1 <small>(±3.1)</small></td>
+</tr>
+<tr>
+<td><i class="c c-bro-b"></i>Boomerang Bro</td>
+<td class="g">+2.5</td>
+<td>+2.4</td>
+<td class="g">+8.8</td>
+<td>+10.2</td>
+<td class="g">−6.3 <small>(±2.1)</small></td>
+<td>−7.8 <small>(±5.1)</small></td>
+</tr>
+<tr>
+<td><i class="c c-petey"></i>Petey</td>
+<td class="g">+0.5</td>
+<td>+3.9</td>
+<td class="g">+9.3</td>
+<td>+14.0</td>
+<td class="g">−8.8 <small>(±1.3)</small></td>
+<td>−10.1 <small>(±3.5)</small></td>
+</tr>
+<tr>
+<td><i class="c c-bro-h"></i>Hammer Bro</td>
+<td class="g">−3.1</td>
+<td>too few</td>
+<td class="g">+7.9</td>
+<td>too few</td>
+<td class="g">−11.0 <small>(±2.0)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-bro-f"></i>Fire Bro</td>
+<td class="g">+0.2</td>
+<td>+6.0</td>
+<td class="g">+11.8</td>
+<td>+14.3</td>
+<td class="g">−11.6 <small>(±3.1)</small></td>
+<td>−8.2 <small>(±6.3)</small></td>
+</tr>
+<tr>
+<td><i class="c c-bowser"></i>Bowser</td>
+<td class="g">+9.7</td>
+<td>+11.9</td>
+<td class="g">+27.6</td>
+<td>+33.2</td>
+<td class="g">−17.9 <small>(±1.3)</small></td>
+<td>−21.4 <small>(±3.4)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>"Too few" means under 500 plate appearances in top matchups at Peach Garden. Values compare each hitter with the average hitter in the same park, so when the power hitters drop, nearly everyone else rises a little.</p>
+<p><strong>Top matchups show the same winners and losers.</strong> Bowser loses even more there, 21 runs, because he is worth even more to top players in the other parks.</p>
+<p><strong>The characters are more even here than elsewhere.</strong> The spread between hitters is about 35% smaller than elsewhere in Superstars Off, and about 30% to 35% smaller in the other two modes. Bowser is still a good hitter. He just isn't in a class of his own.</p>
+<p><strong>The best bats at Peach Garden are captain Mario, Birdo and Bowser,</strong> and they are too close to separate. DK is just behind them. Mario hits far better as a captain there, as he does everywhere. A captain's star swing costs one star instead of two.</p>
+<p>DK is the exception among the big hitters. He gains a little in Superstars Off, while Bowser, Petey, King Boo and the Bros all lose.</p>
+<p>In Superstars On and Big Balla, Bowser also loses the most, 9 (±4) runs and 16 (±4) runs. DK loses about 3 to 4 there, which is within the margin.</p>
+<h2>What it does to the draft</h2>
+<p>In Superstars Off, DK, Yoshi, Bowser and Birdo usually go early at Peach Garden, and Magikoopa, Waluigi, Bro, Petey, Boo and Wario usually go next. The tables show how often each team actually won there.</p>
+<ul>
+<li><strong>Top vs top:</strong> both players are on the top players list.</li>
+<li><strong>Average vs average:</strong> neither is.</li>
+<li><strong>Lopsided:</strong> one is and the other isn't.</li>
+<li><strong>All, at equal ratings:</strong> what all games look like if both players had the same rating. Stronger players often end up with the same characters, so when this differs from the actual number, part of the result came from who was playing.</li>
+</ul>
+<p>"Too few" means under 30 games.</p>
+<h3>The top four</h3>
+<p>Each row is a team. The opponent has whoever is left out of the four, and wins the rest of the games.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Team has</th>
+<th>Games</th>
+<th>All games</th>
+<th>Top vs top</th>
+<th>Average vs average</th>
+<th>Lopsided</th>
+<th>All, at equal ratings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="team"><i class="c c-dk"></i><i class="c c-yoshi"></i><i class="c c-birdo"></i><i class="c c-bowser"></i></span>DK, Yoshi, Birdo, Bowser</td>
+<td>40</td>
+<td>80% <small>(±13)</small></td>
+<td>too few</td>
+<td>76% <small>(±15)</small></td>
+<td>too few</td>
+<td class="unclear">68% <small>(±23)</small></td>
+</tr>
+<tr>
+<td><span class="team"><i class="c c-dk"></i><i class="c c-yoshi"></i><i class="c c-birdo"></i></span>DK, Yoshi, Birdo</td>
+<td>520</td>
+<td>82% <small>(±3)</small></td>
+<td>too few</td>
+<td>83% <small>(±4)</small></td>
+<td>84% <small>(±5)</small></td>
+<td>75% <small>(±5)</small></td>
+</tr>
+<tr>
+<td><span class="team"><i class="c c-dk"></i><i class="c c-yoshi"></i><i class="c c-bowser"></i></span>DK, Yoshi, Bowser</td>
+<td>213</td>
+<td>69% <small>(±6)</small></td>
+<td>too few</td>
+<td>61% <small>(±9)</small></td>
+<td>80% <small>(±9)</small></td>
+<td>67% <small>(±8)</small></td>
+</tr>
+<tr>
+<td><span class="team"><i class="c c-dk"></i><i class="c c-birdo"></i><i class="c c-bowser"></i></span>DK, Birdo, Bowser</td>
+<td>239</td>
+<td>64% <small>(±6)</small></td>
+<td>62% <small>(±15)</small></td>
+<td>61% <small>(±9)</small></td>
+<td>71% <small>(±10)</small></td>
+<td>57% <small>(±8)</small></td>
+</tr>
+<tr>
+<td><span class="team"><i class="c c-yoshi"></i><i class="c c-birdo"></i><i class="c c-bowser"></i></span>Yoshi, Birdo, Bowser</td>
+<td>228</td>
+<td>66% <small>(±6)</small></td>
+<td>56% <small>(±17)</small></td>
+<td>59% <small>(±10)</small></td>
+<td>77% <small>(±9)</small></td>
+<td>57% <small>(±8)</small></td>
+</tr>
+<tr>
+<td><span class="team"><i class="c c-dk"></i><i class="c c-yoshi"></i></span>DK, Yoshi</td>
+<td>658</td>
+<td>64% <small>(±4)</small></td>
+<td>52% <small>(±12)</small></td>
+<td>55% <small>(±6)</small></td>
+<td>77% <small>(±5)</small></td>
+<td>58% <small>(±5)</small></td>
+</tr>
+<tr>
+<td><span class="team"><i class="c c-yoshi"></i><i class="c c-birdo"></i></span>Yoshi, Birdo</td>
+<td>541</td>
+<td>53% <small>(±4)</small></td>
+<td>43% <small>(±9)</small></td>
+<td>59% <small>(±6)</small></td>
+<td>52% <small>(±7)</small></td>
+<td>53% <small>(±5)</small></td>
+</tr>
+<tr>
+<td><span class="team"><i class="c c-dk"></i><i class="c c-birdo"></i></span>DK, Birdo</td>
+<td>688</td>
+<td>50% <small>(±4)</small></td>
+<td>53% <small>(±9)</small></td>
+<td>53% <small>(±6)</small></td>
+<td>45% <small>(±6)</small></td>
+<td>49% <small>(±5)</small></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Two against two is the balanced way to split them.</strong> The clear exception is DK and Yoshi against Birdo and Bowser. DK and Yoshi win 64%, and still 58% at equal ratings. Much of that comes from lopsided games, where top players usually have DK and Yoshi.</li>
+<li><strong>Three against one is lopsided.</strong> DK, Yoshi and Birdo against Bowser alone is the worst of them at 82%. In the other stadiums, Bowser alone wins 55% against the same three.</li>
+<li><strong>The best pair depends on skill.</strong> Between average players, Yoshi and Birdo beat DK and Bowser 59% of the time. Between top players, DK and Bowser win 57%. The higher-rated player had DK and Bowser in 64% of those top games, and at equal ratings they win 51% (±11%).</li>
+<li><strong>Bowser isn't an edge here.</strong> In the other stadiums, the team with Bowser wins 58% with DK or Yoshi beside him and 53% with Birdo. At Peach Garden it's 47%, 50% and 36%.</li>
+</ul>
+<h3>Can the draft come out even?</h3>
+<p>This is a stress test. Take the games where the top four were split two and two, and the next six (Magikoopa, Waluigi, Bro, Petey, Boo and Wario) were split three and three, in any combination. If that draft is fair, the team with Wario, the last of the ten, should win about half the time.</p>
+<p><strong>Between top players it does: 51% (±7) for Wario's team, 49% for the other.</strong> That is 186 games. There are 60 different five against five matchups that fit, and 51 of them came up. The most common one was played only 15 times, so this isn't one matchup repeated.</p>
+<p>The table also runs the test with other characters in Wario's place. Each row is how often the team with that character won, from best to worst in top vs top games.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Team with</th>
+<th>Games</th>
+<th>All games</th>
+<th>Top vs top</th>
+<th>Average vs average</th>
+<th>Lopsided</th>
+<th>All, at equal ratings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><i class="c c-dry-bones-g"></i>Dry Bones</td>
+<td>430</td>
+<td>46% <small>(±5)</small></td>
+<td>55% <small>(±11)</small></td>
+<td>46% <small>(±8)</small></td>
+<td>41% <small>(±7)</small></td>
+<td>48% <small>(±6)</small></td>
+</tr>
+<tr>
+<td><i class="c c-wario"></i>Wario</td>
+<td>868</td>
+<td>44% <small>(±3)</small></td>
+<td>51% <small>(±7)</small></td>
+<td>44% <small>(±5)</small></td>
+<td>39% <small>(±5)</small></td>
+<td>45% <small>(±4)</small></td>
+</tr>
+<tr>
+<td><i class="c c-mario"></i>Mario, captain</td>
+<td>345</td>
+<td>55% <small>(±5)</small></td>
+<td>46% <small>(±10)</small></td>
+<td>61% <small>(±9)</small></td>
+<td>56% <small>(±8)</small></td>
+<td>53% <small>(±7)</small></td>
+</tr>
+<tr>
+<td><i class="c c-king-boo"></i>King Boo</td>
+<td>1,121</td>
+<td>40% <small>(±3)</small></td>
+<td>44% <small>(±7)</small></td>
+<td>45% <small>(±5)</small></td>
+<td>32% <small>(±4)</small></td>
+<td>43% <small>(±4)</small></td>
+</tr>
+<tr>
+<td><i class="c c-noki-g"></i>Noki</td>
+<td>701</td>
+<td>46% <small>(±4)</small></td>
+<td>43% <small>(±8)</small></td>
+<td>46% <small>(±6)</small></td>
+<td>47% <small>(±6)</small></td>
+<td>45% <small>(±4)</small></td>
+</tr>
+<tr>
+<td><i class="c c-luigi"></i>Luigi, not captain</td>
+<td>706</td>
+<td>37% <small>(±4)</small></td>
+<td>43% <small>(±9)</small></td>
+<td>45% <small>(±6)</small></td>
+<td>25% <small>(±5)</small></td>
+<td>43% <small>(±5)</small></td>
+</tr>
+<tr>
+<td><i class="c c-toadsworth"></i>Toadsworth</td>
+<td>741</td>
+<td>42% <small>(±4)</small></td>
+<td>40% <small>(±8)</small></td>
+<td>47% <small>(±6)</small></td>
+<td>38% <small>(±6)</small></td>
+<td>42% <small>(±5)</small></td>
+</tr>
+<tr>
+<td><i class="c c-mario"></i>Mario, not captain</td>
+<td>516</td>
+<td>37% <small>(±4)</small></td>
+<td>36% <small>(±10)</small></td>
+<td>43% <small>(±7)</small></td>
+<td>30% <small>(±6)</small></td>
+<td>39% <small>(±5)</small></td>
+</tr>
+<tr>
+<td><i class="c c-luigi"></i>Luigi, captain</td>
+<td>62</td>
+<td>53% <small>(±13)</small></td>
+<td>too few</td>
+<td>too few</td>
+<td>too few</td>
+<td class="unclear">49% <small>(±18)</small></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Dry Bones is the only other one at 50% or better between top players,</strong> and his margin is wide.</li>
+<li><strong>Captain Mario comes next,</strong> and does better than Wario across all players.</li>
+<li><strong>King Boo, Noki, Toadsworth, and Luigi and Mario when they aren't captain,</strong> are all clearly below even across all players, even at equal ratings.</li>
+<li><strong>Captain Luigi</strong> has only 62 games, too few to judge.</li>
+</ul>
+<h2>Chemistry: Bowser and Petey</h2>
+<p>A hitter gets a boost when a teammate he has good chemistry with is on base. For Bowser and Petey, two of the biggest power hitters, that boost is worth about twice as much at Peach Garden as it is elsewhere.</p>
+<h3>Bowser</h3>
+<p>Bowser's good-chemistry teammates are Bowser Jr., the Bros, Dry Bones, Koopa and Paratroopa.</p>
+<p><strong>The boost is about twice as big at Peach Garden.</strong> With the same bases and outs, a partner on base instead of someone else adds 20 (±5) runs per 100 Bowser plate appearances there, and 9 (±2) elsewhere. His home run rate goes from 3.2% to 7.1%. Top matchups show the same thing, 24 (±12) runs and 3.4% to 8.5%.</p>
+<p>The partner has to be on base, though, so this is how it works out by how many are on his team at Peach Garden:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Partners on his team</th><th rowspan="2">Games</th><th rowspan="2">Partner on base when he bats</th><th colspan="2" class="g top">Bowser's runs per 100</th><th colspan="2" class="g top">His team wins</th><th rowspan="2" class="g">All, at equal ratings</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>618</td>
+<td>0%</td>
+<td class="g">+9.8 <small>(±2.8)</small></td>
+<td>+7.7 <small>(±7.5)</small></td>
+<td class="g">52% <small>(±4)</small></td>
+<td>53% <small>(±11)</small></td>
+<td class="g">54% <small>(±5)</small></td>
+</tr>
+<tr>
+<td>One</td>
+<td>1,413</td>
+<td>13%</td>
+<td class="g">+8.2 <small>(±1.8)</small></td>
+<td>+11.4 <small>(±4.5)</small></td>
+<td class="g">45% <small>(±3)</small></td>
+<td>49% <small>(±7)</small></td>
+<td class="g">46% <small>(±3)</small></td>
+</tr>
+<tr>
+<td>Two</td>
+<td>961</td>
+<td>33%</td>
+<td class="g">+12.2 <small>(±2.3)</small></td>
+<td>+13.9 <small>(±5.9)</small></td>
+<td class="g">44% <small>(±3)</small></td>
+<td>56% <small>(±8)</small></td>
+<td class="g">48% <small>(±4)</small></td>
+</tr>
+<tr>
+<td>Three or more</td>
+<td>189</td>
+<td>38%</td>
+<td class="g">+8.9 <small>(±5.2)</small></td>
+<td>too few</td>
+<td class="g">33% <small>(±7)</small></td>
+<td>too few</td>
+<td class="g">38% <small>(±10)</small></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Two is where Bowser hits best.</strong> One partner is on base for only 13% of his plate appearances, too rarely to show up in his numbers. Two gets that to 33%, and he hits 4 (±3) runs better than with one. The gap to none, 2 (±4) runs, is within its margin. Two is most often a Bro and Dry Bones.</li>
+<li><strong>A third adds little.</strong> It only moves 33% to 38%, and it uses up another spot on the team. Those teams win the least, but there are only 189 of them.</li>
+<li><strong>Two beats one for winning, if the rest of the draft is equal.</strong> Partners cost picks, so teams with more of them often have less of everything else. Between teams with the same share of the other top picks, two partners win 8 (±6) points more often than one.</li>
+<li><strong>Teams with none do just as well.</strong> They skip the boost and spend those picks on other characters. Two partners against none is too close to call, 4 (±7) points with the other top picks equal.</li>
+</ul>
+<h3>Petey</h3>
+<p>Petey's good-chemistry teammates are DK, Birdo and King Boo.</p>
+<p><strong>The boost is about twice as big for him here too.</strong> With the same bases and outs, a partner on base instead of someone else adds 14 (±4) runs per 100 Petey plate appearances at Peach Garden, and 6 (±2) elsewhere. His home run rate goes from 2.2% to 5.3%. In top matchups it's 20 (±10) runs, and 1.0% to 6.5%.</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Partners on his team</th><th rowspan="2">Games</th><th rowspan="2">Partner on base when he bats</th><th colspan="2" class="g top">Petey's runs per 100</th><th colspan="2" class="g top">His team wins</th><th rowspan="2" class="g">All, at equal ratings</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>388</td>
+<td>0%</td>
+<td class="g">−5.9 <small>(±3.4)</small></td>
+<td>−17.1 <small>(±9.2)</small></td>
+<td class="g">36% <small>(±5)</small></td>
+<td class="unclear">34% <small>(±15)</small></td>
+<td class="g">39% <small>(±6)</small></td>
+</tr>
+<tr>
+<td><i class="c c-king-boo"></i>King Boo</td>
+<td>403</td>
+<td>7%</td>
+<td class="g unclear">−1.9 <small>(±3.2)</small></td>
+<td class="unclear">+1.4 <small>(±9.9)</small></td>
+<td class="g">22% <small>(±4)</small></td>
+<td class="unclear">41% <small>(±16)</small></td>
+<td class="g">32% <small>(±6)</small></td>
+</tr>
+<tr>
+<td><i class="c c-birdo"></i>Birdo</td>
+<td>460</td>
+<td>39%</td>
+<td class="g unclear">−0.6 <small>(±3.3)</small></td>
+<td class="unclear">+3.5 <small>(±8.2)</small></td>
+<td class="g">49% <small>(±5)</small></td>
+<td>52% <small>(±12)</small></td>
+<td class="g">47% <small>(±6)</small></td>
+</tr>
+<tr>
+<td><i class="c c-dk"></i>DK</td>
+<td>473</td>
+<td>44%</td>
+<td class="g">+5.0 <small>(±3.3)</small></td>
+<td>+10.5 <small>(±9.1)</small></td>
+<td class="g">64% <small>(±4)</small></td>
+<td>71% <small>(±11)</small></td>
+<td class="g">62% <small>(±6)</small></td>
+</tr>
+<tr>
+<td><span class="team"><i class="c c-king-boo"></i><i class="c c-birdo"></i></span>King Boo, Birdo</td>
+<td>391</td>
+<td>40%</td>
+<td class="g unclear">−1.0 <small>(±3.3)</small></td>
+<td class="unclear">+5.8 <small>(±8.4)</small></td>
+<td class="g">43% <small>(±5)</small></td>
+<td>54% <small>(±13)</small></td>
+<td class="g">51% <small>(±6)</small></td>
+</tr>
+<tr>
+<td><span class="team"><i class="c c-king-boo"></i><i class="c c-dk"></i></span>King Boo, DK</td>
+<td>373</td>
+<td>43%</td>
+<td class="g unclear">−1.1 <small>(±3.5)</small></td>
+<td class="unclear">−0.1 <small>(±9.8)</small></td>
+<td class="g">45% <small>(±5)</small></td>
+<td>48% <small>(±14)</small></td>
+<td class="g">47% <small>(±6)</small></td>
+</tr>
+<tr>
+<td><span class="team"><i class="c c-dk"></i><i class="c c-birdo"></i></span>DK, Birdo</td>
+<td>384</td>
+<td>56%</td>
+<td class="g">+5.1 <small>(±3.8)</small></td>
+<td>+10.5 <small>(±9.4)</small></td>
+<td class="g">64% <small>(±5)</small></td>
+<td>60% <small>(±13)</small></td>
+<td class="g">57% <small>(±6)</small></td>
+</tr>
+<tr>
+<td><span class="team"><i class="c c-king-boo"></i><i class="c c-birdo"></i><i class="c c-dk"></i></span>King Boo, Birdo, DK</td>
+<td>352</td>
+<td>55%</td>
+<td class="g unclear">+2.6 <small>(±3.8)</small></td>
+<td class="unclear">+2.2 <small>(±8.5)</small></td>
+<td class="g">49% <small>(±5)</small></td>
+<td>43% <small>(±12)</small></td>
+<td class="g">48% <small>(±7)</small></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Petey without a partner struggles at Peach Garden.</strong> He hits 7 (±4) runs worse than with at least one, and 22 (±10) worse in top matchups. His team wins 36% of the time. In the other stadiums it makes no difference: he hits about the same, and his team wins 48% at equal ratings either way.</li>
+<li><strong>King Boo alone hardly counts as a partner.</strong> He is on base for only 7% of Petey's plate appearances, because King Boo usually bats after him. Those teams win 22%, the least of any.</li>
+<li><strong>He hits best with DK, or with DK and Birdo.</strong> Either way he is about 5 runs better than the average hitter, and his team wins 64%. Part of that is DK himself, who is one of the best characters here, so the winning isn't all chemistry.</li>
+<li><strong>All three is no better than two.</strong> King Boo takes a spot and adds almost no extra chances with a partner on base.</li>
+</ul>
+<h2>Should it be banned?</h2>
+<p>Not for competitive reasons. The better player wins just as often, home and away teams are close to even (the home team wins 52% in Superstars Off, like everywhere else), and the draft is more balanced. Whether low-scoring games are fun is a matter of taste, and data can't settle that.</p>
+<h2>Limits</h2>
+<ul>
+<li>Players choose the stadium, so people who like Peach Garden play there more. Ratings account for how good they are, but not for practice at the park.</li>
+<li>Superstars On and Big Balla have only a few hundred games there, so small differences in those modes could be missed.</li>
+<li>Hitting value doesn't include fielding or pitching. Yoshi's glove is worth more than his bat in every park.</li>
+</ul>
+<h2>Biggest takeaways</h2>
+<ul>
+<li><strong>The better player wins as often at Peach Garden as anywhere else.</strong> In Superstars Off the favorite wins 77% there and 76% at the other stadiums. Between top players it's 65% and 64%.</li>
+<li><strong>Power hitters lose the most, and Bowser most of all.</strong> He goes from 28 runs per 100 above average to 10, level with Birdo and captain Mario.</li>
+<li><strong>The characters are closer together.</strong> The gap between hitters is about 35% smaller than elsewhere in Superstars Off.</li>
+<li><strong>The draft can come out even.</strong> With DK, Yoshi, Bowser and Birdo split two and two and the next six split three and three, Wario's team won 51% (±7%) of games between top players.</li>
+<li><strong>Chemistry on base is worth about twice as much here</strong> for Bowser and Petey. Petey's teams win only 36% of the time when he has no partner.</li>
+</ul>
+<footer>Fan-made research using data from the Project Rio community database. Not affiliated with Nintendo or Project Rio. Stats are defined in the <a href="https://vicklessfalcon.github.io/msb_stats_glossary/">stats glossary</a>.</footer>
+</main></body></html>

@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk or pitch to Bowser?</title>
+<meta name="description" content="When Bowser is pitched to in Superstars Off, he makes an out 57% of the time and hits a home run 19% of the time. The stadium matters: he makes an out 62% of the time at Peach Garden and 51% at Bowser Castle. A walk gives up that chance at an out. Even so, he is walked in about 30% of his plate appearances, and the average walk gives his team about 0.10 extra runs and 1.4 points of win chance. The exception is two outs, where walks save a little. Weak contact and chemistry matter too: he makes an out on 60% of barely nice balls, and a runner with good chemistry brings his outs down to about even. In Superstars Off, each walk to Petey costs even more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #14171c); --ink: light-dark(#1b1b1b, #e8e6e1); --muted: light-dark(#5c5c5c, #a9a69f); --line: light-dark(#cfcfcf, #3a3f47); --panel: light-dark(#f3f3f1, #1e2229); --link: light-dark(#1f4e8c, #8db8ee);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; --cond: "Lalezar", "Arial Black", sans-serif; }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+main { max-width: 880px; margin: 0 auto; padding: 40px 20px 60px; }
+h1, h2, h3 { font-family: var(--cond); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(34px, 7vw, 50px); line-height: 1.05; margin: 0 0 8px; }
+h2 { font-size: 29px; line-height: 1.15; margin: 40px 0 8px; }
+h3 { font-size: 22px; line-height: 1.2; margin: 28px 0 6px; }
+a { color: var(--link); }
+.meta, .back, footer { color: var(--muted); font-size: 15px; }
+.abstract { background: var(--panel); padding: 16px 20px; margin: 24px 0; }
+.abstract h2 { margin: 0; font-size: 22px; }
+.abstract p { margin: 4px 0 0; }
+.scroll { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; border-block: 2px solid var(--ink); }
+th, td { padding: 7px 9px; text-align: left; font-variant-numeric: tabular-nums; }
+th { border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+th.top { border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+th.top, th[rowspan] { white-space: normal; }
+thead tr + tr th { font-weight: 400; color: var(--muted); font-size: 13.5px; padding-top: 3px; white-space: nowrap; }
+.g { border-left: 1px solid var(--line); padding-left: 10px; }
+td { white-space: nowrap; }
+td.list { white-space: normal; }
+td small { color: var(--muted); font-size: 12.5px; }
+td.unclear { background: light-dark(#fdf3d3, #3b331c); }
+tr + tr td { border-top: 1px solid var(--line); }
+.papers { list-style: none; padding: 0; }
+.papers li { border-top: 1px solid var(--line); padding: 18px 0; }
+.papers h2, .papers p { margin: 0 0 4px; }
+footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 14px; }
+.dumb { --off: light-dark(#eb6834, #d95926); --on: light-dark(#2a78d6, #3987e5); margin: 20px 0; font-size: 14px; line-height: 1.3; }
+.dumb figcaption { font-weight: 600; font-size: 16px; }
+.dumb p { margin: 0; }
+.dumb .key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 14px; }
+.dumb .key .on { margin-left: 12px; }
+.dumb .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 32px; }
+.dumb .pt { font-weight: 600; font-size: 16px; }
+.dumb .pg { color: var(--muted); margin: 10px 0 2px; }
+.dumb .dr { white-space: nowrap; display: grid; grid-template-columns: 112px 1fr; align-items: center; height: 30px; }
+.dumb .track { position: relative; height: 30px; margin: 0 38px 0 26px; }
+.dumb .track::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--line); }
+.dumb .bar { position: absolute; top: calc(50% - 1px); height: 3px; background: var(--muted); }
+.dumb .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--on); }
+.dumb .off { background: var(--off); }
+.dumb .track .dot { position: absolute; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--bg); }
+.dumb .track b { position: absolute; top: 50%; font-weight: 400; font-variant-numeric: tabular-nums; background: var(--bg); padding: 0 2px; }
+.dumb .track .l { transform: translate(calc(-100% - 9px), -50%); }
+.dumb .track .r { transform: translate(9px, -50%); }
+.c { display: inline-block; width: 27px; height: 27px; margin: -4px 7px -4px 0; vertical-align: middle; background: center / contain no-repeat; }
+.who { display: block; white-space: nowrap; line-height: 2; }
+.faces { margin: 0 0 10px; }
+.faces .c { width: 48px; height: 48px; margin: 0 6px 0 0; }
+.papers .faces .c { width: 34px; height: 34px; }
+.team { display: block; }
+.team .c { margin: 0 4px 0 0; }
+.spider, .spkey { --a: light-dark(#2a78d6, #3987e5); --b: light-dark(#6b6b6b, #a9a69f); --low: light-dark(#eb6834, #d95926); }
+.spider { margin: 0; }
+.spider svg { display: block; width: 100%; height: auto; }
+.spider .ring { fill: none; stroke: var(--line); stroke-width: .8; }
+.spider .a { fill: var(--a); fill-opacity: .2; stroke: var(--a); stroke-width: 2; stroke-linejoin: round; }
+.spider .b { fill: none; stroke: var(--b); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.spider.big .b { stroke: var(--low); stroke-width: 2; stroke-dasharray: none; fill: var(--low); fill-opacity: .12; }
+.spider .dot { fill: var(--a); stroke: var(--bg); stroke-width: 1; }
+.spider .hit { fill: transparent; }
+.spider text { fill: var(--ink); font: 12px var(--sans); }
+.spider .v { fill: var(--muted); font-weight: 600; }
+.spider.type { float: right; width: 354px; margin: -34px 0 8px 24px; }
+h3:has(+ .type), h2 { clear: both; }
+.spkey { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+.spkey i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--a); margin-right: 7px; vertical-align: middle; }
+.spkey .avg { border-top: 2px dashed var(--b); }
+.spkey .low { border-color: var(--low); }
+.spiders { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 24px; }
+.spider figcaption { font-weight: 600; text-align: center; }
+@media (max-width: 640px) { .spider.type { float: none; width: auto; max-width: 340px; margin: 0 auto; } }
+.c-birdo { background-image: url(img/birdo.png); }
+.c-boo { background-image: url(img/boo.png); }
+.c-bowser { background-image: url(img/bowser.png); }
+.c-bowser-jr { background-image: url(img/bowser-jr.png); }
+.c-bro-h { background-image: url(img/bro-h.png); }
+.c-dk { background-image: url(img/dk.png); }
+.c-dry-bones-g { background-image: url(img/dry-bones-g.png); }
+.c-king-boo { background-image: url(img/king-boo.png); }
+.c-luigi { background-image: url(img/luigi.png); }
+.c-magikoopa-b { background-image: url(img/magikoopa-b.png); }
+.c-mario { background-image: url(img/mario.png); }
+.c-petey { background-image: url(img/petey.png); }
+.c-pianta-r { background-image: url(img/pianta-r.png); }
+.c-toadsworth { background-image: url(img/toadsworth.png); }
+.c-waluigi { background-image: url(img/waluigi.png); }
+.c-wario { background-image: url(img/wario.png); }
+.c-yoshi { background-image: url(img/yoshi.png); }
+</style></head><body><main>
+<p class="back"><a href="index.html">All papers</a></p><p class="faces"><i class="c c-bowser"></i></p><h1>Walk or pitch to Bowser?</h1><p class="meta">VicklessFalcon · 2026-12-21 · Superstars Off, Superstars On, Big Balla</p><section class="abstract"><h2>Summary</h2><p>When Bowser is pitched to in Superstars Off, he makes an out 57% of the time and hits a home run 19% of the time. The stadium matters: he makes an out 62% of the time at Peach Garden and 51% at Bowser Castle. A walk gives up that chance at an out. Even so, he is walked in about 30% of his plate appearances, and the average walk gives his team about 0.10 extra runs and 1.4 points of win chance. The exception is two outs, where walks save a little. Weak contact and chemistry matter too: he makes an out on 60% of barely nice balls, and a runner with good chemistry brings his outs down to about even. In Superstars Off, each walk to Petey costs even more.</p></section><h2>The question</h2>
+<p>Bowser is the best hitter in the game, so pitchers often put him on base rather than face him, usually by hitting him with the first pitch. We wanted to know what really happens when you pitch to him, and whether walking him saves runs.</p>
+<h2>Data and method</h2>
+<p>We used ranked and tournament games with complete pitch logs from the Project Rio database, March 2023 to December 2026. That gives 99,062 Bowser plate appearances in Superstars Off, 10,669 in Superstars On and 7,099 in Big Balla.</p>
+<ul>
+<li><strong>Walk:</strong> a hit by pitch, or a walk on exactly four pitches. In Superstars Off, 78% of these were a hit by pitch on the very first pitch. Everything else counts as pitching to him.</li>
+<li><strong>Cost in runs:</strong> runs scored in the rest of the inning after a walk, minus what similar spots produce when he is pitched to. Above zero means the walk helped Bowser's team.</li>
+<li><strong>Similar spots:</strong> the comparison adjusts for outs, runners, score, inning, the next hitter, chemistry on base, stadium and both players' ratings.</li>
+<li><strong>Cost in win chance:</strong> the runs that score are turned into win chance using the score and innings left. This counts the shape of the inning, not just the average.</li>
+<li><strong>Top players:</strong> 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community. "Top matchups" means the hitter and the pitcher are both on that list.</li>
+<li><strong>Everyone else:</strong> grouped by lifetime Glicko rating. Regular players average about 1380, so 1500+ is strong.</li>
+</ul>
+<p>The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.</p>
+<h2>What happens when you pitch to him</h2>
+<p><strong>Bowser makes an out more than half the time.</strong> Out of 100 times he is pitched to in Superstars Off, he makes about 57 outs, gets 42 hits, and 19 of those hits are home runs. In top matchups it is about 52 outs, 46 or 47 hits and 22 home runs.</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">When Bowser is pitched to</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Out</strong></td>
+<td class="g"><strong>56.5%</strong></td>
+<td><strong>51.9%</strong></td>
+<td class="g"><strong>57.5%</strong></td>
+<td><strong>54.5%</strong></td>
+<td class="g"><strong>55.9%</strong></td>
+<td><strong>53.4%</strong></td>
+</tr>
+<tr>
+<td>Strikeout</td>
+<td class="g">21.4%</td>
+<td>15.3%</td>
+<td class="g">17.8%</td>
+<td>12.6%</td>
+<td class="g">16.4%</td>
+<td>10.9%</td>
+</tr>
+<tr>
+<td>Out on a ball in play</td>
+<td class="g">35.1%</td>
+<td>36.6%</td>
+<td class="g">39.7%</td>
+<td>41.9%</td>
+<td class="g">39.5%</td>
+<td>42.6%</td>
+</tr>
+<tr>
+<td><strong>Hit</strong></td>
+<td class="g"><strong>42.3%</strong></td>
+<td><strong>46.5%</strong></td>
+<td class="g"><strong>41.9%</strong></td>
+<td><strong>45.2%</strong></td>
+<td class="g"><strong>42.9%</strong></td>
+<td><strong>45.8%</strong></td>
+</tr>
+<tr>
+<td>Single</td>
+<td class="g">14.5%</td>
+<td>16.3%</td>
+<td class="g">15.9%</td>
+<td>17.3%</td>
+<td class="g">16.0%</td>
+<td>16.0%</td>
+</tr>
+<tr>
+<td>Double</td>
+<td class="g">8.4%</td>
+<td>7.7%</td>
+<td class="g">8.1%</td>
+<td>7.5%</td>
+<td class="g">7.6%</td>
+<td>7.3%</td>
+</tr>
+<tr>
+<td>Triple</td>
+<td class="g">0.9%</td>
+<td>0.5%</td>
+<td class="g">1.1%</td>
+<td>1.1%</td>
+<td class="g">1.2%</td>
+<td>0.9%</td>
+</tr>
+<tr>
+<td>Home run</td>
+<td class="g">18.5%</td>
+<td>22.0%</td>
+<td class="g">16.8%</td>
+<td>19.2%</td>
+<td class="g">18.1%</td>
+<td>21.6%</td>
+</tr>
+<tr>
+<td><strong>Later walk or error</strong></td>
+<td class="g"><strong>1.2%</strong></td>
+<td><strong>1.6%</strong></td>
+<td class="g"><strong>0.6%</strong></td>
+<td><strong>0.3%</strong></td>
+<td class="g"><strong>1.2%</strong></td>
+<td><strong>0.8%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The biggest difference between top matchups and everyone is strikeouts, 15% against 21% in Superstars Off.</p>
+<p>Walk him and he is on base 100% of the time. Pitch to him and he is on base, or has scored, about 44% of the time, or 48% in top matchups. The home run is what scares people, but more than three times out of four it doesn't happen, even in top matchups.</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Superstars Off, when pitched to</th><th colspan="2" class="g top">Out</th><th colspan="2" class="g top">Home run</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Bases empty</td>
+<td class="g">59.0%</td>
+<td>52.9%</td>
+<td class="g">17.1%</td>
+<td>21.6%</td>
+</tr>
+<tr>
+<td>Runner on 2nd or 3rd</td>
+<td class="g">53.4%</td>
+<td>50.0%</td>
+<td class="g">19.7%</td>
+<td>22.4%</td>
+</tr>
+<tr>
+<td>Bases loaded</td>
+<td class="g">50.3%</td>
+<td>49.4%</td>
+<td class="g">22.0%</td>
+<td>24.2%</td>
+</tr>
+<tr>
+<td>Two outs</td>
+<td class="g">56.9%</td>
+<td>50.8%</td>
+<td class="g">18.0%</td>
+<td>21.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>With walks counted, his plate appearances in Superstars Off end like this:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>How it ends</th>
+<th>All players</th>
+<th>Top matchups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Walk on purpose</td>
+<td>29.6%</td>
+<td>47.4%</td>
+</tr>
+<tr>
+<td>Out</td>
+<td>39.7%</td>
+<td>27.3%</td>
+</tr>
+<tr>
+<td>Hit</td>
+<td>29.7%</td>
+<td>24.5%</td>
+</tr>
+<tr>
+<td>Later walk or error</td>
+<td>0.9%</td>
+<td>0.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p>When a top player bats against any pitcher, Bowser makes an out 49.3% of the time and homers 23.5% of the time.</p>
+<h2>Stadium by stadium</h2>
+<p>This is Superstars Off, counting only the times he is pitched to. Strikeouts are part of the outs, and the small remainder is later walks and errors.</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Stadium</th><th colspan="2" class="g top">Out</th><th rowspan="2" class="g">Strikeout</th><th rowspan="2">Single</th><th rowspan="2">Double or triple</th><th colspan="2" class="g top">Home run</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Peach Garden</td>
+<td class="g">62.2%</td>
+<td>58.3%</td>
+<td class="g">21.3%</td>
+<td>17.2%</td>
+<td>16.1%</td>
+<td class="g">3.9%</td>
+<td>4.8%</td>
+</tr>
+<tr>
+<td>Yoshi Park</td>
+<td class="g">58.7%</td>
+<td>55.7%</td>
+<td class="g">20.0%</td>
+<td>14.4%</td>
+<td>6.8%</td>
+<td class="g">18.8%</td>
+<td>22.2%</td>
+</tr>
+<tr>
+<td>Mario Stadium</td>
+<td class="g">56.4%</td>
+<td>50.8%</td>
+<td class="g">22.1%</td>
+<td>12.8%</td>
+<td>8.3%</td>
+<td class="g">20.9%</td>
+<td>26.9%</td>
+</tr>
+<tr>
+<td>DK Jungle</td>
+<td class="g">55.5%</td>
+<td>52.1%</td>
+<td class="g">23.5%</td>
+<td>13.1%</td>
+<td>7.5%</td>
+<td class="g">22.5%</td>
+<td>25.8%</td>
+</tr>
+<tr>
+<td>Wario Palace</td>
+<td class="g">55.4%</td>
+<td>48.7%</td>
+<td class="g">21.2%</td>
+<td>13.0%</td>
+<td>7.7%</td>
+<td class="g">22.6%</td>
+<td>26.3%</td>
+</tr>
+<tr>
+<td>Bowser Castle</td>
+<td class="g">50.7%</td>
+<td>45.5%</td>
+<td class="g">20.2%</td>
+<td>17.4%</td>
+<td>9.7%</td>
+<td class="g">20.7%</td>
+<td>25.5%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Peach Garden is a different matchup.</strong> He homers on 4% of these plate appearances, against 19% to 23% elsewhere, and doubles about twice as often. Leaving it out, he makes an out 55.5% of the time and homers 21.0% of the time.</li>
+<li><strong>Bowser Castle is his best park.</strong> He makes the fewest outs there, mostly because he gets more singles. His home runs are about the same as at the other parks.</li>
+<li><strong>In top matchups he makes an out less than half the time at Bowser Castle and Wario Palace.</strong> Leaving out Peach Garden, top matchups come to 50.7% outs and 25.2% home runs.</li>
+</ul>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Stadium</th><th colspan="2" class="g top">Walked</th><th colspan="2" class="g top">Cost, runs</th><th colspan="2" class="g top">Cost, win chance</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Peach Garden</td>
+<td class="g">7.9%</td>
+<td>6.4%</td>
+<td class="g">+0.24 <small>(±0.10)</small></td>
+<td class="unclear">+0.22 <small>(±0.31)</small></td>
+<td class="g">+2.3 <small>(±0.9)</small></td>
+<td class="unclear">+1.4 <small>(±3.8)</small></td>
+</tr>
+<tr>
+<td>Yoshi Park</td>
+<td class="g">27.1%</td>
+<td>40.4%</td>
+<td class="g">+0.14 <small>(±0.05)</small></td>
+<td>+0.19 <small>(±0.11)</small></td>
+<td class="g">+1.6 <small>(±0.5)</small></td>
+<td>+2.0 <small>(±1.0)</small></td>
+</tr>
+<tr>
+<td>Mario Stadium</td>
+<td class="g">31.8%</td>
+<td>55.0%</td>
+<td class="g">+0.13 <small>(±0.04)</small></td>
+<td>+0.12 <small>(±0.10)</small></td>
+<td class="g">+1.4 <small>(±0.3)</small></td>
+<td>+1.4 <small>(±0.9)</small></td>
+</tr>
+<tr>
+<td>Wario Palace</td>
+<td class="g">34.3%</td>
+<td>53.0%</td>
+<td class="g">+0.10 <small>(±0.05)</small></td>
+<td>+0.14 <small>(±0.10)</small></td>
+<td class="g">+1.4 <small>(±0.4)</small></td>
+<td>+1.7 <small>(±1.0)</small></td>
+</tr>
+<tr>
+<td>DK Jungle</td>
+<td class="g">36.1%</td>
+<td>56.5%</td>
+<td class="g">+0.07 <small>(±0.06)</small></td>
+<td>+0.16 <small>(±0.11)</small></td>
+<td class="g">+1.1 <small>(±0.5)</small></td>
+<td>+1.4 <small>(±0.9)</small></td>
+</tr>
+<tr>
+<td>Bowser Castle</td>
+<td class="g">32.7%</td>
+<td>51.2%</td>
+<td class="g unclear">+0.05 <small>(±0.05)</small></td>
+<td class="unclear">+0.05 <small>(±0.10)</small></td>
+<td class="g">+1.3 <small>(±0.4)</small></td>
+<td>+1.2 <small>(±1.0)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>Across all players, walks cost the most where he makes the most outs, and the least at Bowser Castle and DK Jungle. No stadium shows walks saving runs overall. The gaps between neighboring stadiums are within the margins, but the one between Peach Garden and Bowser Castle is not.</p>
+<p>In top matchups he is walked more than half the time in four of the six stadiums, and almost never at Peach Garden. Those costs are too close to rank, and Peach Garden has only 113 walks behind it.</p>
+<h2>Contact quality matters most</h2>
+<p>This looks at what each swing turned into by how well he hit it: 43,613 fair balls Bowser hit in Superstars Off with a charge swing, against teams with a wall jumper in right field. His nice contact zone is large, so contact quality says where in it the ball was. 100% is right next to perfect, and 0% is right next to sour.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Contact</th>
+<th>Home run</th>
+<th>Double or triple</th>
+<th>Single</th>
+<th>Caught</th>
+<th>Wall jump catch</th>
+<th>Other out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sour</td>
+<td>0.0%</td>
+<td>1.4%</td>
+<td>1.7%</td>
+<td>96.5%</td>
+<td>0.0%</td>
+<td>0.5%</td>
+</tr>
+<tr>
+<td>Barely nice (0% to 20%)</td>
+<td>7.3%</td>
+<td>11.5%</td>
+<td>20.0%</td>
+<td>53.7%</td>
+<td>5.0%</td>
+<td>2.3%</td>
+</tr>
+<tr>
+<td>Nice, 20% to 40%</td>
+<td>16.4%</td>
+<td>13.7%</td>
+<td>20.4%</td>
+<td>41.8%</td>
+<td>5.3%</td>
+<td>2.3%</td>
+</tr>
+<tr>
+<td>Nice, 40% to 60%</td>
+<td>26.1%</td>
+<td>12.8%</td>
+<td>19.6%</td>
+<td>36.4%</td>
+<td>3.0%</td>
+<td>2.1%</td>
+</tr>
+<tr>
+<td>Nice, 60% to 80%</td>
+<td>33.4%</td>
+<td>12.0%</td>
+<td>19.4%</td>
+<td>31.3%</td>
+<td>2.0%</td>
+<td>1.9%</td>
+</tr>
+<tr>
+<td>Nice, 80% to 100%</td>
+<td>35.7%</td>
+<td>12.4%</td>
+<td>19.4%</td>
+<td>29.9%</td>
+<td>0.6%</td>
+<td>2.0%</td>
+</tr>
+<tr>
+<td>Perfect</td>
+<td>83.7%</td>
+<td>3.9%</td>
+<td>3.3%</td>
+<td>9.0%</td>
+<td>0.1%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>Nice, off the end of the bat</td>
+<td>26.7%</td>
+<td>12.2%</td>
+<td>19.5%</td>
+<td>37.4%</td>
+<td>1.9%</td>
+<td>2.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same in top matchups:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Contact, top matchups</th>
+<th>Home run</th>
+<th>Double or triple</th>
+<th>Single</th>
+<th>Caught</th>
+<th>Wall jump catch</th>
+<th>Other out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sour</td>
+<td>0.0%</td>
+<td>0.7%</td>
+<td>0.5%</td>
+<td>98.0%</td>
+<td>0.0%</td>
+<td>0.7%</td>
+</tr>
+<tr>
+<td>Barely nice (0% to 20%)</td>
+<td>5.8%</td>
+<td>10.9%</td>
+<td>20.1%</td>
+<td>54.0%</td>
+<td>6.4%</td>
+<td>2.7%</td>
+</tr>
+<tr>
+<td>Nice, 20% to 40%</td>
+<td>16.1%</td>
+<td>10.4%</td>
+<td>21.7%</td>
+<td>39.3%</td>
+<td>9.7%</td>
+<td>2.7%</td>
+</tr>
+<tr>
+<td>Nice, 40% to 60%</td>
+<td>25.8%</td>
+<td>12.4%</td>
+<td>21.0%</td>
+<td>33.2%</td>
+<td>5.6%</td>
+<td>2.0%</td>
+</tr>
+<tr>
+<td>Nice, 60% to 80%</td>
+<td>36.0%</td>
+<td>8.9%</td>
+<td>19.6%</td>
+<td>30.3%</td>
+<td>3.3%</td>
+<td>1.9%</td>
+</tr>
+<tr>
+<td>Nice, 80% to 100%</td>
+<td>43.2%</td>
+<td>11.3%</td>
+<td>19.6%</td>
+<td>23.2%</td>
+<td>0.8%</td>
+<td>1.9%</td>
+</tr>
+<tr>
+<td>Perfect</td>
+<td>89.0%</td>
+<td>4.1%</td>
+<td>2.7%</td>
+<td>4.1%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>Nice, off the end of the bat</td>
+<td>29.9%</td>
+<td>10.4%</td>
+<td>19.9%</td>
+<td>33.4%</td>
+<td>4.1%</td>
+<td>2.4%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>"Nice" covers a lot of ground.</strong> From the bottom of the zone to the top, home runs go from 7% to 36%, and catches from 54% to 30%.</li>
+<li><strong>Singles, doubles and triples barely move.</strong> Worse contact turns home runs into catches, not into smaller hits.</li>
+<li><strong>Wall jumps come on the lower half of nice contact.</strong> Those balls carry to the wall but not over it. Near perfect, they are gone.</li>
+<li><strong>The end of the bat is not weak contact.</strong> He homers on 27% of those, almost four times as often as on barely nice contact. The low end of the nice zone and sour contact are both on the inside, near his hands. The end of the bat runs out before the quality gets that low.</li>
+</ul>
+<h3>Wall jumps by stadium</h3>
+<p>This is the share of fair balls caught off the wall at each level, for all players.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stadium</th>
+<th>Barely nice (0% to 20%)</th>
+<th>Nice, 20% to 60%</th>
+<th>Nice, 60% to 100%</th>
+<th>End of the bat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bowser Castle</td>
+<td>10.4%</td>
+<td>5.5%</td>
+<td>0.9%</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td>Mario Stadium</td>
+<td>7.4%</td>
+<td>5.5%</td>
+<td>0.7%</td>
+<td>1.2%</td>
+</tr>
+<tr>
+<td>Wario Palace</td>
+<td>6.0%</td>
+<td>3.7%</td>
+<td>0.8%</td>
+<td>1.7%</td>
+</tr>
+<tr>
+<td>DK Jungle</td>
+<td>4.4%</td>
+<td>4.2%</td>
+<td>0.9%</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td>Yoshi Park</td>
+<td>0.2%</td>
+<td>4.9%</td>
+<td>2.3%</td>
+<td>4.2%</td>
+</tr>
+<tr>
+<td>Peach Garden</td>
+<td>0.0%</td>
+<td>0.3%</td>
+<td>2.1%</td>
+<td>1.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>And the home runs on those same balls:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stadium</th>
+<th>Barely nice (0% to 20%)</th>
+<th>Nice, 20% to 60%</th>
+<th>Nice, 60% to 100%</th>
+<th>End of the bat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bowser Castle</td>
+<td>6.2%</td>
+<td>24.8%</td>
+<td>36.4%</td>
+<td>30.0%</td>
+</tr>
+<tr>
+<td>Mario Stadium</td>
+<td>7.6%</td>
+<td>27.0%</td>
+<td>38.9%</td>
+<td>29.4%</td>
+</tr>
+<tr>
+<td>Wario Palace</td>
+<td>14.4%</td>
+<td>28.0%</td>
+<td>37.6%</td>
+<td>31.6%</td>
+</tr>
+<tr>
+<td>DK Jungle</td>
+<td>14.1%</td>
+<td>27.3%</td>
+<td>40.7%</td>
+<td>34.0%</td>
+</tr>
+<tr>
+<td>Yoshi Park</td>
+<td>1.0%</td>
+<td>14.7%</td>
+<td>41.7%</td>
+<td>27.0%</td>
+</tr>
+<tr>
+<td>Peach Garden</td>
+<td>0.0%</td>
+<td>0.3%</td>
+<td>8.2%</td>
+<td>5.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bowser Castle and Mario Stadium get the most out of bad contact.</strong> At Bowser Castle a barely nice ball is more likely to be caught off the wall than to leave the park. At Yoshi Park and Peach Garden those balls die before the wall, so the wall jumps come on better contact.</p>
+<h2>Chemistry on base</h2>
+<p>Chemistry counts when a runner has 90 or more with Bowser. This compares him with runners on base, with and without one of those, when he is pitched to in Superstars Off.</p>
+<figure class="dumb"><figcaption>Bowser with runners on, with and without good chemistry on base (Superstars Off)</figcaption><p class="key"><i class="dot off"></i>No good chemistry <i class="dot on"></i>Good chemistry</p><div class="panels"><div class="panel"><p class="pt">Makes an out</p><p class="pg">Every time he is pitched to</p><div class="dr"><span>All players</span><div class="track"><i class="bar" style="left:76.31%;width:9.54%"></i><i class="dot off" style="left:85.85%" title="All players, no good chemistry: 55.8%"></i><b class="r" style="left:85.85%">56%</b><i class="dot on" style="left:76.31%" title="All players, good chemistry: 49.6%"></i><b class="l" style="left:76.31%">50%</b></div></div><div class="dr"><span>Top matchups</span><div class="track"><i class="bar" style="left:70.15%;width:11.08%"></i><i class="dot off" style="left:81.23%" title="Top matchups, no good chemistry: 52.8%"></i><b class="r" style="left:81.23%">53%</b><i class="dot on" style="left:70.15%" title="Top matchups, good chemistry: 45.6%"></i><b class="l" style="left:70.15%">46%</b></div></div><p class="pg">Fair balls, by contact quality</p><div class="dr"><span>Nice, 0–20%</span><div class="track"><i class="bar" style="left:74.92%;width:20.62%"></i><i class="dot off" style="left:95.54%" title="Nice, 0–20%, no good chemistry: 62.1%"></i><b class="r" style="left:95.54%">62%</b><i class="dot on" style="left:74.92%" title="Nice, 0–20%, good chemistry: 48.7%"></i><b class="l" style="left:74.92%">49%</b></div></div><div class="dr"><span>Nice, 20–40%</span><div class="track"><i class="bar" style="left:59.38%;width:16.92%"></i><i class="dot off" style="left:76.31%" title="Nice, 20–40%, no good chemistry: 49.6%"></i><b class="r" style="left:76.31%">50%</b><i class="dot on" style="left:59.38%" title="Nice, 20–40%, good chemistry: 38.6%"></i><b class="l" style="left:59.38%">39%</b></div></div><div class="dr"><span>Nice, 40–60%</span><div class="track"><i class="bar" style="left:53.38%;width:9.08%"></i><i class="dot off" style="left:62.46%" title="Nice, 40–60%, no good chemistry: 40.6%"></i><b class="r" style="left:62.46%">41%</b><i class="dot on" style="left:53.38%" title="Nice, 40–60%, good chemistry: 34.7%"></i><b class="l" style="left:53.38%">35%</b></div></div><div class="dr"><span>Nice, 60–80%</span><div class="track"><i class="bar" style="left:48.15%;width:4.00%"></i><i class="dot off" style="left:52.15%" title="Nice, 60–80%, no good chemistry: 33.9%"></i><b class="r" style="left:52.15%">34%</b><i class="dot on" style="left:48.15%" title="Nice, 60–80%, good chemistry: 31.3%"></i><b class="l" style="left:48.15%">31%</b></div></div><div class="dr"><span>Nice, 80–100%</span><div class="track"><i class="bar" style="left:42.92%;width:7.23%"></i><i class="dot off" style="left:50.15%" title="Nice, 80–100%, no good chemistry: 32.6%"></i><b class="r" style="left:50.15%">33%</b><i class="dot on" style="left:42.92%" title="Nice, 80–100%, good chemistry: 27.9%"></i><b class="l" style="left:42.92%">28%</b></div></div></div><div class="panel"><p class="pt">Home run</p><p class="pg">Every time he is pitched to</p><div class="dr"><span>All players</span><div class="track"><i class="bar" style="left:28.31%;width:7.69%"></i><i class="dot off" style="left:28.31%" title="All players, no good chemistry: 18.4%"></i><b class="l" style="left:28.31%">18%</b><i class="dot on" style="left:36.00%" title="All players, good chemistry: 23.4%"></i><b class="r" style="left:36.00%">23%</b></div></div><div class="dr"><span>Top matchups</span><div class="track"><i class="bar" style="left:32.00%;width:9.54%"></i><i class="dot off" style="left:32.00%" title="Top matchups, no good chemistry: 20.8%"></i><b class="l" style="left:32.00%">21%</b><i class="dot on" style="left:41.54%" title="Top matchups, good chemistry: 27.0%"></i><b class="r" style="left:41.54%">27%</b></div></div><p class="pg">Fair balls, by contact quality</p><div class="dr"><span>Nice, 0–20%</span><div class="track"><i class="bar" style="left:9.69%;width:12.46%"></i><i class="dot off" style="left:9.69%" title="Nice, 0–20%, no good chemistry: 6.3%"></i><b class="l" style="left:9.69%">6%</b><i class="dot on" style="left:22.15%" title="Nice, 0–20%, good chemistry: 14.4%"></i><b class="r" style="left:22.15%">14%</b></div></div><div class="dr"><span>Nice, 20–40%</span><div class="track"><i class="bar" style="left:24.00%;width:15.38%"></i><i class="dot off" style="left:24.00%" title="Nice, 20–40%, no good chemistry: 15.6%"></i><b class="l" style="left:24.00%">16%</b><i class="dot on" style="left:39.38%" title="Nice, 20–40%, good chemistry: 25.6%"></i><b class="r" style="left:39.38%">26%</b></div></div><div class="dr"><span>Nice, 40–60%</span><div class="track"><i class="bar" style="left:38.77%;width:12.15%"></i><i class="dot off" style="left:38.77%" title="Nice, 40–60%, no good chemistry: 25.2%"></i><b class="l" style="left:38.77%">25%</b><i class="dot on" style="left:50.92%" title="Nice, 40–60%, good chemistry: 33.1%"></i><b class="r" style="left:50.92%">33%</b></div></div><div class="dr"><span>Nice, 60–80%</span><div class="track"><i class="bar" style="left:51.38%;width:0.62%"></i><i class="dot off" style="left:51.38%" title="Nice, 60–80%, no good chemistry: 33.4%"></i><b class="l" style="left:51.38%">33%</b><i class="dot on" style="left:52.00%" title="Nice, 60–80%, good chemistry: 33.8%"></i><b class="r" style="left:52.00%">34%</b></div></div><div class="dr"><span>Nice, 80–100%</span><div class="track"><i class="bar" style="left:54.62%;width:4.77%"></i><i class="dot off" style="left:54.62%" title="Nice, 80–100%, no good chemistry: 35.5%"></i><b class="l" style="left:54.62%">36%</b><i class="dot on" style="left:59.38%" title="Nice, 80–100%, good chemistry: 38.6%"></i><b class="r" style="left:59.38%">39%</b></div></div></div></div></figure>
+
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>When pitched to, runners on</th>
+<th>Out</th>
+<th>Hit</th>
+<th>Home run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No good chemistry</td>
+<td>55.8%</td>
+<td>42.6%</td>
+<td>18.4%</td>
+</tr>
+<tr>
+<td>Good chemistry</td>
+<td>49.6%</td>
+<td>49.0%</td>
+<td>23.4%</td>
+</tr>
+<tr>
+<td>No good chemistry, top matchups</td>
+<td>52.8%</td>
+<td>45.4%</td>
+<td>20.8%</td>
+</tr>
+<tr>
+<td>Good chemistry, top matchups</td>
+<td>45.6%</td>
+<td>52.6%</td>
+<td>27.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Comparing the same hitter with the same runners and outs gives nearly the same answer: 6.3 (±1.7) points fewer outs and 5.0 (±1.3) points more home runs. In top matchups it is 5.2 (±4.0) fewer outs and 5.5 (±4.1) more home runs.</p>
+<p><strong>With good chemistry on base, Bowser making an out more than half the time stops being true.</strong> It is about even across all players, and he is on the winning side of it in top matchups.</p>
+<p>Chemistry helps his weak contact the most. It adds power rather than better contact, so balls that would have died now carry:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>With runners on</th>
+<th>Out, no chemistry</th>
+<th>Out, chemistry</th>
+<th>Home run, no chemistry</th>
+<th>Home run, chemistry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sour</td>
+<td>97.0%</td>
+<td>96.7%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>Barely nice (0% to 20%)</td>
+<td>62.1%</td>
+<td>48.7%</td>
+<td>6.3%</td>
+<td>14.4%</td>
+</tr>
+<tr>
+<td>Nice, 20% to 40%</td>
+<td>49.6%</td>
+<td>38.6%</td>
+<td>15.6%</td>
+<td>25.6%</td>
+</tr>
+<tr>
+<td>Nice, 40% to 60%</td>
+<td>40.6%</td>
+<td>34.7%</td>
+<td>25.2%</td>
+<td>33.1%</td>
+</tr>
+<tr>
+<td>Nice, 60% to 80%</td>
+<td>33.9%</td>
+<td>31.3%</td>
+<td>33.4%</td>
+<td>33.8%</td>
+</tr>
+<tr>
+<td>Nice, 80% to 100%</td>
+<td>32.6%</td>
+<td>27.9%</td>
+<td>35.5%</td>
+<td>38.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>By stadium, when he is pitched to with runners on:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stadium</th>
+<th>Out, no chemistry</th>
+<th>Out, chemistry</th>
+<th>Home run, no chemistry</th>
+<th>Home run, chemistry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peach Garden</td>
+<td>62.1%</td>
+<td>52.2%</td>
+<td>3.5%</td>
+<td>7.9%</td>
+</tr>
+<tr>
+<td>Yoshi Park</td>
+<td>58.1%</td>
+<td>50.7%</td>
+<td>18.5%</td>
+<td>25.3%</td>
+</tr>
+<tr>
+<td>Mario Stadium</td>
+<td>56.0%</td>
+<td>49.7%</td>
+<td>20.8%</td>
+<td>26.4%</td>
+</tr>
+<tr>
+<td>DK Jungle</td>
+<td>54.9%</td>
+<td>51.2%</td>
+<td>22.5%</td>
+<td>26.5%</td>
+</tr>
+<tr>
+<td>Wario Palace</td>
+<td>54.5%</td>
+<td>48.5%</td>
+<td>22.1%</td>
+<td>28.5%</td>
+</tr>
+<tr>
+<td>Bowser Castle</td>
+<td>50.1%</td>
+<td>44.8%</td>
+<td>20.5%</td>
+<td>27.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>It also changes what a walk costs.</strong> With good chemistry on base a walk costs about nothing in runs, −0.03 (±0.06). With runners on and no good chemistry it costs +0.11 (±0.04). Pitchers barely react: they walk him 34% of the time either way, and 56% against 52% in top matchups. Top matchups alone have too few walks to separate the two costs.</p>
+<p>In Superstars On and Big Balla the effect points the same way, 4 and 8 points fewer outs, but only Big Balla's is bigger than its margin.</p>
+<h2>The average walk is a mistake</h2>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Superstars Off</th><th colspan="2" class="g top">Walked</th><th colspan="2" class="g top">Cost, runs</th><th colspan="2" class="g top">Cost, win chance</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td><i class="c c-bowser"></i>Bowser</td>
+<td class="g">29.6%</td>
+<td>47.4%</td>
+<td class="g">+0.10 <small>(±0.02)</small></td>
+<td>+0.13 <small>(±0.05)</small></td>
+<td class="g">+1.4 <small>(±0.2)</small></td>
+<td>+1.5 <small>(±0.4)</small></td>
+</tr>
+<tr>
+<td><i class="c c-petey"></i>Petey</td>
+<td class="g">7.4%</td>
+<td>7.9%</td>
+<td class="g">+0.29 <small>(±0.04)</small></td>
+<td>+0.18 <small>(±0.07)</small></td>
+<td class="g">+2.1 <small>(±0.4)</small></td>
+<td>+1.7 <small>(±0.7)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>The outs explain why. A walk turns a better than even chance of an out into a certain runner.</p>
+<h2>Skill level: top players walk him most</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Hitter and pitcher</th>
+<th>Plate appearances</th>
+<th>Walked</th>
+<th>Cost, runs</th>
+<th>Cost, win chance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both under 1500</td>
+<td>27,749</td>
+<td>20.5%</td>
+<td>+0.11 <small>(±0.04)</small></td>
+<td>+1.4 <small>(±0.4)</small></td>
+</tr>
+<tr>
+<td>Both 1500 to 1699</td>
+<td>5,663</td>
+<td>33.7%</td>
+<td>+0.10 <small>(±0.08)</small></td>
+<td>+1.3 <small>(±0.8)</small></td>
+</tr>
+<tr>
+<td>Both top players</td>
+<td>19,909</td>
+<td>47.4%</td>
+<td>+0.13 <small>(±0.05)</small></td>
+<td>+1.5 <small>(±0.4)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>Top players walk Bowser more than twice as often as players under 1500 do, and the price per walk is about the same. That makes the habit more expensive for them, because they do it so much more.</p>
+<p>As a tougher check, we compared walks and non-walks inside the same game, so the hitter, pitcher and day are identical. In top matchups a walk still cost +0.08 (±0.06) runs and +1.3 (±0.6) points of win chance. The size is less certain than the direction: somewhere around 0.08 to 0.13 runs. If we count only the very highest ratings (both players 1700+), the estimates run from +0.02 to +0.09 runs, so the very best may lose less. No version shows walks saving runs on average.</p>
+<p>The gap between the two players matters more than their level:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pitcher compared with hitter</th>
+<th>Walked</th>
+<th>Cost, runs</th>
+<th>Cost, win chance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200+ points better</td>
+<td>24.6%</td>
+<td class="unclear">+0.04 <small>(±0.04)</small></td>
+<td>+0.5 <small>(±0.4)</small></td>
+</tr>
+<tr>
+<td>Within 100 points</td>
+<td>33.8%</td>
+<td>+0.08 <small>(±0.03)</small></td>
+<td>+1.5 <small>(±0.3)</small></td>
+</tr>
+<tr>
+<td>200+ points worse</td>
+<td>27.6%</td>
+<td>+0.21 <small>(±0.06)</small></td>
+<td>+1.8 <small>(±0.4)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>The weaker pitcher has the most reason to fear Bowser, yet pays the most for walking him. The likely reason is that the hitters behind Bowser also do damage against a weaker pitcher.</p>
+<h2>Outs decide it</h2>
+<p>This is where the average hides the real answer.</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Situation</th><th colspan="2" class="g top">Walked</th><th colspan="2" class="g top">Cost, runs</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Nobody out</td>
+<td class="g">25%</td>
+<td>41%</td>
+<td class="g">+0.21 <small>(±0.05)</small></td>
+<td>+0.30 <small>(±0.09)</small></td>
+</tr>
+<tr>
+<td>One out</td>
+<td class="g">30%</td>
+<td>47%</td>
+<td class="g">+0.14 <small>(±0.04)</small></td>
+<td>+0.14 <small>(±0.07)</small></td>
+</tr>
+<tr>
+<td>Two outs</td>
+<td class="g">37%</td>
+<td>58%</td>
+<td class="g">−0.06 <small>(±0.04)</small></td>
+<td>−0.08 <small>(±0.07)</small></td>
+</tr>
+<tr>
+<td>Two outs, 1st open, runner on 2nd or 3rd</td>
+<td class="g">39%</td>
+<td>65%</td>
+<td class="g">−0.17 <small>(±0.10)</small></td>
+<td>−0.28 <small>(±0.24)</small></td>
+</tr>
+<tr>
+<td>Bases loaded, nobody or one out</td>
+<td class="g">19%</td>
+<td>33%</td>
+<td class="g">+0.41 <small>(±0.19)</small></td>
+<td class="unclear">+0.17 <small>(±0.34)</small></td>
+</tr>
+<tr>
+<td>Bases loaded, two outs</td>
+<td class="g">19%</td>
+<td>40%</td>
+<td class="g">+0.53 <small>(±0.19)</small></td>
+<td>+0.58 <small>(±0.29)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>The first three rows leave out bases loaded. The fourth row is part of the third.</p>
+<ul>
+<li><strong>Walks only pay off with two outs.</strong> One more out ends the inning, so the extra runner matters less. Top players see about the same benefit as everyone else.</li>
+<li><strong>Nobody out is the worst common spot.</strong> Top pitchers still walk him 41% of the time there, and each one costs 0.30 runs.</li>
+<li><strong>Two thirds of top-level walks come with nobody or one out.</strong></li>
+<li><strong>Bases loaded is a bad walk overall.</strong> At the top level it is clearly bad with two outs. With nobody or one out there are only 188 such walks, too few to settle the run cost.</li>
+</ul>
+<p>In late and close spots (last three innings, within two runs), a walk costs 3.4 (±0.8) points of win chance across all players and 3.7 (±1.9) in top matchups.</p>
+<h2>Who bats next</h2>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Next hitter</th><th colspan="2" class="g top">Bowser walked</th><th colspan="2" class="g top">Cost, runs</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td><i class="c c-bro-h"></i>Any Bro</td>
+<td class="g">17%</td>
+<td>21%</td>
+<td class="g">+0.30 <small>(±0.06)</small></td>
+<td>+0.24 <small>(±0.17)</small></td>
+</tr>
+<tr>
+<td><i class="c c-toadsworth"></i>Toadsworth</td>
+<td class="g">35%</td>
+<td>too few</td>
+<td class="g unclear">+0.12 <small>(±0.15)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-birdo"></i>Birdo</td>
+<td class="g">37%</td>
+<td>48%</td>
+<td class="g">+0.11 <small>(±0.05)</small></td>
+<td class="unclear">+0.09 <small>(±0.09)</small></td>
+</tr>
+<tr>
+<td><i class="c c-dk"></i>DK</td>
+<td class="g">43%</td>
+<td>52%</td>
+<td class="g">+0.10 <small>(±0.05)</small></td>
+<td>+0.13 <small>(±0.07)</small></td>
+</tr>
+<tr>
+<td><i class="c c-mario"></i>Mario</td>
+<td class="g">34%</td>
+<td>45%</td>
+<td class="g">+0.09 <small>(±0.08)</small></td>
+<td>+0.15 <small>(±0.14)</small></td>
+</tr>
+<tr>
+<td><i class="c c-petey"></i>Petey</td>
+<td class="g">20%</td>
+<td>too few</td>
+<td class="g unclear">+0.08 <small>(±0.10)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
+<td class="g">40%</td>
+<td>58%</td>
+<td class="g unclear">+0.06 <small>(±0.07)</small></td>
+<td>+0.14 <small>(±0.13)</small></td>
+</tr>
+<tr>
+<td><i class="c c-bowser-jr"></i>Bowser Jr</td>
+<td class="g">30%</td>
+<td>too few</td>
+<td class="g unclear">+0.03 <small>(±0.09)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-boo"></i>Boo</td>
+<td class="g">30%</td>
+<td>too few</td>
+<td class="g unclear">−0.03 <small>(±0.11)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-king-boo"></i>King Boo</td>
+<td class="g">26%</td>
+<td>48%</td>
+<td class="g unclear">−0.06 <small>(±0.09)</small></td>
+<td class="unclear">+0.09 <small>(±0.20)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pitchers already avoid walking Bowser in front of a Bro, and across all players they are right: Bros have good chemistry with him, so the walk also powers up the next charge. DK gets less respect. Across all players, pitchers walk Bowser most often in front of him, and it costs them about as much as an average walk. In top matchups they walk him most in front of Magikoopa and DK, and the costs are too close to rank. "Too few" means under 500 plate appearances.</p>
+<h2>Who backs him up best</h2>
+<p>This counts what Bowser and the next hitter produce together, whether Bowser is walked or pitched to. It is in runs per 100 Bowser plate appearances, compared with the average hitter behind him, and adjusts for both players, the situation, the stadium and which other strong hitters are on the team.</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Next hitter</th><th rowspan="2">Plate appearances</th><th colspan="2" class="g top">Runs per 100</th></tr><tr><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td><i class="c c-birdo"></i>Birdo</td>
+<td>13,507</td>
+<td class="g">+4 <small>(±2)</small></td>
+<td class="unclear">+2 <small>(±3)</small></td>
+</tr>
+<tr>
+<td><i class="c c-toadsworth"></i>Toadsworth</td>
+<td>1,310</td>
+<td class="g unclear">+4 <small>(±5)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-bro-h"></i>Any Bro</td>
+<td>25,234</td>
+<td class="g">+4 <small>(±2)</small></td>
+<td class="unclear">+3 <small>(±10)</small></td>
+</tr>
+<tr>
+<td><i class="c c-petey"></i>Petey</td>
+<td>7,060</td>
+<td class="g unclear">+3 <small>(±3)</small></td>
+<td class="unclear">+13 <small>(±13)</small></td>
+</tr>
+<tr>
+<td><i class="c c-mario"></i>Mario</td>
+<td>4,440</td>
+<td class="g unclear">+3 <small>(±4)</small></td>
+<td>+7 <small>(±6)</small></td>
+</tr>
+<tr>
+<td><i class="c c-dk"></i>DK</td>
+<td>18,534</td>
+<td class="g unclear">+2 <small>(±2)</small></td>
+<td class="unclear">−1 <small>(±3)</small></td>
+</tr>
+<tr>
+<td><i class="c c-luigi"></i>Luigi</td>
+<td>1,282</td>
+<td class="g unclear">−2 <small>(±6)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
+<td>6,716</td>
+<td class="g unclear">−2 <small>(±2)</small></td>
+<td class="unclear">−1 <small>(±4)</small></td>
+</tr>
+<tr>
+<td><i class="c c-king-boo"></i>King Boo</td>
+<td>5,175</td>
+<td class="g">−5 <small>(±3)</small></td>
+<td class="unclear">−6 <small>(±8)</small></td>
+</tr>
+<tr>
+<td><i class="c c-yoshi"></i>Yoshi</td>
+<td>1,907</td>
+<td class="g">−6 <small>(±4)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-dry-bones-g"></i>Dry Bones</td>
+<td>958</td>
+<td class="g">−9 <small>(±6)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-boo"></i>Boo</td>
+<td>2,976</td>
+<td class="g">−10 <small>(±4)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-bowser-jr"></i>Bowser Jr</td>
+<td>3,918</td>
+<td class="g">−13 <small>(±3)</small></td>
+<td>−18 <small>(±12)</small></td>
+</tr>
+<tr>
+<td><i class="c c-wario"></i>Wario</td>
+<td>1,306</td>
+<td class="g">−14 <small>(±6)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-waluigi"></i>Waluigi</td>
+<td>1,153</td>
+<td class="g">−17 <small>(±5)</small></td>
+<td>too few</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>There is no single best one.</strong> Birdo, Toadsworth, the Bros, Petey, Mario and DK are too close to separate.</li>
+<li><strong>They get there in different ways.</strong> Behind Bowser, a Bro or Petey means he gets pitched to: he is walked 17% and 20% of the time. In front of DK he is walked 43% of the time, and DK bats with him on base.</li>
+<li><strong>The next hitter doesn't change Bowser's own results much.</strong> What he adds in his own plate appearance is within about 5 runs per 100 whoever is behind him. The gaps come from what the next hitter does.</li>
+<li><strong>In top matchups little is clear.</strong> Bowser Jr is below average there too. Mario and Petey have the highest numbers, but their margins are almost as big.</li>
+</ul>
+<p>Superstars On and Big Balla have fewer games. A Bro is the best hitter behind Bowser in both, +8 (±5) in Superstars On and +10 (±7) in Big Balla, and King Boo is close in Superstars On at +7 (±7). Bowser Jr is the worst in Superstars On, −14 (±8).</p>
+<h2>Petey is an even worse walk</h2>
+<p>Petey is walked far less, but each walk costs almost three times as much as a Bowser walk. In top matchups he is walked 7.9% of the time, and the cost is +0.18 (±0.07) runs and +1.7 (±0.7) points of win chance. Even two outs doesn't rescue it: +0.11 (±0.04) runs across all players. We found no common situation in Superstars Off where walking Petey clearly pays.</p>
+<h2>Superstars On and Big Balla</h2>
+<p>The heavies here are Bowser, Petey, the Bros, King Boo, DK and Pianta. Pianta isn't really a heavy in Superstars Off, but is in these two modes.</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Mode</th><th rowspan="2">Hitter</th><th colspan="2" class="g top">Walked</th><th colspan="2" class="g top">Cost, runs</th><th colspan="2" class="g top">Cost, win chance</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Superstars On</td>
+<td><i class="c c-bowser"></i>Bowser</td>
+<td class="g">8.1%</td>
+<td>6.3%</td>
+<td class="g">+0.21 <small>(±0.11)</small></td>
+<td class="unclear">+0.07 <small>(±0.24)</small></td>
+<td class="g">+1.8 <small>(±1.2)</small></td>
+<td class="unclear">−0.5 <small>(±3.3)</small></td>
+</tr>
+<tr>
+<td>Superstars On</td>
+<td><i class="c c-petey"></i>Petey</td>
+<td class="g">4.3%</td>
+<td>3.3%</td>
+<td class="g">+0.35 <small>(±0.17)</small></td>
+<td class="unclear">+0.30 <small>(±0.40)</small></td>
+<td class="g">+3.1 <small>(±1.7)</small></td>
+<td class="unclear">+2.9 <small>(±4.6)</small></td>
+</tr>
+<tr>
+<td>Superstars On</td>
+<td><i class="c c-pianta-r"></i>Pianta</td>
+<td class="g">2.5%</td>
+<td>3.0%</td>
+<td class="g">+0.49 <small>(±0.28)</small></td>
+<td>+0.59 <small>(±0.41)</small></td>
+<td class="g">+5.2 <small>(±2.3)</small></td>
+<td>+7.3 <small>(±6.5)</small></td>
+</tr>
+<tr>
+<td>Superstars On</td>
+<td>All six heavies</td>
+<td class="g">3.7%</td>
+<td>3.3%</td>
+<td class="g">+0.27 <small>(±0.08)</small></td>
+<td>+0.19 <small>(±0.17)</small></td>
+<td class="g">+2.3 <small>(±0.7)</small></td>
+<td>+1.8 <small>(±1.7)</small></td>
+</tr>
+<tr>
+<td>Big Balla</td>
+<td><i class="c c-bowser"></i>Bowser</td>
+<td class="g">16.6%</td>
+<td>7.7%</td>
+<td class="g unclear">+0.04 <small>(±0.10)</small></td>
+<td class="unclear">+0.14 <small>(±0.34)</small></td>
+<td class="g unclear">+0.1 <small>(±0.9)</small></td>
+<td class="unclear">+0.8 <small>(±3.4)</small></td>
+</tr>
+<tr>
+<td>Big Balla</td>
+<td><i class="c c-petey"></i>Petey</td>
+<td class="g">6.6%</td>
+<td>3.9%</td>
+<td class="g">+0.21 <small>(±0.14)</small></td>
+<td class="unclear">+0.12 <small>(±0.36)</small></td>
+<td class="g unclear">+0.7 <small>(±1.5)</small></td>
+<td class="unclear">−0.4 <small>(±4.0)</small></td>
+</tr>
+<tr>
+<td>Big Balla</td>
+<td><i class="c c-pianta-r"></i>Pianta</td>
+<td class="g">2.5%</td>
+<td>1.8%</td>
+<td class="g">+0.27 <small>(±0.24)</small></td>
+<td class="unclear">−0.20 <small>(±0.43)</small></td>
+<td class="g unclear">+1.2 <small>(±2.0)</small></td>
+<td class="unclear">−2.2 <small>(±3.7)</small></td>
+</tr>
+<tr>
+<td>Big Balla</td>
+<td>All six heavies</td>
+<td class="g">6.7%</td>
+<td>3.5%</td>
+<td class="g">+0.10 <small>(±0.06)</small></td>
+<td class="unclear">+0.10 <small>(±0.16)</small></td>
+<td class="g">+0.8 <small>(±0.6)</small></td>
+<td class="unclear">+0.8 <small>(±1.6)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>Superstars On follows the same pattern as Superstars Off. A likely reason is that lineups with superstars are deeper, so the next hitter is dangerous too. In Big Balla, walking Bowser is close to break-even.</p>
+<p>Top matchups have few walks in these modes, the opposite of Superstars Off, so most of those numbers can't say anything on their own. All six heavies together, a walk still costs runs in Superstars On, and Big Balla isn't clear.</p>
+<p>When both players are under 1500, the six heavies are walked 4.1% of the time in Superstars On, at a cost of +0.42 (±0.21) runs. In Big Balla they are walked 13.4% of the time, at +0.04 (±0.07) runs.</p>
+<h2>Limits</h2>
+<ul>
+<li>Walks aren't handed out at random. We adjust for the situation and both ratings, and the same-game check agrees, but a pitcher may walk him for reasons the data can't see, such as struggling that day.</li>
+<li>We can't see intent. A few of these walks were accidents, and some attempts to hit him were swung at and count as pitching to him. Counting only first-pitch hit by pitches gives the same cost (+0.10 runs).</li>
+<li>Contact quality is measured on fair balls only, so that section leaves out swings that miss or go foul.</li>
+<li>The next hitter and situation tables cut the data finely, so read the small differences loosely.</li>
+</ul>
+<h2>Biggest takeaways</h2>
+<ul>
+<li><strong>Bowser makes an out more than half the time he is pitched to.</strong> It's 57% in Superstars Off, and still 52% when both players are top players.</li>
+<li><strong>The average walk helps his team.</strong> It costs the pitcher about 0.10 runs, or 0.13 between top players, who walk him 47% of the time.</li>
+<li><strong>Outs decide it.</strong> Leaving out bases loaded, a walk costs 0.21 runs with nobody out and saves 0.06 with two outs.</li>
+<li><strong>Contact quality is what separates a home run from an out.</strong> Barely nice contact leaves the park 7% of the time, and perfect contact 84%.</li>
+<li><strong>Good chemistry on base changes the matchup.</strong> His outs drop from 56% to 50%, and a walk then costs about nothing.</li>
+</ul>
+<p>You can try the decision yourself on real at-bats in <a href="https://vicklessfalcon.github.io/walk_or_pitch/">Walk or pitch to Bowser?</a></p>
+<footer>Fan-made research using data from the Project Rio community database. Not affiliated with Nintendo or Project Rio. Stats are defined in the <a href="https://vicklessfalcon.github.io/msb_stats_glossary/">stats glossary</a>.</footer>
+</main></body></html>

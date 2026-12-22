@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much is a wall jumper worth?</title>
+<meta name="description" content="Every ball caught off the wall saves 1.0 to 1.3 runs, because about half of them would have been home runs. With one wall jumper that adds up to about 0.16 runs per 9 innings in Superstars Off and about 0.3 in Superstars On and Big Balla. Top players get two to four times as much out of them as players under 1500. Toadette is the best of the six in right field in Superstars Off and Big Balla. A second wall jumper does catch more balls in Superstars On and Big Balla, but barely any in Superstars Off, where teams with two don&#x27;t allow fewer runs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #14171c); --ink: light-dark(#1b1b1b, #e8e6e1); --muted: light-dark(#5c5c5c, #a9a69f); --line: light-dark(#cfcfcf, #3a3f47); --panel: light-dark(#f3f3f1, #1e2229); --link: light-dark(#1f4e8c, #8db8ee);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; --cond: "Lalezar", "Arial Black", sans-serif; }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+main { max-width: 880px; margin: 0 auto; padding: 40px 20px 60px; }
+h1, h2, h3 { font-family: var(--cond); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(34px, 7vw, 50px); line-height: 1.05; margin: 0 0 8px; }
+h2 { font-size: 29px; line-height: 1.15; margin: 40px 0 8px; }
+h3 { font-size: 22px; line-height: 1.2; margin: 28px 0 6px; }
+a { color: var(--link); }
+.meta, .back, footer { color: var(--muted); font-size: 15px; }
+.abstract { background: var(--panel); padding: 16px 20px; margin: 24px 0; }
+.abstract h2 { margin: 0; font-size: 22px; }
+.abstract p { margin: 4px 0 0; }
+.scroll { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; border-block: 2px solid var(--ink); }
+th, td { padding: 7px 9px; text-align: left; font-variant-numeric: tabular-nums; }
+th { border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+th.top { border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+th.top, th[rowspan] { white-space: normal; }
+thead tr + tr th { font-weight: 400; color: var(--muted); font-size: 13.5px; padding-top: 3px; white-space: nowrap; }
+.g { border-left: 1px solid var(--line); padding-left: 10px; }
+td { white-space: nowrap; }
+td.list { white-space: normal; }
+td small { color: var(--muted); font-size: 12.5px; }
+td.unclear { background: light-dark(#fdf3d3, #3b331c); }
+tr + tr td { border-top: 1px solid var(--line); }
+.papers { list-style: none; padding: 0; }
+.papers li { border-top: 1px solid var(--line); padding: 18px 0; }
+.papers h2, .papers p { margin: 0 0 4px; }
+footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 14px; }
+.dumb { --off: light-dark(#eb6834, #d95926); --on: light-dark(#2a78d6, #3987e5); margin: 20px 0; font-size: 14px; line-height: 1.3; }
+.dumb figcaption { font-weight: 600; font-size: 16px; }
+.dumb p { margin: 0; }
+.dumb .key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 14px; }
+.dumb .key .on { margin-left: 12px; }
+.dumb .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 32px; }
+.dumb .pt { font-weight: 600; font-size: 16px; }
+.dumb .pg { color: var(--muted); margin: 10px 0 2px; }
+.dumb .dr { white-space: nowrap; display: grid; grid-template-columns: 112px 1fr; align-items: center; height: 30px; }
+.dumb .track { position: relative; height: 30px; margin: 0 38px 0 26px; }
+.dumb .track::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--line); }
+.dumb .bar { position: absolute; top: calc(50% - 1px); height: 3px; background: var(--muted); }
+.dumb .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--on); }
+.dumb .off { background: var(--off); }
+.dumb .track .dot { position: absolute; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--bg); }
+.dumb .track b { position: absolute; top: 50%; font-weight: 400; font-variant-numeric: tabular-nums; background: var(--bg); padding: 0 2px; }
+.dumb .track .l { transform: translate(calc(-100% - 9px), -50%); }
+.dumb .track .r { transform: translate(9px, -50%); }
+.c { display: inline-block; width: 27px; height: 27px; margin: -4px 7px -4px 0; vertical-align: middle; background: center / contain no-repeat; }
+.who { display: block; white-space: nowrap; line-height: 2; }
+.faces { margin: 0 0 10px; }
+.faces .c { width: 48px; height: 48px; margin: 0 6px 0 0; }
+.papers .faces .c { width: 34px; height: 34px; }
+.team { display: block; }
+.team .c { margin: 0 4px 0 0; }
+.spider, .spkey { --a: light-dark(#2a78d6, #3987e5); --b: light-dark(#6b6b6b, #a9a69f); --low: light-dark(#eb6834, #d95926); }
+.spider { margin: 0; }
+.spider svg { display: block; width: 100%; height: auto; }
+.spider .ring { fill: none; stroke: var(--line); stroke-width: .8; }
+.spider .a { fill: var(--a); fill-opacity: .2; stroke: var(--a); stroke-width: 2; stroke-linejoin: round; }
+.spider .b { fill: none; stroke: var(--b); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.spider.big .b { stroke: var(--low); stroke-width: 2; stroke-dasharray: none; fill: var(--low); fill-opacity: .12; }
+.spider .dot { fill: var(--a); stroke: var(--bg); stroke-width: 1; }
+.spider .hit { fill: transparent; }
+.spider text { fill: var(--ink); font: 12px var(--sans); }
+.spider .v { fill: var(--muted); font-weight: 600; }
+.spider.type { float: right; width: 354px; margin: -34px 0 8px 24px; }
+h3:has(+ .type), h2 { clear: both; }
+.spkey { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+.spkey i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--a); margin-right: 7px; vertical-align: middle; }
+.spkey .avg { border-top: 2px dashed var(--b); }
+.spkey .low { border-color: var(--low); }
+.spiders { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 24px; }
+.spider figcaption { font-weight: 600; text-align: center; }
+@media (max-width: 640px) { .spider.type { float: none; width: auto; max-width: 340px; margin: 0 auto; } }
+.c-baby-luigi { background-image: url(img/baby-luigi.png); }
+.c-baby-mario { background-image: url(img/baby-mario.png); }
+.c-bowser-jr { background-image: url(img/bowser-jr.png); }
+.c-luigi { background-image: url(img/luigi.png); }
+.c-mario { background-image: url(img/mario.png); }
+.c-toadette { background-image: url(img/toadette.png); }
+</style></head><body><main>
+<p class="back"><a href="index.html">All papers</a></p><p class="faces"><i class="c c-mario"></i><i class="c c-luigi"></i><i class="c c-toadette"></i><i class="c c-bowser-jr"></i><i class="c c-baby-mario"></i><i class="c c-baby-luigi"></i></p><h1>How much is a wall jumper worth?</h1><p class="meta">VicklessFalcon · 2026-12-21 · Superstars Off, Superstars On, Big Balla</p><section class="abstract"><h2>Summary</h2><p>Every ball caught off the wall saves 1.0 to 1.3 runs, because about half of them would have been home runs. With one wall jumper that adds up to about 0.16 runs per 9 innings in Superstars Off and about 0.3 in Superstars On and Big Balla. Top players get two to four times as much out of them as players under 1500. Toadette is the best of the six in right field in Superstars Off and Big Balla. A second wall jumper does catch more balls in Superstars On and Big Balla, but barely any in Superstars Off, where teams with two don&#x27;t allow fewer runs.</p></section><h2>The question</h2>
+<p>Six characters can jump off the outfield wall to catch a ball: Mario, Luigi, Toadette, Bowser Jr., Baby Mario and Baby Luigi. Most players make sure to draft one. We wanted to know how many runs that saves in each mode, whether a second one helps, and how much depends on the player.</p>
+<h2>Data and method</h2>
+<p>We used ranked and tournament games without duplicate characters from the Project Rio database, March 2023 to December 2026: about 28,500 games in Superstars Off, 4,650 in Superstars On and 2,900 in Big Balla. The numbers on catches come from games with a complete log.</p>
+<ul>
+<li><strong>Wall catches per 9:</strong> balls caught off a wall jump, per nine innings.</li>
+<li><strong>Runs saved by a catch:</strong> for every wall catch, we found the five most similar hits (same stadium, nearly the same power and angles) against teams with no wall jumper. We then compared what those turned into with the out, given the outs and runners at the time.</li>
+<li><strong>Runs allowed:</strong> the difference in runs allowed per 9 between teams with zero, one, two or more wall jumpers. This accounts for both players, the stadium and the characters in the opposing lineup.</li>
+<li><strong>Top players:</strong> 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community.</li>
+</ul>
+<p>The opposing lineup matters here. No character can be picked twice, so a team with no wall jumper is usually facing Mario and Luigi as hitters.</p>
+<p>The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.</p>
+<h2>What one catch saves</h2>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Without a wall jumper, the same ball is</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
+<tbody>
+<tr>
+<td>A home run</td>
+<td class="g">52%</td>
+<td>52%</td>
+<td class="g">47%</td>
+<td>47%</td>
+<td class="g">48%</td>
+<td>47%</td>
+</tr>
+<tr>
+<td>A double or triple</td>
+<td class="g">15%</td>
+<td>16%</td>
+<td class="g">17%</td>
+<td>17%</td>
+<td class="g">16%</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>A single</td>
+<td class="g">7%</td>
+<td>7%</td>
+<td class="g">10%</td>
+<td>10%</td>
+<td class="g">11%</td>
+<td>11%</td>
+</tr>
+<tr>
+<td>An out anyway</td>
+<td class="g">25%</td>
+<td>25%</td>
+<td class="g">26%</td>
+<td>26%</td>
+<td class="g">26%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td><strong>Runs saved per catch</strong></td>
+<td class="g"><strong>1.27</strong></td>
+<td><strong>1.25</strong></td>
+<td class="g"><strong>1.12</strong></td>
+<td><strong>1.13</strong></td>
+<td class="g"><strong>1.05</strong></td>
+<td><strong>1.01</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>A catch saves the most in Superstars Off because more runners are on base when it happens: 54% of the time, against 44% in Superstars On and 38% in Big Balla. A top player's catch saves about as much as anyone's.</p>
+<p>Wall jumping isn't automatic. The catch is made on 77% of attempts in Superstars Off and about 80% in the other modes. Top players make it on 79%, 82% and 87%.</p>
+<h2>The first wall jumper</h2>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Teams with one wall jumper</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
+<tbody>
+<tr>
+<td>Wall catches per 9</td>
+<td class="g">0.13</td>
+<td>0.18</td>
+<td class="g">0.29</td>
+<td>0.54</td>
+<td class="g">0.31</td>
+<td>0.51</td>
+</tr>
+<tr>
+<td>Runs saved per 9</td>
+<td class="g">0.16</td>
+<td>0.23</td>
+<td class="g">0.32</td>
+<td>0.61</td>
+<td class="g">0.32</td>
+<td>0.51</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Superstars Off that is one catch about every eight games. In the other two modes it is one every three or four. For top players it is about one every five games in Superstars Off and one every two in the other modes.</p>
+<p>Runs allowed point the same way but are far noisier. Teams with no wall jumper allowed 0.2 (±0.2) more runs per 9 than teams with one in Superstars Off, 0.1 (±0.5) more in Superstars On and 0.4 (±0.5) more in Big Balla.</p>
+<h2>The second one</h2>
+<p>Most teams put the first wall jumper in right field and the second in left. Fewer balls can be caught off the wall in left, but there are some. The extra catches compare the same player with one and with two.</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Two against one</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
+<tbody>
+<tr>
+<td>Extra catches per 9</td>
+<td class="g">+0.05 <small>(±0.02)</small></td>
+<td>+0.09 <small>(±0.03)</small></td>
+<td class="g">+0.24 <small>(±0.10)</small></td>
+<td>+0.34 <small>(±0.12)</small></td>
+<td class="g">+0.28 <small>(±0.08)</small></td>
+<td>+0.35 <small>(±0.12)</small></td>
+</tr>
+<tr>
+<td>Worth, runs per 9</td>
+<td class="g">0.06</td>
+<td>0.11</td>
+<td class="g">0.27</td>
+<td>0.38</td>
+<td class="g">0.29</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>Runs allowed per 9</td>
+<td class="g">+0.16 <small>(±0.13)</small></td>
+<td class="unclear">+0.04 <small>(±0.21)</small></td>
+<td class="g unclear">−0.03 <small>(±0.30)</small></td>
+<td class="unclear">−0.03 <small>(±0.54)</small></td>
+<td class="g unclear">−0.17 <small>(±0.28)</small></td>
+<td class="unclear">+0.01 <small>(±0.45)</small></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Superstars Off: the second adds very little.</strong> It adds one catch every 20 games, or every 11 for top players. Teams with two don't allow fewer runs.</li>
+<li><strong>Superstars On and Big Balla: a second one is useful but not needed.</strong> The extra catches are real. We can't show that they lower a team's runs allowed overall, because the second wall jumper also takes the place of another fielder.</li>
+<li><strong>Three or more didn't help.</strong> Teams with three or more allowed 0.55 (±0.37) more runs per 9 in Superstars Off, and nothing suggests a gain in the other modes.</li>
+</ul>
+<h2>Skill level</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Wall catches per 9 with one wall jumper</th>
+<th>Under 1500</th>
+<th>Top players</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Superstars Off</td>
+<td>0.07</td>
+<td>0.18</td>
+</tr>
+<tr>
+<td>Superstars On</td>
+<td>0.14</td>
+<td>0.54</td>
+</tr>
+<tr>
+<td>Big Balla</td>
+<td>0.20</td>
+<td>0.51</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A wall jumper is worth far more to a player who can use one.</strong> Top players get to more of these balls and finish more of them. They catch 79% of their attempts in Superstars Off, compared with 72% for players under 1500.</p>
+<p>Top players already draft this way. Only 2% of their Superstars On teams have no wall jumper, against 12% for players under 1500. In Superstars Off 73% of their teams have exactly one. In Superstars On 47% have two and 48% have one, and in Big Balla two is the most common at 45%.</p>
+<h2>Which stadium</h2>
+<p>Wall catches per 9 for teams with at least one wall jumper:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Stadium</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
+<tbody>
+<tr>
+<td>Bowser Castle</td>
+<td class="g">0.19</td>
+<td>0.26</td>
+<td class="g">0.67</td>
+<td>1.03</td>
+<td class="g">0.71</td>
+<td>1.01</td>
+</tr>
+<tr>
+<td>Wario Palace</td>
+<td class="g">0.14</td>
+<td>0.20</td>
+<td class="g">0.47</td>
+<td>0.78</td>
+<td class="g">0.56</td>
+<td>0.87</td>
+</tr>
+<tr>
+<td>DK Jungle</td>
+<td class="g">0.14</td>
+<td>0.22</td>
+<td class="g">0.47</td>
+<td>0.82</td>
+<td class="g">0.52</td>
+<td>0.70</td>
+</tr>
+<tr>
+<td>Mario Stadium</td>
+<td class="g">0.14</td>
+<td>0.25</td>
+<td class="g">0.26</td>
+<td>0.80</td>
+<td class="g">0.41</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>Yoshi Park</td>
+<td class="g">0.11</td>
+<td>0.16</td>
+<td class="g">0.33</td>
+<td>0.63</td>
+<td class="g">0.36</td>
+<td>0.55</td>
+</tr>
+<tr>
+<td>Peach Garden</td>
+<td class="g">0.03</td>
+<td>0.05</td>
+<td class="g">0.06</td>
+<td>0.13</td>
+<td class="g">0.07</td>
+<td>0.08</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Peach Garden is the one place where a wall jumper hardly matters.</strong> Bowser Castle has the most catches in every mode, but fewer of them would have been home runs.</p>
+<h2>The six wall jumpers</h2>
+<h3>Who gets drafted</h3>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Share of teams with them</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
+<tbody>
+<tr>
+<td><i class="c c-mario"></i>Mario</td>
+<td class="g">49%</td>
+<td>51%</td>
+<td class="g">46%</td>
+<td>45%</td>
+<td class="g">37%</td>
+<td>38%</td>
+</tr>
+<tr>
+<td><i class="c c-luigi"></i>Luigi</td>
+<td class="g">45%</td>
+<td>46%</td>
+<td class="g">44%</td>
+<td>50%</td>
+<td class="g">36%</td>
+<td>39%</td>
+</tr>
+<tr>
+<td><i class="c c-toadette"></i>Toadette</td>
+<td class="g">11%</td>
+<td>8%</td>
+<td class="g">25%</td>
+<td>38%</td>
+<td class="g">28%</td>
+<td>35%</td>
+</tr>
+<tr>
+<td><i class="c c-bowser-jr"></i>Bowser Jr.</td>
+<td class="g">14%</td>
+<td>11%</td>
+<td class="g">18%</td>
+<td>13%</td>
+<td class="g">28%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td><i class="c c-baby-mario"></i>Baby Mario</td>
+<td class="g">1%</td>
+<td>0%</td>
+<td class="g">5%</td>
+<td>1%</td>
+<td class="g">20%</td>
+<td>17%</td>
+</tr>
+<tr>
+<td><i class="c c-baby-luigi"></i>Baby Luigi</td>
+<td class="g">1%</td>
+<td>0%</td>
+<td class="g">4%</td>
+<td>1%</td>
+<td class="g">19%</td>
+<td>17%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Catches off the wall</h3>
+<p>This is how many balls each one catches off the wall per 9 innings in right field, where most teams put them:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Wall catches per 9 in right</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
+<tbody>
+<tr>
+<td><i class="c c-mario"></i>Mario</td>
+<td class="g">0.13 <small>(±0.02)</small></td>
+<td>0.18 <small>(±0.03)</small></td>
+<td class="g">0.34 <small>(±0.06)</small></td>
+<td>0.51 <small>(±0.09)</small></td>
+<td class="g">0.37 <small>(±0.07)</small></td>
+<td>0.54 <small>(±0.12)</small></td>
+</tr>
+<tr>
+<td><i class="c c-luigi"></i>Luigi</td>
+<td class="g">0.14 <small>(±0.02)</small></td>
+<td>0.20 <small>(±0.02)</small></td>
+<td class="g">0.32 <small>(±0.06)</small></td>
+<td>0.50 <small>(±0.10)</small></td>
+<td class="g">0.35 <small>(±0.06)</small></td>
+<td>0.46 <small>(±0.10)</small></td>
+</tr>
+<tr>
+<td><i class="c c-toadette"></i>Toadette</td>
+<td class="g">0.15 <small>(±0.03)</small></td>
+<td>0.23 <small>(±0.04)</small></td>
+<td class="g">0.38 <small>(±0.11)</small></td>
+<td>0.61 <small>(±0.08)</small></td>
+<td class="g">0.40 <small>(±0.08)</small></td>
+<td>0.58 <small>(±0.11)</small></td>
+</tr>
+<tr>
+<td><i class="c c-bowser-jr"></i>Bowser Jr.</td>
+<td class="g">0.11 <small>(±0.02)</small></td>
+<td>0.17 <small>(±0.05)</small></td>
+<td class="g unclear">0.30 <small>(±0.12)</small></td>
+<td>0.65 <small>(±0.17)</small></td>
+<td class="g">0.36 <small>(±0.07)</small></td>
+<td>0.55 <small>(±0.11)</small></td>
+</tr>
+<tr>
+<td><i class="c c-baby-mario"></i>Baby Mario</td>
+<td class="g unclear">0.08 <small>(±0.05)</small></td>
+<td>too few</td>
+<td class="g unclear">0.37 <small>(±0.24)</small></td>
+<td>too few</td>
+<td class="g">0.30 <small>(±0.06)</small></td>
+<td class="unclear">0.35 <small>(±0.16)</small></td>
+</tr>
+<tr>
+<td><i class="c c-baby-luigi"></i>Baby Luigi</td>
+<td class="g unclear">0.05 <small>(±0.04)</small></td>
+<td>too few</td>
+<td class="g">too few</td>
+<td>too few</td>
+<td class="g">0.26 <small>(±0.07)</small></td>
+<td class="unclear">0.41 <small>(±0.17)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>And how often they finish the catch once they jump:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Attempts caught in right</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
+<tbody>
+<tr>
+<td><i class="c c-mario"></i>Mario</td>
+<td class="g">78%</td>
+<td>80%</td>
+<td class="g">80%</td>
+<td>82%</td>
+<td class="g">80%</td>
+<td>82%</td>
+</tr>
+<tr>
+<td><i class="c c-luigi"></i>Luigi</td>
+<td class="g">76%</td>
+<td>77%</td>
+<td class="g">78%</td>
+<td>81%</td>
+<td class="g">79%</td>
+<td>80%</td>
+</tr>
+<tr>
+<td><i class="c c-toadette"></i>Toadette</td>
+<td class="g">81%</td>
+<td>86%</td>
+<td class="g">80%</td>
+<td>84%</td>
+<td class="g">81%</td>
+<td>89%</td>
+</tr>
+<tr>
+<td><i class="c c-bowser-jr"></i>Bowser Jr.</td>
+<td class="g">71%</td>
+<td>75%</td>
+<td class="g">76%</td>
+<td>81%</td>
+<td class="g">82%</td>
+<td>89%</td>
+</tr>
+<tr>
+<td><i class="c c-baby-mario"></i>Baby Mario</td>
+<td class="g">too few</td>
+<td>too few</td>
+<td class="g">too few</td>
+<td>too few</td>
+<td class="g">79%</td>
+<td>82%</td>
+</tr>
+<tr>
+<td><i class="c c-baby-luigi"></i>Baby Luigi</td>
+<td class="g">too few</td>
+<td>too few</td>
+<td class="g">too few</td>
+<td>too few</td>
+<td class="g">82%</td>
+<td>85%</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Too few" means under 60 full games in right field, or under 30 attempts.</p>
+<h3>Head to head</h3>
+<p>Better players may prefer certain characters, so this compares each one with the other five when the same player used them in right field at the same stadium. It counts every out they made there, not only wall catches.</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Outs per 9 in right, against the other five</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
+<tbody>
+<tr>
+<td><i class="c c-mario"></i>Mario</td>
+<td class="g">−0.07 <small>(±0.05)</small></td>
+<td>−0.09 <small>(±0.08)</small></td>
+<td class="g unclear">−0.07 <small>(±0.18)</small></td>
+<td class="unclear">−0.09 <small>(±0.30)</small></td>
+<td class="g">−0.21 <small>(±0.13)</small></td>
+<td>−0.35 <small>(±0.29)</small></td>
+</tr>
+<tr>
+<td><i class="c c-luigi"></i>Luigi</td>
+<td class="g">+0.07 <small>(±0.05)</small></td>
+<td>+0.10 <small>(±0.09)</small></td>
+<td class="g unclear">+0.03 <small>(±0.16)</small></td>
+<td class="unclear">+0.08 <small>(±0.21)</small></td>
+<td class="g">+0.21 <small>(±0.19)</small></td>
+<td class="unclear">+0.19 <small>(±0.32)</small></td>
+</tr>
+<tr>
+<td><i class="c c-toadette"></i>Toadette</td>
+<td class="g">+0.19 <small>(±0.09)</small></td>
+<td>+0.21 <small>(±0.12)</small></td>
+<td class="g unclear">+0.03 <small>(±0.23)</small></td>
+<td class="unclear">+0.03 <small>(±0.31)</small></td>
+<td class="g">+0.43 <small>(±0.19)</small></td>
+<td>+0.40 <small>(±0.26)</small></td>
+</tr>
+<tr>
+<td><i class="c c-bowser-jr"></i>Bowser Jr.</td>
+<td class="g">−0.14 <small>(±0.09)</small></td>
+<td>−0.21 <small>(±0.14)</small></td>
+<td class="g unclear">+0.09 <small>(±0.25)</small></td>
+<td class="unclear">−0.17 <small>(±0.29)</small></td>
+<td class="g">−0.24 <small>(±0.18)</small></td>
+<td class="unclear">−0.29 <small>(±0.40)</small></td>
+</tr>
+<tr>
+<td><i class="c c-baby-mario"></i>Baby Mario</td>
+<td class="g unclear">−0.17 <small>(±0.33)</small></td>
+<td>too few</td>
+<td class="g unclear">+0.09 <small>(±0.46)</small></td>
+<td>too few</td>
+<td class="g">−0.38 <small>(±0.20)</small></td>
+<td>−0.53 <small>(±0.37)</small></td>
+</tr>
+<tr>
+<td><i class="c c-baby-luigi"></i>Baby Luigi</td>
+<td class="g">−0.58 <small>(±0.41)</small></td>
+<td>too few</td>
+<td class="g">too few</td>
+<td>too few</td>
+<td class="g unclear">−0.19 <small>(±0.30)</small></td>
+<td class="unclear">+0.30 <small>(±0.52)</small></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Toadette is the best right fielder of the six in Superstars Off and Big Balla.</strong> She makes the most outs in both. In Superstars Off she also catches 0.04 (±0.02) more balls off the wall per 9 than the others do for the same player. She is on only 11% of teams there.</li>
+<li><strong>Luigi is second.</strong> His wall catches are about average for the group. His extra outs come on other balls.</li>
+<li><strong>Mario is the most common pick and a little below average in right.</strong> He catches as many off the wall as Luigi does, but makes fewer outs overall.</li>
+<li><strong>Bowser Jr. is the weakest of the main four in Superstars Off.</strong> He finishes 71% of his attempts there, the lowest rate, and catches 0.03 (±0.02) fewer per 9 than the others. In Superstars On and Big Balla his wall catches are in line with the rest.</li>
+<li><strong>Baby Mario and Baby Luigi are mostly Big Balla picks.</strong> They catch the fewest off the wall there, and Baby Mario makes fewer outs in right overall. They are too rare in the other modes to say much.</li>
+<li><strong>In Superstars On nobody clearly stands out.</strong> Every head to head gap there is smaller than its margin.</li>
+</ul>
+<p>This is defense only. It doesn't count what each one does at the plate.</p>
+<h2>Limits</h2>
+<ul>
+<li>The five similar hits aren't identical to the ball that was caught. Looking only at the closest matches raises the runs saved slightly, to 1.33, 1.19 and 1.08.</li>
+<li>Results by runs allowed can't pick up an effect as small as 0.2 runs. The estimates from catches are the more reliable ones.</li>
+<li>We didn't measure whether hitters change where they aim against a wall jumper.</li>
+</ul>
+<h2>Biggest takeaways</h2>
+<ul>
+<li><strong>One catch off the wall saves 1.0 to 1.3 runs,</strong> because about half of those balls would have been home runs.</li>
+<li><strong>The first wall jumper saves about 0.16 runs per 9 in Superstars Off, and about twice that in Superstars On and Big Balla.</strong></li>
+<li><strong>A second one adds very little in Superstars Off.</strong> In the other two modes it does catch more balls, about one every four games.</li>
+<li><strong>Skill matters a lot.</strong> Top players make two to four times as many wall catches as players under 1500.</li>
+<li><strong>Toadette is the best of the six in right field in Superstars Off and Big Balla,</strong> but is on only 11% of Superstars Off teams.</li>
+</ul>
+<footer>Fan-made research using data from the Project Rio community database. Not affiliated with Nintendo or Project Rio. Stats are defined in the <a href="https://vicklessfalcon.github.io/msb_stats_glossary/">stats glossary</a>.</footer>
+</main></body></html>
