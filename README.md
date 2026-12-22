@@ -7,6 +7,7 @@ Read them: https://vicklessfalcon.github.io/msb_academic_papers/
 ## Files
 
 - `papers/`: one Markdown file per published paper.
+- `img/`: character portraits.
 - `build.py`, `style.css`: turn those files into the site. Run `pip install markdown`, then `python build.py`.
 - `index.html` and the other `.html` files: the built site, served by GitHub Pages.
 

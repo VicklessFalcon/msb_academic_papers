@@ -49,3 +49,8 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 14px;
 .dumb .track b { position: absolute; top: 50%; font-weight: 400; font-variant-numeric: tabular-nums; background: var(--bg); padding: 0 2px; }
 .dumb .track .l { transform: translate(calc(-100% - 9px), -50%); }
 .dumb .track .r { transform: translate(9px, -50%); }
+.c { display: inline-block; width: 27px; height: 27px; margin: -4px 7px -4px 0; vertical-align: middle; background: center / contain no-repeat; }
+.who { display: block; white-space: nowrap; line-height: 2; }
+.faces { margin: 0 0 10px; }
+.faces .c { width: 48px; height: 48px; margin: 0 6px 0 0; }
+.papers .faces .c { width: 34px; height: 34px; }

@@ -10,7 +10,40 @@ CSS = (pathlib.Path(__file__).parent / "style.css").read_text(encoding="utf-8")
 esc = html.escape
 
 
+COLORS = {"Red": "r", "Blue": "b", "Green": "g", "Yellow": "y", "Purple": "p", "Black": "bk", "Gray": "gy"}
+# One portrait stands in where a paper groups several colors or brothers together
+FACES = {"Magikoopa": "magikoopa-b", "Any Bro": "bro-h", "Hammer Bro": "bro-h", "Fire Bro": "bro-f",
+         "Boomerang Bro": "bro-b", "Dry Bones": "dry-bones-g", "Pianta": "pianta-r", "Bowser Jr": "bowser-jr"}
+KNOWN = {f.stem for f in (pathlib.Path(__file__).parent / "img").glob("*.png")}
+
+
+def face(name):
+    """Portrait for a character name such as 'DK' or 'Noki (Green)', or '' if it isn't one."""
+    name = name.strip().rstrip(".")
+    m = re.fullmatch(r"(.+) \((\w+)\)", name)
+    slug = FACES.get(name) or (m[1] + " " + COLORS.get(m[2], "?") if m else name).lower().replace(" ", "-")
+    return f'<i class="c c-{slug}"></i>' if slug in KNOWN else ""
+
+
+def portraits(body):
+    """Put a portrait in front of the character in a table cell, alone ('DK', 'Mario, captain') or in a list ('DK +0.18; Birdo +0.06')."""
+    def cell(m):
+        if ";" in m[2]:
+            items = [re.fullmatch(r"\s*(.+?)( [+−]?[\d.]+)", x) for x in m[2].split(";")]
+            if all(items) and all(face(i[1]) for i in items):
+                return m[1] + " ".join(f'<span class="who">{face(i[1])}{i[1]}{i[2]}</span>' for i in items) + "</td>"
+        return m[1] + face(m[2].split(",")[0]) + m[2] + "</td>"
+    return re.sub(r"(<td[^>]*>)([^<]+)</td>", cell, body)
+
+
+def faces(meta):
+    row = "".join(face(n) for n in meta.get("characters", "").split(", ") if n)
+    return f'<p class="faces">{row}</p>' if row else ""
+
+
 def page(title, summary, body):
+    used = sorted(set(re.findall(r'class="c c-([\w-]+)"', body)))
+    pics = "".join(f".c-{u} {{ background-image: url(img/{u}.png); }}\n" for u in used)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +52,7 @@ def page(title, summary, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap">
 <style>
-{CSS}</style></head><body><main>
+{CSS}{pics}</style></head><body><main>
 {body}
 <footer>Fan-made research using data from the Project Rio community database. Not affiliated with Nintendo or Project Rio. Stats are defined in the <a href="https://vicklessfalcon.github.io/msb_stats_glossary/">stats glossary</a>.</footer>
 </main></body></html>
@@ -82,16 +115,16 @@ for f in sorted(src.glob("*.md")):
     m = dict(line.split(": ", 1) for line in meta.strip().splitlines())
     body = markdown.markdown(text, extensions=["tables"])
     body = re.sub(r"<td>([^<]*;)", r'<td class="list">\1', body)
-    body = margins(body)
+    body = portraits(margins(body))
     body = re.sub(r"<table>.*?</table>", lambda t: f'<div class="scroll">{group_columns(t[0])}</div>', body, flags=re.S)
-    head = (f'<p class="back"><a href="index.html">All papers</a></p><h1>{esc(m["title"])}</h1>'
+    head = (f'<p class="back"><a href="index.html">All papers</a></p>{faces(m)}<h1>{esc(m["title"])}</h1>'
             f'<p class="meta">VicklessFalcon · {esc(m["date"])} · {esc(m["modes"])}</p>'
             f'<section class="abstract"><h2>Summary</h2><p>{esc(m["summary"])}</p></section>')
     (out / f"{f.stem}.html").write_text(page(m["title"], m["summary"], head + body), encoding="utf-8")
     papers.append((m["date"], f.stem, m))
 
 papers.sort(key=lambda p: p[:2], reverse=True)
-items = "".join(f'<li><h2><a href="{s}.html">{esc(m["title"])}</a></h2><p class="meta">{esc(d)} · {esc(m["modes"])}</p>'
+items = "".join(f'<li>{faces(m)}<h2><a href="{s}.html">{esc(m["title"])}</a></h2><p class="meta">{esc(d)} · {esc(m["modes"])}</p>'
                 f'<p>{esc(m["summary"])}</p></li>' for d, s, m in papers)
 intro = "Research on how Mario Superstar Baseball works and how it is played, measured from Project Rio netplay games."
 (out / "index.html").write_text(page("Mario Superstar Baseball research papers", intro,
