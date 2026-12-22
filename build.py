@@ -12,7 +12,7 @@ esc = html.escape
 
 COLORS = {"Red": "r", "Blue": "b", "Green": "g", "Yellow": "y", "Purple": "p", "Black": "bk", "Gray": "gy"}
 # One portrait stands in where a paper groups several colors or brothers together
-FACES = {"Magikoopa": "magikoopa-b", "Any Bro": "bro-h", "Hammer Bro": "bro-h", "Fire Bro": "bro-f",
+FACES = {"Magikoopa": "magikoopa-b", "Any Bro": "bro-h", "Bro": "bro-h", "Hammer Bro": "bro-h", "Fire Bro": "bro-f",
          "Boomerang Bro": "bro-b", "Dry Bones": "dry-bones-g", "Pianta": "pianta-r", "Bowser Jr": "bowser-jr"}
 KNOWN = {f.stem for f in (pathlib.Path(__file__).parent / "img").glob("*.png")}
 
