@@ -27,13 +27,15 @@ def page(title, summary, body):
 
 
 def margins(body):
-    """Show 'value ± margin' as 'value (±margin)'. In tables, a signed value no bigger than its margin is marked unclear."""
+    """Show 'value ± margin' as 'value (±margin)'. In tables, a cell is marked unclear when the margin
+    is at least as big as a signed value, or at least a third of a plain one."""
     pair = r"([+−]?\d+(?:\.\d+)?%?) ± (\d+(?:\.\d+)?)"
     num = lambda v: abs(float(v.strip("+−%")))
 
     def cell(m):
         signed = m[1][0] in "+−" or num(m[1]) == 0
-        cls = ' class="unclear"' if signed and num(m[1]) <= float(m[2]) else ""
+        loose = float(m[2]) >= num(m[1]) / (1 if signed else 3)
+        cls = ' class="unclear"' if loose else ""
         return f'<td{cls}>{m[1]} <small>(±{m[2]})</small></td>'
 
     body = re.sub(rf"<td>{pair}</td>", cell, body)
