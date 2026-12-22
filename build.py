@@ -26,12 +26,16 @@ def face(name):
 
 
 def portraits(body):
-    """Put a portrait in front of the character in a table cell, alone ('DK', 'Mario, captain'), as a team ('DK, Yoshi') or in a list ('DK +0.18; Birdo +0.06')."""
+    """Put a portrait in front of the character in a table cell, alone ('DK', 'Mario, captain'), as a team ('DK, Yoshi'), as a matchup ('DK, Yoshi vs Birdo, Bowser') or in a list ('DK +0.18; Birdo +0.06')."""
     def cell(m):
         if ";" in m[2]:
             items = [re.fullmatch(r"\s*(.+?)( [+−]?[\d.]+)", x) for x in m[2].split(";")]
             if all(items) and all(face(i[1]) for i in items):
                 return m[1] + " ".join(f'<span class="who">{face(i[1])}{i[1]}{i[2]}</span>' for i in items) + "</td>"
+        sides = [side.split(", ") for side in m[2].split(" vs ")]
+        if len(sides) == 2 and all(face(n) for side in sides for n in side):
+            lines = ["".join(face(n) for n in side) + ", ".join(side) for side in sides]
+            return m[1] + f'<span class="who side">{lines[0]}</span><span class="who side">{lines[1]}</span></td>'
         parts = m[2].split(", ")
         if len(parts) > 1 and all(face(n) for n in parts):
             return m[1] + f'<span class="team">{"".join(face(n) for n in parts)}</span>{m[2]}</td>'

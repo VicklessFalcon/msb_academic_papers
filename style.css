@@ -56,3 +56,7 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 14px;
 .papers .faces .c { width: 34px; height: 34px; }
 .team { display: block; }
 .team .c { margin: 0 4px 0 0; }
+.side .c { margin: 0 3px 0 0; width: 24px; height: 24px; }
+.side .c:last-of-type { margin-right: 7px; }
+.side + .side { color: var(--muted); }
+.side + .side::before { content: "vs "; }
