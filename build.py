@@ -40,6 +40,40 @@ def margins(body):
     return re.sub(pair, r"\1 (±\2)", body)
 
 
+def group_columns(table):
+    """Put a 'Top players' or 'Top matchups' column under one shared heading with the column it belongs to:
+    | Superstars Off | Top players | becomes 'Superstars Off' over 'All' and 'Top players', with a line before each group."""
+    heads = re.findall(r"<th>(.*?)</th>", table)
+    top = lambda h: re.search(r"(?:^|[ ,])top (players|matchups)$", h, re.I)
+    skip = lambda h: top(h) or "1500" in h or h.startswith("All")
+    row1, row2, first, i, after = "", "", set(), 0, False
+    while i < len(heads):
+        pair = i > 0 and i + 1 < len(heads) and top(heads[i + 1]) and not skip(heads[i])
+        if pair or after:
+            first.add(i)
+        cls = ' class="g"' if i in first else ""
+        if pair:
+            row1 += f'<th colspan="2" class="g top">{heads[i]}</th>'
+            row2 += f'<th class="g">All</th><th>Top {top(heads[i + 1])[1].lower()}</th>'
+            i, after = i + 2, True
+        else:
+            row1 += f'<th rowspan="2"{cls}>{heads[i]}</th>'
+            i, after = i + 1, False
+    if not row2:
+        return table
+    table = re.sub(r"<thead>.*?</thead>", lambda _: f"<thead><tr>{row1}</tr><tr>{row2}</tr></thead>", table, flags=re.S)
+
+    def mark(row):
+        n = iter(range(99))
+        def cell(m):
+            if next(n) not in first:
+                return m[0]
+            return '<td class="g ' + m[1] + '"' if m[1] else '<td class="g"'
+        return re.sub(r'<td(?: class="([^"]*)")?', cell, row[0])
+
+    return re.sub(r"<tr>\s*<td.*?</tr>", mark, table, flags=re.S)
+
+
 papers = []
 for f in sorted(src.glob("*.md")):
     _, meta, text = f.read_text(encoding="utf-8").split("---\n", 2)
@@ -47,7 +81,7 @@ for f in sorted(src.glob("*.md")):
     body = markdown.markdown(text, extensions=["tables"])
     body = re.sub(r"<td>([^<]*;)", r'<td class="list">\1', body)
     body = margins(body)
-    body = re.sub(r"<table>.*?</table>", lambda t: f'<div class="scroll">{t[0]}</div>', body, flags=re.S)
+    body = re.sub(r"<table>.*?</table>", lambda t: f'<div class="scroll">{group_columns(t[0])}</div>', body, flags=re.S)
     head = (f'<p class="back"><a href="index.html">All papers</a></p><h1>{esc(m["title"])}</h1>'
             f'<p class="meta">VicklessFalcon · {esc(m["date"])} · {esc(m["modes"])}</p>'
             f'<section class="abstract"><h2>Summary</h2><p>{esc(m["summary"])}</p></section>')
