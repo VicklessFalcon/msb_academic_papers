@@ -50,7 +50,7 @@ Curves have had less time to move when you meet the ball early. This table compa
 
 - **Front, pros:** fewer misses and more hits on fair balls.
 - **Front, cons:** you have less time to react. That doesn't show up as extra misses, even against charged pitches.
-- **Back, pros:** more time to see the pitch. We found no result that clearly improves there.
+- **Back, pros:** more time to see the pitch. Hit by pitches are more common there too, but nothing else clearly improves.
 - **Back, cons:** more misses. Changeups are the worst case: batters at the very back miss 48% of their swings at them, against 36% at the front. For top players it is 31% against 22%.
 - **Top players don't miss more at the very back than in the middle.** They still miss least at the front.
 - **Middle:** in between on most things.
@@ -83,6 +83,20 @@ So the front's edge comes from missing less, fouling off less and getting more o
 | Two strikes | +3.6 ± 1.0 | +3.6 ± 1.5 |
 
 The front is worth the most with two strikes, when a miss ends the at-bat.
+
+### Hit by pitches
+
+This one counts every pitch, not only swings, by where the batter was on that pitch. Power hitters and Bowser are left out because they get hit on purpose. These are actual totals.
+
+| Hit by pitches per 1,000 pitches | Front | Front, top players | Middle | Middle, top players | Back | Back, top players |
+| --- | --- | --- | --- | --- | --- | --- |
+| Superstars Off | 4.2 | 4.3 | 4.2 | 4.0 | 6.5 | 7.0 |
+| Superstars On | 4.4 | 4.3 | 4.1 | 4.4 | 5.6 | 6.8 |
+| Big Balla | 6.2 | 3.2 | 5.6 | 3.7 | 8.6 | 6.3 |
+
+- **Batters at the back get hit more often,** about one and a half times as often as at the front in Superstars Off.
+- **Most of that is because they swing less.** A batter who swings almost never gets hit. In Superstars Off, batters at the back let 37% of pitches go by, against 27% at the front. Counting only pitches they didn't swing at, it's 17.7 per 1,000 at the back and 15.4 at the front. For top players it's 15.1 and 14.7.
+- **Setting up at the back doesn't draw more of them.** Going by where the batter stood one pitch earlier, the rate is the same: 3.9 from the back and 3.8 from the front. Some top players slide back as the pitch comes. When they got hit, 43% were at the back, against 30% one pitch earlier.
 
 ## Skill level
 
@@ -128,3 +142,4 @@ The front comes out ahead in Superstars On too, most of all for power hitters. I
 - **The front doesn't give better contact.** Its edge comes from fewer misses, fewer fouls and more hits on the same good contact.
 - **It matters most with two strikes,** +3.6 runs per 100 swings against +1.5 before that. That is when top players tend to move back.
 - **What separates top players is getting jammed less.** It happens on 11% of their slaps, against 18% for players under 1500. They miss almost as often as everyone else.
+- **Batters at the back get hit by more pitches,** 6.5 per 1,000 against 4.2 at the front in Superstars Off. Most of that is because they swing less.
