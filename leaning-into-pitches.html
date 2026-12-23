@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which characters lean into pitches?</title>
+<meta name="description" content="Petey gets hit by pitches far more than any other character here, and Monty, Noki and Diddy get hit more than their size suggests. Heavy hitters also get hit on purpose, but that nearly stops once they have a strike on them, so a heavy who gets hit with a strike is very likely leaning. By that measure about 6 in 10 of their hit by pitches are real leans. A lean is worth about 0.49 runs in Superstars Off, or 0.39 for a heavy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #14171c); --ink: light-dark(#1b1b1b, #e8e6e1); --muted: light-dark(#5c5c5c, #a9a69f); --line: light-dark(#cfcfcf, #3a3f47); --panel: light-dark(#f3f3f1, #1e2229); --link: light-dark(#1f4e8c, #8db8ee);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; --cond: "Lalezar", "Arial Black", sans-serif; }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+main { max-width: 880px; margin: 0 auto; padding: 40px 20px 60px; }
+h1, h2, h3 { font-family: var(--cond); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(34px, 7vw, 50px); line-height: 1.05; margin: 0 0 8px; }
+h2 { font-size: 29px; line-height: 1.15; margin: 40px 0 8px; }
+h3 { font-size: 22px; line-height: 1.2; margin: 28px 0 6px; }
+a { color: var(--link); }
+.meta, .back, footer { color: var(--muted); font-size: 15px; }
+.abstract { background: var(--panel); padding: 16px 20px; margin: 24px 0; }
+.abstract h2 { margin: 0; font-size: 22px; }
+.abstract p { margin: 4px 0 0; }
+.scroll { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; border-block: 2px solid var(--ink); }
+th, td { padding: 7px 9px; text-align: left; font-variant-numeric: tabular-nums; }
+th { border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+th.top { border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+th.top, th[rowspan] { white-space: normal; }
+thead tr + tr th { font-weight: 400; color: var(--muted); font-size: 13.5px; padding-top: 3px; white-space: nowrap; }
+.g { border-left: 1px solid var(--line); padding-left: 10px; }
+td { white-space: nowrap; }
+td.list { white-space: normal; }
+td small { color: var(--muted); font-size: 12.5px; }
+td.unclear { background: light-dark(#e9e9e6, #2c323b); }
+td.good { color: light-dark(#00604a, #6fe0ba); font-weight: 700; }
+td.bad { color: light-dark(#b04e00, #ee9040); font-weight: 700; }
+td.good small, td.bad small { font-weight: 400; }
+tr + tr td { border-top: 1px solid var(--line); }
+.papers { list-style: none; padding: 0; }
+.papers li { border-top: 1px solid var(--line); padding: 18px 0; }
+.papers h2, .papers p { margin: 0 0 4px; }
+footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 14px; }
+.dumb { --off: light-dark(#eb6834, #d95926); --on: light-dark(#2a78d6, #3987e5); margin: 20px 0; font-size: 14px; line-height: 1.3; }
+.dumb figcaption { font-weight: 600; font-size: 16px; }
+.dumb p { margin: 0; }
+.dumb .key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 14px; }
+.dumb .key .on { margin-left: 12px; }
+.dumb .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 32px; }
+.dumb .pt { font-weight: 600; font-size: 16px; }
+.dumb .pg { color: var(--muted); margin: 10px 0 2px; }
+.dumb .dr { white-space: nowrap; display: grid; grid-template-columns: 112px 1fr; align-items: center; height: 30px; }
+.dumb .track { position: relative; height: 30px; margin: 0 38px 0 26px; }
+.dumb .track::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--line); }
+.dumb .bar { position: absolute; top: calc(50% - 1px); height: 3px; background: var(--muted); }
+.dumb .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--on); }
+.dumb .off { background: var(--off); }
+.dumb .track .dot { position: absolute; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--bg); }
+.dumb .track b { position: absolute; top: 50%; font-weight: 400; font-variant-numeric: tabular-nums; background: var(--bg); padding: 0 2px; }
+.dumb .track .l { transform: translate(calc(-100% - 9px), -50%); }
+.dumb .track .r { transform: translate(9px, -50%); }
+.c { display: inline-block; width: 27px; height: 27px; margin: -4px 7px -4px 0; vertical-align: middle; background: center / contain no-repeat; }
+.who { display: block; white-space: nowrap; line-height: 2; }
+.faces { margin: 0 0 10px; }
+.faces .c { width: 48px; height: 48px; margin: 0 6px 0 0; }
+.papers .faces .c { width: 34px; height: 34px; }
+.team { display: block; }
+.team .c { margin: 0 4px 0 0; }
+.spider, .spkey { --a: light-dark(#2a78d6, #3987e5); --b: light-dark(#6b6b6b, #a9a69f); --low: light-dark(#eb6834, #d95926); }
+.spider { margin: 0; }
+.spider svg { display: block; width: 100%; height: auto; }
+.spider .ring { fill: none; stroke: var(--line); stroke-width: .8; }
+.spider .a { fill: var(--a); fill-opacity: .2; stroke: var(--a); stroke-width: 2; stroke-linejoin: round; }
+.spider .b { fill: none; stroke: var(--b); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.spider.big .b { stroke: var(--low); stroke-width: 2; stroke-dasharray: none; fill: var(--low); fill-opacity: .12; }
+.spider .dot { fill: var(--a); stroke: var(--bg); stroke-width: 1; }
+.spider .hit { fill: transparent; }
+.spider text { fill: var(--ink); font: 12px var(--sans); }
+.spider .v { fill: var(--muted); font-weight: 600; }
+.spider.type { float: right; width: 354px; margin: -34px 0 8px 24px; }
+h3:has(+ .type), h2 { clear: both; }
+.spkey { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+.spkey i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--a); margin-right: 7px; vertical-align: middle; }
+.spkey .avg { border-top: 2px dashed var(--b); }
+.spkey .low { border-color: var(--low); }
+.spiders { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 24px; }
+.spider figcaption { font-weight: 600; text-align: center; }
+@media (max-width: 640px) { .spider.type { float: none; width: auto; max-width: 340px; margin: 0 auto; } }
+.c-baby-luigi { background-image: url(img/baby-luigi.png); }
+.c-baby-mario { background-image: url(img/baby-mario.png); }
+.c-birdo { background-image: url(img/birdo.png); }
+.c-boo { background-image: url(img/boo.png); }
+.c-bowser-jr { background-image: url(img/bowser-jr.png); }
+.c-bro-h { background-image: url(img/bro-h.png); }
+.c-daisy { background-image: url(img/daisy.png); }
+.c-diddy { background-image: url(img/diddy.png); }
+.c-dixie { background-image: url(img/dixie.png); }
+.c-dk { background-image: url(img/dk.png); }
+.c-dry-bones-g { background-image: url(img/dry-bones-g.png); }
+.c-goomba { background-image: url(img/goomba.png); }
+.c-king-boo { background-image: url(img/king-boo.png); }
+.c-luigi { background-image: url(img/luigi.png); }
+.c-magikoopa-b { background-image: url(img/magikoopa-b.png); }
+.c-mario { background-image: url(img/mario.png); }
+.c-monty { background-image: url(img/monty.png); }
+.c-noki-g { background-image: url(img/noki-g.png); }
+.c-paragoomba { background-image: url(img/paragoomba.png); }
+.c-paratroopa-g { background-image: url(img/paratroopa-g.png); }
+.c-peach { background-image: url(img/peach.png); }
+.c-petey { background-image: url(img/petey.png); }
+.c-pianta-r { background-image: url(img/pianta-r.png); }
+.c-shy-guy-r { background-image: url(img/shy-guy-r.png); }
+.c-toad-r { background-image: url(img/toad-r.png); }
+.c-toadette { background-image: url(img/toadette.png); }
+.c-toadsworth { background-image: url(img/toadsworth.png); }
+.c-waluigi { background-image: url(img/waluigi.png); }
+.c-wario { background-image: url(img/wario.png); }
+.c-yoshi { background-image: url(img/yoshi.png); }
+</style></head><body><main>
+<p class="back"><a href="index.html">All papers</a></p><p class="faces"><i class="c c-petey"></i><i class="c c-monty"></i><i class="c c-bro-h"></i><i class="c c-king-boo"></i><i class="c c-dk"></i><i class="c c-noki-g"></i><i class="c c-pianta-r"></i><i class="c c-diddy"></i></p><h1>Which characters lean into pitches?</h1><p class="meta">VicklessFalcon · 2026-12-22 · Superstars Off, Superstars On, Big Balla</p><section class="abstract"><h2>Summary</h2><p>Petey gets hit by pitches far more than any other character here, and Monty, Noki and Diddy get hit more than their size suggests. Heavy hitters also get hit on purpose, but that nearly stops once they have a strike on them, so a heavy who gets hit with a strike is very likely leaning. By that measure about 6 in 10 of their hit by pitches are real leans. A lean is worth about 0.49 runs in Superstars Off, or 0.39 for a heavy.</p></section><h2>The question</h2>
+<p>A hitter who gets in the way of an inside pitch gets a free base. We wanted to know which characters do it most, what it's worth, and whether top players do it more. Heavy hitters make this harder, because pitchers also hit them on purpose instead of walking them. So we also looked for the counts and outs where a heavy who gets hit was probably leaning.</p>
+<h2>Data and method</h2>
+<p>We used ranked and tournament games with complete pitch logs from the Project Rio database, March 2023 to December 2026. That gives 23,689 hit by pitches in Superstars Off, 2,380 in Superstars On and 3,049 in Big Balla. Bowser is left out everywhere, because most of his are intentional.</p>
+<ul>
+<li><strong>Heavies:</strong> Petey, DK, King Boo and the Bros. Pianta counts too in Superstars On and Big Balla.</li>
+<li><strong>Lean:</strong> a hit by pitch in a spot where the pitcher probably didn't mean it. For heavies that is any count with a strike. For everyone else it is every spot except no strikes with first base open and a runner on. The section on heavies shows why.</li>
+<li><strong>Lean rate:</strong> used to compare skill levels. It is how often a group of players gets hit compared with everyone using the same character, on the same kind of pitch, in the same place. 2x means twice as often as normal.</li>
+<li><strong>Value:</strong> runs in the rest of the inning after a lean, minus what the same spot gives when the hitter takes the pitch for a ball instead. It adjusts for count, outs, runners, score, inning, hitter, next hitter, stadium and both players' ratings.</li>
+<li><strong>Top players:</strong> 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community. "Top matchups" means the hitter and the pitcher are both on that list.</li>
+</ul>
+<p>The number in parentheses is the margin of error. For example, 0.49 (±0.03) means our best estimate is 0.49, and the real number is very likely between 0.46 and 0.52. A gray cell is too loose to lean on, because the margin is at least a third of the number. Lean rates aren't shaded: compare those with 1.</p>
+<p>The game doesn't record what anyone meant to do. "Lean" here means the hitter got hit when it was probably not the pitcher's plan.</p>
+<h2>When a heavy is really leaning</h2>
+<p>Pitchers who want to put a heavy on base usually do it right away. These are the heavies in Superstars Off:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Spot</th><th rowspan="2">Hit by pitches</th><th rowspan="2">Per 1,000 pitches</th><th rowspan="2">Pitch was far off the plate</th><th colspan="2" class="g top">Estimated real leans</th></tr><tr><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Two strikes</strong></td>
+<td>1,126</td>
+<td>6.1</td>
+<td>5%</td>
+<td class="g">nearly all</td>
+<td>nearly all</td>
+</tr>
+<tr>
+<td><strong>One strike</strong></td>
+<td>2,352</td>
+<td>8.5</td>
+<td>7%</td>
+<td class="g">nearly all</td>
+<td>nearly all</td>
+</tr>
+<tr>
+<td>No strikes, bases empty, 0-1 outs</td>
+<td>2,081</td>
+<td>12.9</td>
+<td>24%</td>
+<td class="g">73% <small>(±6)</small></td>
+<td>59% <small>(±8)</small></td>
+</tr>
+<tr>
+<td>No strikes, bases loaded</td>
+<td>304</td>
+<td>14.3</td>
+<td>18%</td>
+<td class="g">61% <small>(±8)</small></td>
+<td>54% <small>(±14)</small></td>
+</tr>
+<tr>
+<td>No strikes, runner on 1st, 0-1 outs</td>
+<td>2,101</td>
+<td>18.0</td>
+<td>24%</td>
+<td class="g">55% <small>(±5)</small></td>
+<td>43% <small>(±6)</small></td>
+</tr>
+<tr>
+<td>No strikes, bases empty, 2 outs</td>
+<td>1,134</td>
+<td>21.9</td>
+<td>39%</td>
+<td class="g">46% <small>(±4)</small></td>
+<td>28% <small>(±4)</small></td>
+</tr>
+<tr>
+<td>No strikes, 1st open with a runner on, 0-1 outs</td>
+<td>1,038</td>
+<td>30.6</td>
+<td>35%</td>
+<td class="g">36% <small>(±4)</small></td>
+<td>29% <small>(±5)</small></td>
+</tr>
+<tr>
+<td>No strikes, runner on 1st, 2 outs</td>
+<td>2,397</td>
+<td>36.7</td>
+<td>40%</td>
+<td class="g">27% <small>(±2)</small></td>
+<td>17% <small>(±2)</small></td>
+</tr>
+<tr>
+<td>No strikes, 1st open with a runner on, 2 outs</td>
+<td>984</td>
+<td>44.4</td>
+<td>50%</td>
+<td class="g">23% <small>(±2)</small></td>
+<td>13% <small>(±2)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>"Runner on 1st" includes 1st and 2nd, and 1st and 3rd.</p>
+<ul>
+<li><strong>One strike changes everything.</strong> With no strikes, 21 of every 1,000 pitches hit a heavy. With a strike it drops to 7.5, and the pitches that hit them look the same as the ones that hit everyone else: only 7% are far off the plate, against 8% for other hitters.</li>
+<li><strong>Two outs is when it's most often on purpose.</strong> With two outs, no strikes and first base open with a runner on, only about 1 in 4 is a real lean, and about 1 in 8 in top matchups.</li>
+<li><strong>Balls don't help tell them apart.</strong> At 1-0, 2-0 and 3-0 the pitch is still far off the plate about as often as at 0-0. Only strikes make the difference.</li>
+<li><strong>One strike with first base open and a runner on is the weakest of the strike spots.</strong> Those are far off the plate 12% of the time, so a few are probably still on purpose.</li>
+</ul>
+<p>We estimated the real leans in two steps. Hitters nobody would walk get hit 1.27 times as often with no strikes as with a strike, just from the kind of pitches they see. So we took each heavy's rate with a strike, multiplied it by 1.27, and counted anything above that as on purpose.</p>
+<h3>Does the score matter?</h3>
+<p>You might expect a pitcher to have little reason to hit a heavy on purpose with nobody on, outs on the board and a lopsided score. So we checked that spot: no strikes, bases empty, one or two outs. For each row, the rate with a strike comes from games with the same score gap.</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">No strikes, bases empty, 1-2 outs</th><th rowspan="2">Hit by pitches</th><th rowspan="2">Per 1,000 pitches</th><th rowspan="2">Pitch was far off the plate</th><th colspan="2" class="g top">Estimated real leans</th></tr><tr><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Any score</td>
+<td>2,050</td>
+<td>17.2</td>
+<td>32%</td>
+<td class="g">57% <small>(±5)</small></td>
+<td>40% <small>(±5)</small></td>
+</tr>
+<tr>
+<td>Within 2 runs</td>
+<td>1,256</td>
+<td>18.5</td>
+<td>33%</td>
+<td class="g">55% <small>(±5)</small></td>
+<td>41% <small>(±7)</small></td>
+</tr>
+<tr>
+<td><strong>3 or more runs apart</strong></td>
+<td>794</td>
+<td>15.4</td>
+<td>32%</td>
+<td class="g">61% <small>(±7)</small></td>
+<td>38% <small>(±8)</small></td>
+</tr>
+<tr>
+<td>Heavy's team up 3 or more</td>
+<td>494</td>
+<td>20.0</td>
+<td>35%</td>
+<td class="g">57% <small>(±7)</small></td>
+<td>29% <small>(±7)</small></td>
+</tr>
+<tr>
+<td>Heavy's team down 3 or more</td>
+<td>300</td>
+<td>11.1</td>
+<td>27%</td>
+<td class="g">67% <small>(±11)</small></td>
+<td class="unclear">52% <small>(±18)</small></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>A big score gap barely changes it.</strong> About 6 in 10 are real leans in that spot, close to the 55% in close games, and in top matchups there is no difference.</li>
+<li><strong>Who is ahead may matter more than the gap.</strong> Heavies get hit almost twice as often when their team is up 3 or more as when it's down 3 or more. More of the ones on a trailing team look like real leans, but the margins overlap.</li>
+<li><strong>Outs matter more than the score.</strong> With a gap of 3 or more, 75% (±10) are real leans with one out and 50% (±7) with two outs.</li>
+</ul>
+<p>So the score doesn't separate them the way a strike does.</p>
+<h3>Checking the strike rule</h3>
+<p>If pitchers stop hitting heavies on purpose after a strike, it should show in every pitch they throw, not only the ones that hit someone. So we counted how often they throw far off the plate inside, to heavies and to everyone else:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Superstars Off, per 1,000 pitches</th><th colspan="2" class="g top">To heavies</th><th colspan="2" class="g top">To everyone else</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>No strikes, 0-1 outs</td>
+<td class="g">11.6 <small>(±0.5)</small></td>
+<td>13.8 <small>(±1.3)</small></td>
+<td class="g">5.2 <small>(±0.2)</small></td>
+<td>5.4 <small>(±0.5)</small></td>
+</tr>
+<tr>
+<td>No strikes, 2 outs</td>
+<td class="g">24.0 <small>(±1.1)</small></td>
+<td>30.9 <small>(±2.5)</small></td>
+<td class="g">7.9 <small>(±0.4)</small></td>
+<td>7.9 <small>(±0.7)</small></td>
+</tr>
+<tr>
+<td>One strike</td>
+<td class="g">2.3 <small>(±0.2)</small></td>
+<td>1.4 <small>(±0.4)</small></td>
+<td class="g">1.7 <small>(±0.1)</small></td>
+<td>0.7 <small>(±0.1)</small></td>
+</tr>
+<tr>
+<td>Two strikes</td>
+<td class="g">1.2 <small>(±0.2)</small></td>
+<td class="unclear">0.3 <small>(±0.2)</small></td>
+<td class="g">1.1 <small>(±0.1)</small></td>
+<td class="unclear">0.2 <small>(±0.1)</small></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>After a strike, pitchers treat heavies almost like anyone else.</strong> With no strikes and two outs, they throw far inside to heavies three times as often. With two strikes there is no difference. Comparing the same pitchers with themselves gives the same answer.</li>
+<li><strong>The other two modes show the same drop,</strong> though Superstars On still has a small gap with one strike.</li>
+<li><strong>The batter's movement doesn't settle it.</strong> Heavies who got hit had moved toward the plate 55% (±2) of the time with a strike and 42% (±3) with no strikes and two outs. But the gap nearly disappears on pitches just inside, 57% against 52%, and other hitters show a similar one. It also isn't there in Superstars On and Big Balla.</li>
+</ul>
+<h3>Real leans by heavy</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Superstars Off</th>
+<th>Hit by pitch per 1,000 plate appearances</th>
+<th>Real leans per 1,000</th>
+<th>Share that are real leans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><i class="c c-petey"></i>Petey</td>
+<td>71.7 <small>(±1.8)</small></td>
+<td>43.0 <small>(±3.0)</small></td>
+<td>60% <small>(±4)</small></td>
+</tr>
+<tr>
+<td><i class="c c-bro-h"></i>Any Bro</td>
+<td>39.7 <small>(±1.4)</small></td>
+<td>20.5 <small>(±1.5)</small></td>
+<td>52% <small>(±3)</small></td>
+</tr>
+<tr>
+<td><i class="c c-king-boo"></i>King Boo</td>
+<td>21.1 <small>(±1.1)</small></td>
+<td>15.2 <small>(±1.2)</small></td>
+<td>72% <small>(±5)</small></td>
+</tr>
+<tr>
+<td><i class="c c-dk"></i>DK</td>
+<td>7.3 <small>(±0.6)</small></td>
+<td>5.4 <small>(±0.8)</small></td>
+<td>73% <small>(±9)</small></td>
+</tr>
+<tr>
+<td>All four</td>
+<td>34.8 <small>(±0.7)</small></td>
+<td>20.6 <small>(±1.1)</small></td>
+<td>59% <small>(±3)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Petey still gets hit far more than the others after taking out the intentional ones.</strong> DK sees the most inside pitches of any hitter here and still almost never gets hit.</p>
+<p>In the other two modes:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Real leans per 1,000 plate appearances</th>
+<th>Superstars On</th>
+<th>Share that are real</th>
+<th>Big Balla</th>
+<th>Share that are real</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><i class="c c-petey"></i>Petey</td>
+<td>31.5 <small>(±6.2)</small></td>
+<td>74% <small>(±14)</small></td>
+<td>49.6 <small>(±10.6)</small></td>
+<td>77% <small>(±14)</small></td>
+</tr>
+<tr>
+<td><i class="c c-bro-h"></i>Any Bro</td>
+<td>14.7 <small>(±3.6)</small></td>
+<td>60% <small>(±12)</small></td>
+<td>33.3 <small>(±8.0)</small></td>
+<td>71% <small>(±15)</small></td>
+</tr>
+<tr>
+<td><i class="c c-king-boo"></i>King Boo</td>
+<td>17.9 <small>(±3.8)</small></td>
+<td>68% <small>(±13)</small></td>
+<td>26.7 <small>(±7.8)</small></td>
+<td>57% <small>(±14)</small></td>
+</tr>
+<tr>
+<td><i class="c c-pianta-r"></i>Pianta</td>
+<td>11.8 <small>(±3.4)</small></td>
+<td>51% <small>(±14)</small></td>
+<td class="unclear">17.5 <small>(±6.5)</small></td>
+<td>71% <small>(±23)</small></td>
+</tr>
+<tr>
+<td><i class="c c-dk"></i>DK</td>
+<td class="unclear">6.5 <small>(±2.2)</small></td>
+<td>53% <small>(±15)</small></td>
+<td class="unclear">8.0 <small>(±3.5)</small></td>
+<td class="unclear">26% <small>(±11)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>In Big Balla about three quarters of DK's are on purpose.</p>
+<h2>What a lean looks like</h2>
+<p>A pitch just inside only hits a batter who is close to the plate. This is how often one hits a batter who doesn't swing, by where they are standing when it arrives:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Superstars Off, pitches just inside</th>
+<th>Heavies</th>
+<th>Everyone else</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Farthest fifth from the plate</td>
+<td>1.3%</td>
+<td>0.1%</td>
+</tr>
+<tr>
+<td>Second</td>
+<td>4.8%</td>
+<td>0.6%</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td>6.1%</td>
+<td>2.0%</td>
+</tr>
+<tr>
+<td>Fourth</td>
+<td>31.2%</td>
+<td>10.1%</td>
+</tr>
+<tr>
+<td>Closest fifth to the plate</td>
+<td>53.1%</td>
+<td>35.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>And most of them weren't standing there one pitch earlier. These are the same kind of pitches, with a strike on the batter:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Superstars Off</th><th colspan="2" class="g top">Hit</th><th colspan="2" class="g top">Not hit</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
+<tbody>
+<tr>
+<td>Close to the plate on the pitch before</td>
+<td class="g">37%</td>
+<td>34%</td>
+<td class="g">31%</td>
+<td>28%</td>
+</tr>
+<tr>
+<td>Close to the plate on this pitch</td>
+<td class="g">82%</td>
+<td>82%</td>
+<td class="g">18%</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Moved toward the plate</td>
+<td class="g">53%</td>
+<td>55%</td>
+<td class="g">18%</td>
+<td>18%</td>
+</tr>
+<tr>
+<td>Moved away from it</td>
+<td class="g">5%</td>
+<td>5%</td>
+<td class="g">39%</td>
+<td>37%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Close means the nearest quarter of the character's own range. Moved means at least a quarter of that range.</p>
+<p><strong>Batters who get hit usually moved into it.</strong> The normal reaction to an inside pitch is to move away from the plate. Batters who got hit had moved toward it 53% of the time. Some of that is leaning, and some may be expecting a pitch on the outside.</p>
+<h2>Which characters get hit</h2>
+<p>To compare everyone fairly, this only counts pitches with a strike on the batter:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Superstars Off</th><th rowspan="2">Leans</th><th colspan="2" class="g top">Leans per 1,000 pitches</th><th rowspan="2" class="g">A pitch just inside hits them</th></tr><tr><th class="g">All</th><th>Top players</th></tr></thead>
+<tbody>
+<tr>
+<td><i class="c c-petey"></i>Petey</td>
+<td>1,721</td>
+<td class="g">16.2 <small>(±0.8)</small></td>
+<td>15.1</td>
+<td class="g">42.5%</td>
+</tr>
+<tr>
+<td><i class="c c-monty"></i>Monty</td>
+<td>37</td>
+<td class="g">7.9 <small>(±2.6)</small></td>
+<td>too few</td>
+<td class="g">16.0%</td>
+</tr>
+<tr>
+<td><i class="c c-bro-h"></i>Any Bro</td>
+<td>875</td>
+<td class="g">7.3 <small>(±0.5)</small></td>
+<td>7.6</td>
+<td class="g">15.0%</td>
+</tr>
+<tr>
+<td><i class="c c-goomba"></i>Goomba</td>
+<td>14</td>
+<td class="g unclear">7.0 <small>(±3.7)</small></td>
+<td>too few</td>
+<td class="g">too few</td>
+</tr>
+<tr>
+<td><i class="c c-noki-g"></i>Noki</td>
+<td>383</td>
+<td class="g">6.8 <small>(±0.7)</small></td>
+<td>6.4</td>
+<td class="g">29.2%</td>
+</tr>
+<tr>
+<td><i class="c c-paragoomba"></i>Paragoomba</td>
+<td>9</td>
+<td class="g unclear">6.5 <small>(±4.3)</small></td>
+<td>too few</td>
+<td class="g">too few</td>
+</tr>
+<tr>
+<td><i class="c c-pianta-r"></i>Pianta</td>
+<td>265</td>
+<td class="g">5.7 <small>(±0.7)</small></td>
+<td>4.5</td>
+<td class="g">11.7%</td>
+</tr>
+<tr>
+<td><i class="c c-king-boo"></i>King Boo</td>
+<td>655</td>
+<td class="g">5.3 <small>(±0.4)</small></td>
+<td>4.9</td>
+<td class="g">7.8%</td>
+</tr>
+<tr>
+<td><i class="c c-diddy"></i>Diddy</td>
+<td>156</td>
+<td class="g">5.1 <small>(±0.8)</small></td>
+<td>4.2</td>
+<td class="g">22.6%</td>
+</tr>
+<tr>
+<td><i class="c c-baby-luigi"></i>Baby Luigi</td>
+<td>6</td>
+<td class="g unclear">4.6 <small>(±3.8)</small></td>
+<td>too few</td>
+<td class="g">too few</td>
+</tr>
+<tr>
+<td><i class="c c-toad-r"></i>Toad</td>
+<td>90</td>
+<td class="g">4.3 <small>(±0.9)</small></td>
+<td>3.7</td>
+<td class="g">15.5%</td>
+</tr>
+<tr>
+<td><i class="c c-wario"></i>Wario</td>
+<td>317</td>
+<td class="g">4.1 <small>(±0.5)</small></td>
+<td>3.6</td>
+<td class="g">10.7%</td>
+</tr>
+<tr>
+<td><i class="c c-luigi"></i>Luigi</td>
+<td>248</td>
+<td class="g">3.8 <small>(±0.5)</small></td>
+<td>3.8</td>
+<td class="g">12.2%</td>
+</tr>
+<tr>
+<td><i class="c c-toadsworth"></i>Toadsworth</td>
+<td>249</td>
+<td class="g">3.5 <small>(±0.4)</small></td>
+<td>2.5</td>
+<td class="g">11.0%</td>
+</tr>
+<tr>
+<td><i class="c c-dry-bones-g"></i>Dry Bones</td>
+<td>140</td>
+<td class="g">3.2 <small>(±0.5)</small></td>
+<td>3.1</td>
+<td class="g">19.0%</td>
+</tr>
+<tr>
+<td><i class="c c-shy-guy-r"></i>Shy Guy</td>
+<td>21</td>
+<td class="g unclear">3.0 <small>(±1.3)</small></td>
+<td>0.8</td>
+<td class="g">9.3%</td>
+</tr>
+<tr>
+<td><i class="c c-toadette"></i>Toadette</td>
+<td>48</td>
+<td class="g">3.0 <small>(±0.9)</small></td>
+<td>0.7</td>
+<td class="g">11.3%</td>
+</tr>
+<tr>
+<td><i class="c c-paratroopa-g"></i>Paratroopa</td>
+<td>45</td>
+<td class="g">2.9 <small>(±0.9)</small></td>
+<td>2.6</td>
+<td class="g">9.0%</td>
+</tr>
+<tr>
+<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
+<td>198</td>
+<td class="g">2.9 <small>(±0.4)</small></td>
+<td>2.7</td>
+<td class="g">8.6%</td>
+</tr>
+<tr>
+<td><i class="c c-mario"></i>Mario</td>
+<td>239</td>
+<td class="g">2.8 <small>(±0.4)</small></td>
+<td>1.8</td>
+<td class="g">9.6%</td>
+</tr>
+<tr>
+<td><i class="c c-dixie"></i>Dixie</td>
+<td>96</td>
+<td class="g">2.7 <small>(±0.6)</small></td>
+<td>2.0</td>
+<td class="g">13.5%</td>
+</tr>
+<tr>
+<td><i class="c c-dk"></i>DK</td>
+<td>227</td>
+<td class="g">2.1 <small>(±0.3)</small></td>
+<td>2.1</td>
+<td class="g">2.3%</td>
+</tr>
+<tr>
+<td>Koopa</td>
+<td>6</td>
+<td class="g unclear">2.0 <small>(±1.6)</small></td>
+<td>too few</td>
+<td class="g">too few</td>
+</tr>
+<tr>
+<td><i class="c c-waluigi"></i>Waluigi</td>
+<td>110</td>
+<td class="g">1.9 <small>(±0.4)</small></td>
+<td>1.6</td>
+<td class="g">4.4%</td>
+</tr>
+<tr>
+<td><i class="c c-boo"></i>Boo</td>
+<td>174</td>
+<td class="g">1.9 <small>(±0.3)</small></td>
+<td>1.3</td>
+<td class="g">5.2%</td>
+</tr>
+<tr>
+<td><i class="c c-daisy"></i>Daisy</td>
+<td>29</td>
+<td class="g unclear">1.9 <small>(±0.7)</small></td>
+<td>1.8</td>
+<td class="g">5.4%</td>
+</tr>
+<tr>
+<td><i class="c c-peach"></i>Peach</td>
+<td>49</td>
+<td class="g">1.8 <small>(±0.5)</small></td>
+<td>1.6</td>
+<td class="g">6.6%</td>
+</tr>
+<tr>
+<td><i class="c c-baby-mario"></i>Baby Mario</td>
+<td>3</td>
+<td class="g unclear">1.7 <small>(±1.9)</small></td>
+<td>too few</td>
+<td class="g">too few</td>
+</tr>
+<tr>
+<td><i class="c c-birdo"></i>Birdo</td>
+<td>102</td>
+<td class="g">1.2 <small>(±0.2)</small></td>
+<td>1.0</td>
+<td class="g">3.3%</td>
+</tr>
+<tr>
+<td><i class="c c-yoshi"></i>Yoshi</td>
+<td>86</td>
+<td class="g">1.2 <small>(±0.3)</small></td>
+<td>1.0</td>
+<td class="g">3.8%</td>
+</tr>
+<tr>
+<td><i class="c c-bowser-jr"></i>Bowser Jr</td>
+<td>8</td>
+<td class="g unclear">0.3 <small>(±0.2)</small></td>
+<td>0.1</td>
+<td class="g">0.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Too few" means under 1,000 pitches, or under 100 for the last column, which is pitches the batter didn't swing at.</p>
+<ul>
+<li><strong>Petey is alone at the top.</strong> Monty, the Bros, Goomba and Noki come next, too close together to rank.</li>
+<li><strong>Size isn't everything.</strong> A pitch just inside hits Noki, Diddy and Monty far more often than King Boo or DK.</li>
+<li><strong>Monty and Goomba are rare picks,</strong> so their margins are wide.</li>
+</ul>
+<p>The other two modes:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Leans per 1,000 pitches</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
+<tbody>
+<tr>
+<td><i class="c c-petey"></i>Petey</td>
+<td class="g">13.9 <small>(±2.3)</small></td>
+<td>13.9</td>
+<td class="g">16.3 <small>(±3.1)</small></td>
+<td>15.8</td>
+</tr>
+<tr>
+<td><i class="c c-monty"></i>Monty</td>
+<td class="g unclear">12.1 <small>(±5.7)</small></td>
+<td>too few</td>
+<td class="g unclear">13.2 <small>(±4.5)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-toad-r"></i>Toad</td>
+<td class="g unclear">9.1 <small>(±3.9)</small></td>
+<td>too few</td>
+<td class="g unclear">7.3 <small>(±2.9)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-dixie"></i>Dixie</td>
+<td class="g unclear">8.1 <small>(±4.2)</small></td>
+<td>too few</td>
+<td class="g unclear">5.8 <small>(±2.5)</small></td>
+<td>4.5</td>
+</tr>
+<tr>
+<td><i class="c c-king-boo"></i>King Boo</td>
+<td class="g">6.7 <small>(±1.4)</small></td>
+<td>4.2</td>
+<td class="g">8.1 <small>(±2.0)</small></td>
+<td>6.2</td>
+</tr>
+<tr>
+<td><i class="c c-noki-g"></i>Noki</td>
+<td class="g unclear">6.3 <small>(±2.1)</small></td>
+<td>5.8</td>
+<td class="g unclear">8.6 <small>(±3.2)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-toadsworth"></i>Toadsworth</td>
+<td class="g">6.1 <small>(±2.0)</small></td>
+<td>5.2</td>
+<td class="g unclear">7.1 <small>(±2.6)</small></td>
+<td>7.3</td>
+</tr>
+<tr>
+<td><i class="c c-bro-h"></i>Any Bro</td>
+<td class="g">5.8 <small>(±1.3)</small></td>
+<td>5.6</td>
+<td class="g">10.3 <small>(±2.3)</small></td>
+<td>6.0</td>
+</tr>
+<tr>
+<td><i class="c c-pianta-r"></i>Pianta</td>
+<td class="g">5.6 <small>(±1.7)</small></td>
+<td>4.5</td>
+<td class="g unclear">6.2 <small>(±2.1)</small></td>
+<td>4.3</td>
+</tr>
+<tr>
+<td><i class="c c-luigi"></i>Luigi</td>
+<td class="g">5.4 <small>(±1.6)</small></td>
+<td>4.3</td>
+<td class="g">7.5 <small>(±2.2)</small></td>
+<td>5.4</td>
+</tr>
+<tr>
+<td><i class="c c-wario"></i>Wario</td>
+<td class="g">5.4 <small>(±1.7)</small></td>
+<td>4.2</td>
+<td class="g unclear">6.0 <small>(±2.0)</small></td>
+<td>4.0</td>
+</tr>
+<tr>
+<td><i class="c c-mario"></i>Mario</td>
+<td class="g">5.1 <small>(±1.4)</small></td>
+<td>2.8</td>
+<td class="g unclear">5.3 <small>(±1.8)</small></td>
+<td>2.9</td>
+</tr>
+<tr>
+<td><i class="c c-diddy"></i>Diddy</td>
+<td class="g unclear">4.9 <small>(±2.5)</small></td>
+<td>too few</td>
+<td class="g unclear">9.7 <small>(±3.3)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-dry-bones-g"></i>Dry Bones</td>
+<td class="g unclear">4.6 <small>(±2.7)</small></td>
+<td>too few</td>
+<td class="g unclear">7.2 <small>(±2.9)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-paratroopa-g"></i>Paratroopa</td>
+<td class="g unclear">4.2 <small>(±2.8)</small></td>
+<td>too few</td>
+<td class="g unclear">3.1 <small>(±2.1)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-waluigi"></i>Waluigi</td>
+<td class="g unclear">3.6 <small>(±1.4)</small></td>
+<td>4.7</td>
+<td class="g unclear">2.7 <small>(±1.4)</small></td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><i class="c c-shy-guy-r"></i>Shy Guy</td>
+<td class="g unclear">3.5 <small>(±2.8)</small></td>
+<td>too few</td>
+<td class="g unclear">6.3 <small>(±3.0)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-boo"></i>Boo</td>
+<td class="g">3.4 <small>(±1.1)</small></td>
+<td>1.8</td>
+<td class="g unclear">3.7 <small>(±1.5)</small></td>
+<td>1.4</td>
+</tr>
+<tr>
+<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
+<td class="g unclear">3.3 <small>(±1.2)</small></td>
+<td>3.8</td>
+<td class="g unclear">3.3 <small>(±1.5)</small></td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><i class="c c-dk"></i>DK</td>
+<td class="g unclear">2.6 <small>(±0.9)</small></td>
+<td>2.6</td>
+<td class="g unclear">2.5 <small>(±1.1)</small></td>
+<td>1.4</td>
+</tr>
+<tr>
+<td><i class="c c-peach"></i>Peach</td>
+<td class="g unclear">1.7 <small>(±0.9)</small></td>
+<td>1.7</td>
+<td class="g unclear">1.6 <small>(±1.0)</small></td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><i class="c c-toadette"></i>Toadette</td>
+<td class="g unclear">1.7 <small>(±1.2)</small></td>
+<td>0.4</td>
+<td class="g unclear">3.9 <small>(±1.9)</small></td>
+<td>1.6</td>
+</tr>
+<tr>
+<td><i class="c c-daisy"></i>Daisy</td>
+<td class="g unclear">1.3 <small>(±1.2)</small></td>
+<td>1.7</td>
+<td class="g unclear">4.6 <small>(±1.9)</small></td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><i class="c c-birdo"></i>Birdo</td>
+<td class="g unclear">1.3 <small>(±0.8)</small></td>
+<td>0.4</td>
+<td class="g unclear">0.9 <small>(±0.8)</small></td>
+<td>0.0</td>
+</tr>
+<tr>
+<td><i class="c c-yoshi"></i>Yoshi</td>
+<td class="g unclear">1.1 <small>(±0.7)</small></td>
+<td>0.3</td>
+<td class="g unclear">0.9 <small>(±0.8)</small></td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>Koopa</td>
+<td class="g unclear">1.0 <small>(±1.9)</small></td>
+<td>too few</td>
+<td class="g unclear">2.9 <small>(±2.1)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-bowser-jr"></i>Bowser Jr</td>
+<td class="g unclear">0.8 <small>(±1.0)</small></td>
+<td>0.0</td>
+<td class="g unclear">1.2 <small>(±1.0)</small></td>
+<td>1.3</td>
+</tr>
+<tr>
+<td><i class="c c-goomba"></i>Goomba</td>
+<td class="g">too few</td>
+<td>too few</td>
+<td class="g unclear">8.3 <small>(±3.8)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-baby-luigi"></i>Baby Luigi</td>
+<td class="g">too few</td>
+<td>too few</td>
+<td class="g unclear">4.1 <small>(±2.6)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-paragoomba"></i>Paragoomba</td>
+<td class="g">too few</td>
+<td>too few</td>
+<td class="g unclear">4.1 <small>(±2.6)</small></td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-baby-mario"></i>Baby Mario</td>
+<td class="g">too few</td>
+<td>too few</td>
+<td class="g unclear">3.7 <small>(±2.2)</small></td>
+<td>too few</td>
+</tr>
+</tbody>
+</table></div>
+<p>These two modes have about a tenth as many pitches, so small gaps between characters could be luck, most of all in the top player columns. <strong>The top and bottom barely change by mode.</strong> Petey is first and Monty second in all three, though Monty's margins overlap with others. Birdo, Yoshi and Bowser Jr are near the bottom.</p>
+<h2>What a lean is worth</h2>
+<p>Runs compared with taking the same pitch for a ball:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Superstars Off</th><th rowspan="2">Leans</th><th colspan="2" class="g top">Value in runs</th></tr><tr><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>All leans</strong></td>
+<td>12,557</td>
+<td class="g">0.49 <small>(±0.03)</small></td>
+<td>0.41 <small>(±0.07)</small></td>
+</tr>
+<tr>
+<td>Heavies</td>
+<td>3,478</td>
+<td class="g">0.39 <small>(±0.05)</small></td>
+<td class="unclear">0.29 <small>(±0.11)</small></td>
+</tr>
+<tr>
+<td>Everyone else</td>
+<td>9,079</td>
+<td class="g">0.52 <small>(±0.04)</small></td>
+<td>0.46 <small>(±0.09)</small></td>
+</tr>
+<tr>
+<td>Nobody out</td>
+<td>4,378</td>
+<td class="g">0.59 <small>(±0.06)</small></td>
+<td>0.50 <small>(±0.15)</small></td>
+</tr>
+<tr>
+<td>One out</td>
+<td>3,908</td>
+<td class="g">0.49 <small>(±0.05)</small></td>
+<td>0.41 <small>(±0.13)</small></td>
+</tr>
+<tr>
+<td>Two outs</td>
+<td>4,271</td>
+<td class="g">0.38 <small>(±0.05)</small></td>
+<td>0.32 <small>(±0.09)</small></td>
+</tr>
+<tr>
+<td>Bases empty</td>
+<td>5,504</td>
+<td class="g">0.36 <small>(±0.04)</small></td>
+<td>0.29 <small>(±0.09)</small></td>
+</tr>
+<tr>
+<td>Runner on 1st</td>
+<td>5,453</td>
+<td class="g">0.55 <small>(±0.05)</small></td>
+<td>0.50 <small>(±0.12)</small></td>
+</tr>
+<tr>
+<td>1st open with a runner on</td>
+<td>921</td>
+<td class="g unclear">0.33 <small>(±0.11)</small></td>
+<td class="unclear">0.31 <small>(±0.26)</small></td>
+</tr>
+<tr>
+<td>Bases loaded</td>
+<td>679</td>
+<td class="g">1.17 <small>(±0.16)</small></td>
+<td class="unclear">0.73 <small>(±0.27)</small></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>A lean is worth less for a heavy,</strong> likely because it takes the bat out of a strong hitter's hands.</li>
+<li><strong>Superstars On and Big Balla are about the same,</strong> at 0.46 (±0.09) and 0.46 (±0.08) runs.</li>
+<li><strong>It adds up slowly.</strong> A typical regular gets about one lean every four games in Superstars Off.</li>
+</ul>
+<h2>Do top players lean more?</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Lean rate (1 is normal)</th>
+<th>Top hitters</th>
+<th>Hitters under 1500</th>
+<th>Top hitters, without the five biggest leaners</th>
+<th>Under 1500, without them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Superstars Off</td>
+<td>1.15 (±0.04)</td>
+<td>0.86 (±0.03)</td>
+<td>1.06 (±0.03)</td>
+<td>0.84 (±0.03)</td>
+</tr>
+<tr>
+<td>Superstars On</td>
+<td>1.10 (±0.11)</td>
+<td>0.90 (±0.09)</td>
+<td>1.07 (±0.10)</td>
+<td>0.76 (±0.09)</td>
+</tr>
+<tr>
+<td>Big Balla</td>
+<td>0.79 (±0.08)</td>
+<td>1.15 (±0.09)</td>
+<td>0.74 (±0.08)</td>
+<td>0.43 (±0.09)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>In Superstars Off they do.</strong> On the same pitches, top hitters get hit about a third more often than hitters under 1500. A few big leaners drive part of that, but the gap is still there without them.</li>
+<li><strong>Superstars On points the same way,</strong> but its margins are wider.</li>
+<li><strong>Big Balla isn't clear.</strong> Hitters under 1500 look like the bigger leaners there, but that comes from a few players and flips without them.</li>
+<li><strong>Top pitchers give up fewer.</strong> In Superstars Off their pitches are inside and off the plate 10% of the time, against 16% for everyone else, and they hit about a third fewer batters per pitch. When a pitch does go inside, it hits the batter just as often.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>We can see where the batter stood and where the pitch went, but not what either player meant to do. Some leans may be batters guessing outside.</li>
+<li>The estimate of real leans assumes a heavy with a strike on them is almost never hit on purpose. If a few are, the real share is a little lower than shown. The check on far inside pitches can't see a pitcher who hits them on purpose with a pitch just inside.</li>
+<li>Other hitters get hit on purpose sometimes too, mostly with first base open and a runner on. Those spots are left out for them.</li>
+<li>The rates by character depend on who picks them, so a character used by players who lean a lot will look a little higher.</li>
+</ul>
+<h2>Biggest takeaways</h2>
+<ul>
+<li><strong>A strike on the batter is the best sign of a real lean by a heavy.</strong> Pitchers who want to hit a heavy on purpose nearly always do it before the first strike, most of all with two outs.</li>
+<li><strong>About 6 in 10 hit by pitches on heavies are real leans in Superstars Off.</strong> Petey leads with 43 real leans per 1,000 plate appearances.</li>
+<li><strong>Size isn't everything.</strong> A pitch just inside hits Noki 29% of the time when they don't swing, against 8% for King Boo and 2% for DK.</li>
+<li><strong>A lean is worth about 0.49 runs,</strong> or 0.39 for a heavy.</li>
+<li><strong>Top hitters lean a bit more than others in Superstars Off,</strong> and top pitchers hit fewer batters because they throw inside less.</li>
+</ul>
+<footer>Fan-made research using data from the Project Rio community database. Not affiliated with Nintendo or Project Rio. Stats are defined in the <a href="https://vicklessfalcon.github.io/msb_stats_glossary/">stats glossary</a>.</footer>
+</main></body></html>
