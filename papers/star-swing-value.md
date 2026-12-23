@@ -21,7 +21,7 @@ We used ranked and tournament games with complete pitch logs from the Project Ri
 - **Top players:** 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community.
 - **Left out:** swings that the game marks as star swings although the team didn't have enough stars.
 
-The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.
+The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. In the character tables, a green number is a gain and an orange one is a loss. A gray cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.
 
 ## What one swing adds
 
@@ -57,6 +57,8 @@ Outs change the picture too. This is Superstars Off:
 
 ## Which characters get the most
 
+<!-- color: 3 4 5 -->
+
 | Superstars Off | Star swings | Added per swing | Added per swing, top players | Added per star |
 | --- | --- | --- | --- | --- |
 | Pianta (Red) | 7,814 | +0.21 ± 0.02 | +0.24 ± 0.03 | +0.21 |
@@ -82,6 +84,8 @@ Captain-type characters who aren't captain pay the double cost. Mario's swing ad
 
 For captains, the scoring position rule is even stronger:
 
+<!-- color: 2 3 4 5 6 7 -->
+
 | Superstars Off captain | Bases empty | Top players | Runner on 1st | Top players | Scoring position | Top players |
 | --- | --- | --- | --- | --- | --- | --- |
 | Birdo | +0.15 ± 0.01 | +0.15 ± 0.01 | +0.22 ± 0.02 | +0.19 ± 0.03 | +0.37 ± 0.03 | +0.35 ± 0.04 |
@@ -92,6 +96,8 @@ For captains, the scoring position rule is even stronger:
 | DK | +0.09 ± 0.02 | +0.06 ± 0.07 | +0.19 ± 0.04 | +0.11 ± 0.09 | +0.25 ± 0.06 | +0.30 ± 0.13 |
 
 ### Superstars On
+
+<!-- color: 3 4 5 -->
 
 | Superstars On | Star swings | Added per swing | Added per swing, top players | Added per star |
 | --- | --- | --- | --- | --- |
@@ -128,6 +134,8 @@ The first two rows compare whole plate appearances. The last two compare single 
 
 ### Who is the best rebate star swinger?
 
+<!-- color: 6 7 -->
+
 | Superstars Off | Won with a star swing | Top players | Won with regular swings | Top players | Added per star swing | Top players |
 | --- | --- | --- | --- | --- | --- | --- |
 | Luigi, captain | 62% | 61% | 35% | 33% | +20 ± 5 | +18 ± 7 |
@@ -153,6 +161,8 @@ Added per star swing is in percentage points. The table has every character with
 - **Mario, Luigi and Yoshi are just as good when they aren't captain, but they pay double.** They spend about 1.75 stars per swing.
 - **Toadsworth and Green Dry Bones get about half as much.** Their regular swings already win 38% to 43%.
 - **King Boo and Boo get nothing.** They win about a third of their star chances with or without the star swing.
+
+<!-- color: 6 7 -->
 
 | Superstars On | Won with a star swing | Top players | Won with regular swings | Top players | Added per star swing | Top players |
 | --- | --- | --- | --- | --- | --- | --- |

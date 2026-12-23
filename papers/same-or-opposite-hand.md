@@ -19,7 +19,7 @@ We used ranked and tournament games with complete pitch logs from the Project Ri
 - **Walks on purpose** are left out: hit by pitches and walks on four straight balls. Bowser gets those more often from opposite-hand pitchers, 33% of the time against 26%, which would make him look better than he is.
 - **Top players:** 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community. Their columns only use games between two of them.
 
-All the tables are actual results. All the Toad colors count as one character, and so do the Shy Guys and the Magikoopas. The hitter tables count every pitcher together, and the pitcher tables count every hitter together.
+All the tables are actual results. In the change columns, green is good for the character and orange is bad, and a change close to zero has no color. All the Toad colors count as one character, and so do the Shy Guys and the Magikoopas. The hitter tables count every pitcher together, and the pitcher tables count every hitter together.
 
 ## What happened
 
@@ -55,6 +55,8 @@ Against the opposite hand, more of the misses come on pitches away from the hitt
 ## Which hitters gain and lose
 
 This is every hitter's all-time record in Superstars Off, against the same hand and against the opposite hand. The hitter with the biggest gain in OPS comes first.
+
+<!-- color: 6 7 -->
 
 | Hitter, OPS | Same hand | Top matchups | Opposite hand | Top matchups | Change | Top matchups |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -94,6 +96,8 @@ This is every hitter's all-time record in Superstars Off, against the same hand 
 
 Strikeouts change more clearly. Here the hitter whose strikeouts drop the most comes first.
 
+<!-- color: 6 7, fewer is better -->
+
 | Hitter, strikeouts | Same hand | Top matchups | Opposite hand | Top matchups | Change, points | Top matchups |
 | --- | --- | --- | --- | --- | --- | --- |
 | Hammer Bro | 22.0% | 20.9% | 20.0% | 20.0% | −2.0 | −0.9 |
@@ -132,6 +136,8 @@ Strikeouts change more clearly. Here the hitter whose strikeouts drop the most c
 
 This is every pitcher's all-time record in Superstars Off. For a pitcher, less OPS is better, so the pitcher whose OPS allowed drops the most against the opposite hand comes first.
 
+<!-- color: 6 7, fewer is better -->
+
 | Pitcher, OPS allowed | Same hand | Top matchups | Opposite hand | Top matchups | Change | Top matchups |
 | --- | --- | --- | --- | --- | --- | --- |
 | Boo | .936 | .961 | .897 | .919 | −.039 | −.042 |
@@ -150,6 +156,8 @@ This is every pitcher's all-time record in Superstars Off. For a pitcher, less O
 - **Dixie and Diddy are about even.** The rest pitch much less, and their changes are small enough to be luck.
 
 Here are the strikeouts, with the biggest gain first.
+
+<!-- color: 6 7 -->
 
 | Pitcher, strikeouts | Same hand | Top matchups | Opposite hand | Top matchups | Change, points | Top matchups |
 | --- | --- | --- | --- | --- | --- | --- |

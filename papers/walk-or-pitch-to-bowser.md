@@ -22,7 +22,7 @@ We used ranked and tournament games with complete pitch logs from the Project Ri
 - **Top players:** 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community. "Top matchups" means the hitter and the pitcher are both on that list.
 - **Everyone else:** grouped by lifetime Glicko rating. Regular players average about 1380, so 1500+ is strong.
 
-The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.
+The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. An orange number means the walk cost the pitcher, and a green one means it paid off. A gray cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.
 
 ## What happens when you pitch to him
 
@@ -78,6 +78,8 @@ This is Superstars Off, counting only the times he is pitched to. Strikeouts are
 - **Peach Garden is a different matchup.** He homers on 4% of these plate appearances, against 19% to 23% elsewhere, and doubles about twice as often. Leaving it out, he makes an out 55.5% of the time and homers 21.0% of the time.
 - **Bowser Castle is his best park.** He makes the fewest outs there, mostly because he gets more singles. His home runs are about the same as at the other parks.
 - **In top matchups he makes an out less than half the time at Bowser Castle and Wario Palace.** Leaving out Peach Garden, top matchups come to 50.7% outs and 25.2% home runs.
+
+<!-- color: 4 5 6 7, fewer is better -->
 
 | Stadium | Walked | Walked in top matchups | Cost, runs | Runs in top matchups | Cost, win chance | Win chance in top matchups |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -196,6 +198,8 @@ In Superstars On and Big Balla the effect points the same way, 4 and 8 points fe
 
 ## The average walk is a mistake
 
+<!-- color: 4 5 6 7, fewer is better -->
+
 | Superstars Off | Walked | Walked in top matchups | Cost, runs | Runs in top matchups | Cost, win chance | Win chance in top matchups |
 | --- | --- | --- | --- | --- | --- | --- |
 | Bowser | 29.6% | 47.4% | +0.10 ± 0.02 | +0.13 ± 0.05 | +1.4 ± 0.2 | +1.5 ± 0.4 |
@@ -204,6 +208,8 @@ In Superstars On and Big Balla the effect points the same way, 4 and 8 points fe
 The outs explain why. A walk turns a better than even chance of an out into a certain runner.
 
 ## Skill level: top players walk him most
+
+<!-- color: 4 5, fewer is better -->
 
 | Hitter and pitcher | Plate appearances | Walked | Cost, runs | Cost, win chance |
 | --- | --- | --- | --- | --- |
@@ -217,6 +223,8 @@ As a tougher check, we compared walks and non-walks inside the same game, so the
 
 The gap between the two players matters more than their level:
 
+<!-- color: 3 4, fewer is better -->
+
 | Pitcher compared with hitter | Walked | Cost, runs | Cost, win chance |
 | --- | --- | --- | --- |
 | 200+ points better | 24.6% | +0.04 ± 0.04 | +0.5 ± 0.4 |
@@ -228,6 +236,8 @@ The weaker pitcher has the most reason to fear Bowser, yet pays the most for wal
 ## Outs decide it
 
 This is where the average hides the real answer.
+
+<!-- color: 4 5, fewer is better -->
 
 | Situation | Walked | Walked in top matchups | Cost, runs | Cost in top matchups |
 | --- | --- | --- | --- | --- |
@@ -249,6 +259,8 @@ In late and close spots (last three innings, within two runs), a walk costs 3.4 
 
 ## Who bats next
 
+<!-- color: 4 5, fewer is better -->
+
 | Next hitter | Bowser walked | Walked in top matchups | Cost, runs | Cost in top matchups |
 | --- | --- | --- | --- | --- |
 | Any Bro | 17% | 21% | +0.30 ± 0.06 | +0.24 ± 0.17 |
@@ -267,6 +279,8 @@ Pitchers already avoid walking Bowser in front of a Bro, and across all players 
 ## Who backs him up best
 
 This counts what Bowser and the next hitter produce together, whether Bowser is walked or pitched to. It is in runs per 100 Bowser plate appearances, compared with the average hitter behind him, and adjusts for both players, the situation, the stadium and which other strong hitters are on the team.
+
+<!-- color: 3 4 -->
 
 | Next hitter | Plate appearances | Runs per 100 | In top matchups |
 | --- | --- | --- | --- |
@@ -300,6 +314,8 @@ Petey is walked far less, but each walk costs almost three times as much as a Bo
 ## Superstars On and Big Balla
 
 The heavies here are Bowser, Petey, the Bros, King Boo, DK and Pianta. Pianta isn't really a heavy in Superstars Off, but is in these two modes.
+
+<!-- color: 5 6 7 8, fewer is better -->
 
 | Mode | Hitter | Walked | Walked in top matchups | Cost, runs | Runs in top matchups | Cost, win chance | Win chance in top matchups |
 | --- | --- | --- | --- | --- | --- | --- | --- |

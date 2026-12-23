@@ -33,7 +33,10 @@ thead tr + tr th { font-weight: 400; color: var(--muted); font-size: 13.5px; pad
 td { white-space: nowrap; }
 td.list { white-space: normal; }
 td small { color: var(--muted); font-size: 12.5px; }
-td.unclear { background: light-dark(#fdf3d3, #3b331c); }
+td.unclear { background: light-dark(#e9e9e6, #2c323b); }
+td.good { color: light-dark(#00604a, #6fe0ba); font-weight: 700; }
+td.bad { color: light-dark(#b04e00, #ee9040); font-weight: 700; }
+td.good small, td.bad small { font-weight: 400; }
 tr + tr td { border-top: 1px solid var(--line); }
 .papers { list-style: none; padding: 0; }
 .papers li { border-top: 1px solid var(--line); padding: 18px 0; }
@@ -121,7 +124,7 @@ h3:has(+ .type), h2 { clear: both; }
 <li><strong>Magikoopa:</strong> all four colors are combined.</li>
 <li><strong>Top players:</strong> 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community.</li>
 </ul>
-<p>The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it. Pitcher and catcher are left out because they make very few outs.</p>
+<p>The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A green number is better than the benchmark and an orange one is worse. A gray cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it. Pitcher and catcher are left out because they make very few outs.</p>
 <h2>The benchmark</h2>
 <p>A number like 4.13 outs per 9 at second base means little on its own. So every position has a benchmark to compare with: above it is better than typical, below it is worse.</p>
 <p>The benchmark is the character in the middle, counting innings. Line up everyone who has played the position from fewest outs per 9 to most, with each character taking up as much room as the innings they played there. The character sitting at the halfway point sets the number. Half of all innings went to someone better or equal, and half to someone worse or equal.</p>
@@ -839,306 +842,54 @@ h3:has(+ .type), h2 { clear: both; }
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Position</th><th rowspan="2">Character</th><th rowspan="2">Nine-inning games</th><th colspan="2" class="g top">Outs per 9 vs benchmark</th></tr><tr><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td>3B</td>
-<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
-<td>2,245</td>
-<td class="g">+0.13 <small>(±0.05)</small></td>
-<td class="unclear">0.00 <small>(±0.06)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-waluigi"></i>Waluigi</td>
-<td>529</td>
-<td class="g unclear">0.00 <small>(±0.10)</small></td>
-<td>−0.21 <small>(±0.12)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-bowser"></i>Bowser</td>
-<td>339</td>
-<td class="g unclear">0.00 <small>(±0.11)</small></td>
-<td>−0.30 <small>(±0.20)</small></td>
-</tr>
-<tr>
-<td>SS</td>
-<td><i class="c c-yoshi"></i>Yoshi</td>
-<td>668</td>
-<td class="g unclear">+0.08 <small>(±0.12)</small></td>
-<td>+0.22 <small>(±0.20)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-dk"></i>DK</td>
-<td>1,300</td>
-<td class="g unclear">+0.02 <small>(±0.08)</small></td>
-<td class="unclear">0.00 <small>(±0.17)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-birdo"></i>Birdo</td>
-<td>1,419</td>
-<td class="g unclear">0.00 <small>(±0.08)</small></td>
-<td class="unclear">+0.03 <small>(±0.15)</small></td>
-</tr>
-<tr>
-<td>2B</td>
-<td><i class="c c-yoshi"></i>Yoshi</td>
-<td>721</td>
-<td class="g">+0.80 <small>(±0.14)</small></td>
-<td>+0.79 <small>(±0.27)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-dk"></i>DK</td>
-<td>596</td>
-<td class="g">+0.40 <small>(±0.14)</small></td>
-<td class="unclear">+0.21 <small>(±0.21)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-birdo"></i>Birdo</td>
-<td>1,064</td>
-<td class="g">+0.21 <small>(±0.12)</small></td>
-<td class="unclear">0.00 <small>(±0.20)</small></td>
-</tr>
-<tr>
-<td>1B</td>
-<td><i class="c c-dk"></i>DK</td>
-<td>134</td>
-<td class="g">+0.45 <small>(±0.23)</small></td>
-<td>too few</td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
-<td>232</td>
-<td class="g">+0.37 <small>(±0.16)</small></td>
-<td>+0.51 <small>(±0.28)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-waluigi"></i>Waluigi</td>
-<td>524</td>
-<td class="g">+0.20 <small>(±0.09)</small></td>
-<td>+0.20 <small>(±0.13)</small></td>
-</tr>
-<tr>
-<td>LF</td>
-<td><i class="c c-yoshi"></i>Yoshi</td>
-<td>748</td>
-<td class="g">+0.58 <small>(±0.13)</small></td>
-<td>+0.54 <small>(±0.47)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-toadette"></i>Toadette</td>
-<td>464</td>
-<td class="g">+0.50 <small>(±0.20)</small></td>
-<td>+0.74 <small>(±0.25)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-mario"></i>Mario</td>
-<td>595</td>
-<td class="g unclear">+0.08 <small>(±0.16)</small></td>
-<td class="unclear">+0.21 <small>(±0.22)</small></td>
-</tr>
-<tr>
-<td>CF</td>
-<td><i class="c c-yoshi"></i>Yoshi</td>
-<td>824</td>
-<td class="g">+0.66 <small>(±0.12)</small></td>
-<td>+0.72 <small>(±0.19)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-noki-g"></i>Noki (Green)</td>
-<td>477</td>
-<td class="g unclear">+0.10 <small>(±0.16)</small></td>
-<td class="unclear">+0.15 <small>(±0.21)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-diddy"></i>Diddy</td>
-<td>471</td>
-<td class="g unclear">+0.08 <small>(±0.11)</small></td>
-<td>too few</td>
-</tr>
-<tr>
-<td>RF</td>
-<td><i class="c c-toadette"></i>Toadette</td>
-<td>932</td>
-<td class="g">+0.19 <small>(±0.13)</small></td>
-<td>+0.18 <small>(±0.17)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-bowser-jr"></i>Bowser Jr.</td>
-<td>408</td>
-<td class="g unclear">+0.14 <small>(±0.17)</small></td>
-<td class="unclear">+0.24 <small>(±0.31)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-mario"></i>Mario</td>
-<td>1,561</td>
-<td class="g unclear">0.00 <small>(±0.09)</small></td>
-<td class="unclear">−0.05 <small>(±0.13)</small></td>
-</tr>
+<tr><td>3B</td><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td>2,245</td><td class="g good">+0.13 <small>(±0.05)</small></td><td class="unclear">0.00 <small>(±0.06)</small></td></tr>
+<tr><td></td><td><i class="c c-waluigi"></i>Waluigi</td><td>529</td><td class="g unclear">0.00 <small>(±0.10)</small></td><td class="bad">−0.21 <small>(±0.12)</small></td></tr>
+<tr><td></td><td><i class="c c-bowser"></i>Bowser</td><td>339</td><td class="g unclear">0.00 <small>(±0.11)</small></td><td class="bad">−0.30 <small>(±0.20)</small></td></tr>
+<tr><td>SS</td><td><i class="c c-yoshi"></i>Yoshi</td><td>668</td><td class="g unclear">+0.08 <small>(±0.12)</small></td><td class="good">+0.22 <small>(±0.20)</small></td></tr>
+<tr><td></td><td><i class="c c-dk"></i>DK</td><td>1,300</td><td class="g unclear">+0.02 <small>(±0.08)</small></td><td class="unclear">0.00 <small>(±0.17)</small></td></tr>
+<tr><td></td><td><i class="c c-birdo"></i>Birdo</td><td>1,419</td><td class="g unclear">0.00 <small>(±0.08)</small></td><td class="unclear">+0.03 <small>(±0.15)</small></td></tr>
+<tr><td>2B</td><td><i class="c c-yoshi"></i>Yoshi</td><td>721</td><td class="g good">+0.80 <small>(±0.14)</small></td><td class="good">+0.79 <small>(±0.27)</small></td></tr>
+<tr><td></td><td><i class="c c-dk"></i>DK</td><td>596</td><td class="g good">+0.40 <small>(±0.14)</small></td><td class="unclear">+0.21 <small>(±0.21)</small></td></tr>
+<tr><td></td><td><i class="c c-birdo"></i>Birdo</td><td>1,064</td><td class="g good">+0.21 <small>(±0.12)</small></td><td class="unclear">0.00 <small>(±0.20)</small></td></tr>
+<tr><td>1B</td><td><i class="c c-dk"></i>DK</td><td>134</td><td class="g good">+0.45 <small>(±0.23)</small></td><td>too few</td></tr>
+<tr><td></td><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td>232</td><td class="g good">+0.37 <small>(±0.16)</small></td><td class="good">+0.51 <small>(±0.28)</small></td></tr>
+<tr><td></td><td><i class="c c-waluigi"></i>Waluigi</td><td>524</td><td class="g good">+0.20 <small>(±0.09)</small></td><td class="good">+0.20 <small>(±0.13)</small></td></tr>
+<tr><td>LF</td><td><i class="c c-yoshi"></i>Yoshi</td><td>748</td><td class="g good">+0.58 <small>(±0.13)</small></td><td class="good">+0.54 <small>(±0.47)</small></td></tr>
+<tr><td></td><td><i class="c c-toadette"></i>Toadette</td><td>464</td><td class="g good">+0.50 <small>(±0.20)</small></td><td class="good">+0.74 <small>(±0.25)</small></td></tr>
+<tr><td></td><td><i class="c c-mario"></i>Mario</td><td>595</td><td class="g unclear">+0.08 <small>(±0.16)</small></td><td class="unclear">+0.21 <small>(±0.22)</small></td></tr>
+<tr><td>CF</td><td><i class="c c-yoshi"></i>Yoshi</td><td>824</td><td class="g good">+0.66 <small>(±0.12)</small></td><td class="good">+0.72 <small>(±0.19)</small></td></tr>
+<tr><td></td><td><i class="c c-noki-g"></i>Noki (Green)</td><td>477</td><td class="g unclear">+0.10 <small>(±0.16)</small></td><td class="unclear">+0.15 <small>(±0.21)</small></td></tr>
+<tr><td></td><td><i class="c c-diddy"></i>Diddy</td><td>471</td><td class="g unclear">+0.08 <small>(±0.11)</small></td><td>too few</td></tr>
+<tr><td>RF</td><td><i class="c c-toadette"></i>Toadette</td><td>932</td><td class="g good">+0.19 <small>(±0.13)</small></td><td class="good">+0.18 <small>(±0.17)</small></td></tr>
+<tr><td></td><td><i class="c c-bowser-jr"></i>Bowser Jr.</td><td>408</td><td class="g unclear">+0.14 <small>(±0.17)</small></td><td class="unclear">+0.24 <small>(±0.31)</small></td></tr>
+<tr><td></td><td><i class="c c-mario"></i>Mario</td><td>1,561</td><td class="g unclear">0.00 <small>(±0.09)</small></td><td class="unclear">−0.05 <small>(±0.13)</small></td></tr>
 </tbody>
 </table></div>
 <h3>Big Balla</h3>
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Position</th><th rowspan="2">Character</th><th rowspan="2">Nine-inning games</th><th colspan="2" class="g top">Outs per 9 vs benchmark</th></tr><tr><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td>3B</td>
-<td><i class="c c-dk"></i>DK</td>
-<td>108</td>
-<td class="g">+0.58 <small>(±0.25)</small></td>
-<td>+0.54 <small>(±0.32)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
-<td>1,195</td>
-<td class="g">+0.31 <small>(±0.06)</small></td>
-<td>+0.20 <small>(±0.08)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-bowser"></i>Bowser</td>
-<td>230</td>
-<td class="g">+0.19 <small>(±0.12)</small></td>
-<td class="unclear">0.00 <small>(±0.20)</small></td>
-</tr>
-<tr>
-<td>SS</td>
-<td><i class="c c-yoshi"></i>Yoshi</td>
-<td>565</td>
-<td class="g unclear">+0.08 <small>(±0.16)</small></td>
-<td>+0.42 <small>(±0.23)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-birdo"></i>Birdo</td>
-<td>889</td>
-<td class="g unclear">+0.01 <small>(±0.11)</small></td>
-<td class="unclear">+0.16 <small>(±0.16)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-dk"></i>DK</td>
-<td>904</td>
-<td class="g unclear">0.00 <small>(±0.12)</small></td>
-<td class="unclear">0.00 <small>(±0.18)</small></td>
-</tr>
-<tr>
-<td>2B</td>
-<td><i class="c c-yoshi"></i>Yoshi</td>
-<td>325</td>
-<td class="g">+0.87 <small>(±0.23)</small></td>
-<td>+0.88 <small>(±0.29)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-dk"></i>DK</td>
-<td>315</td>
-<td class="g">+0.36 <small>(±0.20)</small></td>
-<td class="unclear">0.00 <small>(±0.34)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-birdo"></i>Birdo</td>
-<td>523</td>
-<td class="g">+0.33 <small>(±0.16)</small></td>
-<td class="unclear">+0.07 <small>(±0.22)</small></td>
-</tr>
-<tr>
-<td>1B</td>
-<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
-<td>101</td>
-<td class="g">+0.28 <small>(±0.21)</small></td>
-<td>too few</td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-bowser"></i>Bowser</td>
-<td>455</td>
-<td class="g">+0.11 <small>(±0.08)</small></td>
-<td>+0.20 <small>(±0.16)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-waluigi"></i>Waluigi</td>
-<td>294</td>
-<td class="g unclear">+0.10 <small>(±0.12)</small></td>
-<td class="unclear">+0.03 <small>(±0.19)</small></td>
-</tr>
-<tr>
-<td>LF</td>
-<td><i class="c c-toadette"></i>Toadette</td>
-<td>356</td>
-<td class="g">+0.44 <small>(±0.28)</small></td>
-<td>+0.61 <small>(±0.33)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-yoshi"></i>Yoshi</td>
-<td>335</td>
-<td class="g">+0.35 <small>(±0.23)</small></td>
-<td>too few</td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-baby-mario"></i>Baby Mario</td>
-<td>296</td>
-<td class="g unclear">+0.07 <small>(±0.23)</small></td>
-<td class="unclear">+0.07 <small>(±0.34)</small></td>
-</tr>
-<tr>
-<td>CF</td>
-<td><i class="c c-yoshi"></i>Yoshi</td>
-<td>395</td>
-<td class="g">+0.82 <small>(±0.17)</small></td>
-<td>+0.93 <small>(±0.26)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-noki-b"></i>Noki (Blue)</td>
-<td>150</td>
-<td class="g">+0.32 <small>(±0.29)</small></td>
-<td>+0.49 <small>(±0.47)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-dixie"></i>Dixie</td>
-<td>237</td>
-<td class="g unclear">+0.08 <small>(±0.18)</small></td>
-<td>+0.51 <small>(±0.37)</small></td>
-</tr>
-<tr>
-<td>RF</td>
-<td><i class="c c-toadette"></i>Toadette</td>
-<td>831</td>
-<td class="g">+0.48 <small>(±0.12)</small></td>
-<td>+0.29 <small>(±0.19)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-luigi"></i>Luigi</td>
-<td>826</td>
-<td class="g">+0.16 <small>(±0.14)</small></td>
-<td class="unclear">0.00 <small>(±0.18)</small></td>
-</tr>
-<tr>
-<td></td>
-<td><i class="c c-baby-luigi"></i>Baby Luigi</td>
-<td>268</td>
-<td class="g unclear">0.00 <small>(±0.20)</small></td>
-<td class="unclear">+0.14 <small>(±0.52)</small></td>
-</tr>
+<tr><td>3B</td><td><i class="c c-dk"></i>DK</td><td>108</td><td class="g good">+0.58 <small>(±0.25)</small></td><td class="good">+0.54 <small>(±0.32)</small></td></tr>
+<tr><td></td><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td>1,195</td><td class="g good">+0.31 <small>(±0.06)</small></td><td class="good">+0.20 <small>(±0.08)</small></td></tr>
+<tr><td></td><td><i class="c c-bowser"></i>Bowser</td><td>230</td><td class="g good">+0.19 <small>(±0.12)</small></td><td class="unclear">0.00 <small>(±0.20)</small></td></tr>
+<tr><td>SS</td><td><i class="c c-yoshi"></i>Yoshi</td><td>565</td><td class="g unclear">+0.08 <small>(±0.16)</small></td><td class="good">+0.42 <small>(±0.23)</small></td></tr>
+<tr><td></td><td><i class="c c-birdo"></i>Birdo</td><td>889</td><td class="g unclear">+0.01 <small>(±0.11)</small></td><td class="unclear">+0.16 <small>(±0.16)</small></td></tr>
+<tr><td></td><td><i class="c c-dk"></i>DK</td><td>904</td><td class="g unclear">0.00 <small>(±0.12)</small></td><td class="unclear">0.00 <small>(±0.18)</small></td></tr>
+<tr><td>2B</td><td><i class="c c-yoshi"></i>Yoshi</td><td>325</td><td class="g good">+0.87 <small>(±0.23)</small></td><td class="good">+0.88 <small>(±0.29)</small></td></tr>
+<tr><td></td><td><i class="c c-dk"></i>DK</td><td>315</td><td class="g good">+0.36 <small>(±0.20)</small></td><td class="unclear">0.00 <small>(±0.34)</small></td></tr>
+<tr><td></td><td><i class="c c-birdo"></i>Birdo</td><td>523</td><td class="g good">+0.33 <small>(±0.16)</small></td><td class="unclear">+0.07 <small>(±0.22)</small></td></tr>
+<tr><td>1B</td><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td>101</td><td class="g good">+0.28 <small>(±0.21)</small></td><td>too few</td></tr>
+<tr><td></td><td><i class="c c-bowser"></i>Bowser</td><td>455</td><td class="g good">+0.11 <small>(±0.08)</small></td><td class="good">+0.20 <small>(±0.16)</small></td></tr>
+<tr><td></td><td><i class="c c-waluigi"></i>Waluigi</td><td>294</td><td class="g unclear">+0.10 <small>(±0.12)</small></td><td class="unclear">+0.03 <small>(±0.19)</small></td></tr>
+<tr><td>LF</td><td><i class="c c-toadette"></i>Toadette</td><td>356</td><td class="g good">+0.44 <small>(±0.28)</small></td><td class="good">+0.61 <small>(±0.33)</small></td></tr>
+<tr><td></td><td><i class="c c-yoshi"></i>Yoshi</td><td>335</td><td class="g good">+0.35 <small>(±0.23)</small></td><td>too few</td></tr>
+<tr><td></td><td><i class="c c-baby-mario"></i>Baby Mario</td><td>296</td><td class="g unclear">+0.07 <small>(±0.23)</small></td><td class="unclear">+0.07 <small>(±0.34)</small></td></tr>
+<tr><td>CF</td><td><i class="c c-yoshi"></i>Yoshi</td><td>395</td><td class="g good">+0.82 <small>(±0.17)</small></td><td class="good">+0.93 <small>(±0.26)</small></td></tr>
+<tr><td></td><td><i class="c c-noki-b"></i>Noki (Blue)</td><td>150</td><td class="g good">+0.32 <small>(±0.29)</small></td><td class="good">+0.49 <small>(±0.47)</small></td></tr>
+<tr><td></td><td><i class="c c-dixie"></i>Dixie</td><td>237</td><td class="g unclear">+0.08 <small>(±0.18)</small></td><td class="good">+0.51 <small>(±0.37)</small></td></tr>
+<tr><td>RF</td><td><i class="c c-toadette"></i>Toadette</td><td>831</td><td class="g good">+0.48 <small>(±0.12)</small></td><td class="good">+0.29 <small>(±0.19)</small></td></tr>
+<tr><td></td><td><i class="c c-luigi"></i>Luigi</td><td>826</td><td class="g good">+0.16 <small>(±0.14)</small></td><td class="unclear">0.00 <small>(±0.18)</small></td></tr>
+<tr><td></td><td><i class="c c-baby-luigi"></i>Baby Luigi</td><td>268</td><td class="g unclear">0.00 <small>(±0.20)</small></td><td class="unclear">+0.14 <small>(±0.52)</small></td></tr>
 </tbody>
 </table></div>
 <ul>
