@@ -21,9 +21,11 @@ We used ranked and tournament games with complete pitch logs from the Project Ri
 - **Top players:** 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community.
 - **Power hitters:** Petey, DK, King Boo and the Bros. Pianta counts too in Superstars On and Big Balla. Bowser is left out because he can barely move forward or back in the box.
 
-The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.
+The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A green number is good for the hitter and an orange one is bad. A gray cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.
 
 ## Front or back
+
+<!-- color: 2 3 4 5 -->
 
 | Superstars Off, value per 100 swings compared with the back | Middle | Middle, top players | Front | Front, top players |
 | --- | --- | --- | --- | --- |
@@ -35,6 +37,8 @@ For a normal lineup, that adds up to about 0.9 runs per game between swinging fr
 ### Why the front works
 
 Curves have had less time to move when you meet the ball early. This table compares the two ends of the box, the first and last of the five parts, with the exact middle.
+
+<!-- color: 2 3 4 5, fewer is better: Swings that miss; Misses on normal and curving pitches; Misses on charged pitches -->
 
 | Superstars Off, change in points | Very front | Very front, top players | Very back | Very back, top players |
 | --- | --- | --- | --- | --- |
@@ -55,6 +59,8 @@ Curves have had less time to move when you meet the ball early. This table compa
 
 Does the front give better contact? This compares front with back by the kind of contact. Sour is contact off the weak part of the bat, nearly always near the hands. The first three rows are shares of all contact. The last is how often a fair ball becomes a hit after nice or perfect contact.
 
+<!-- color: 2 3 4 5 6 7, fewer is better: Sour contact; Foul balls -->
+
 | Front vs back, points | Superstars Off | Top players | Superstars On | Top players | Big Balla | Top players |
 | --- | --- | --- | --- | --- | --- | --- |
 | Sour contact | −0.1 ± 1.6 | +2.6 ± 1.8 | +1.3 ± 1.7 | +2.9 ± 2.1 | +2.6 ± 2.0 | +4.4 ± 4.1 |
@@ -69,6 +75,8 @@ So the front's edge comes from missing less, fouling off less and getting more o
 
 ### Two strikes
 
+<!-- color: 2 3 -->
+
 | Superstars Off, front compared with back | Value per 100 swings | Top players |
 | --- | --- | --- |
 | No strikes or one strike | +1.5 ± 0.5 | +1.8 ± 0.9 |
@@ -79,6 +87,8 @@ The front is worth the most with two strikes, when a miss ends the at-bat.
 ## Skill level
 
 The front comes out ahead at every skill level:
+
+<!-- color: 2 3 4 -->
 
 | Front compared with back, value per 100 swings | Under 1500 | 1500+, not on the list | Top players |
 | --- | --- | --- | --- |
@@ -97,6 +107,8 @@ What does separate top players is how rarely they get jammed, meaning contact ne
 They miss nearly as often as everyone else. A jammed slap is a hit on only 17% of fair balls, against about 48% for a clean one. The same gap shows up in Superstars On and Big Balla.
 
 ## Superstars On and Big Balla
+
+<!-- color: 2 3 4 5 -->
 
 | Front compared with back, value per 100 swings | Superstars On | Top players | Big Balla | Top players |
 | --- | --- | --- | --- | --- |

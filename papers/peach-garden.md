@@ -25,7 +25,7 @@ We used ranked and tournament games from the Project Rio database, March 2023 to
 - **Hitting value:** runs added per 100 plate appearances compared with the average hitter in the same park, adjusted for the batting and pitching players.
 - **Top players:** 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community. The "Top matchups" columns are games where both players are on that list: 5,014 in Superstars Off, 777 in Superstars On and 548 in Big Balla, with 441, 94 and 69 of them at Peach Garden.
 
-The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.
+The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. In the table of who gains and who loses, green is a gain and orange is a loss. A gray cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.
 
 ## How the park plays
 
@@ -77,6 +77,8 @@ Coming back isn't clearly harder. In Superstars Off, a team that is two runs dow
 ## Who gains and who loses
 
 Hitting value in Superstars Off, in runs per 100 plate appearances, from the biggest gain at Peach Garden to the biggest loss:
+
+<!-- color: 6 7 -->
 
 | Character | Peach Garden | Peach Garden, top matchups | Other stadiums | Others, top matchups | Difference | Difference, top matchups |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -33,7 +33,10 @@ thead tr + tr th { font-weight: 400; color: var(--muted); font-size: 13.5px; pad
 td { white-space: nowrap; }
 td.list { white-space: normal; }
 td small { color: var(--muted); font-size: 12.5px; }
-td.unclear { background: light-dark(#fdf3d3, #3b331c); }
+td.unclear { background: light-dark(#e9e9e6, #2c323b); }
+td.good { color: light-dark(#00604a, #6fe0ba); font-weight: 700; }
+td.bad { color: light-dark(#b04e00, #ee9040); font-weight: 700; }
+td.good small, td.bad small { font-weight: 400; }
 tr + tr td { border-top: 1px solid var(--line); }
 .papers { list-style: none; padding: 0; }
 .papers li { border-top: 1px solid var(--line); padding: 18px 0; }
@@ -100,25 +103,13 @@ h3:has(+ .type), h2 { clear: both; }
 <li><strong>Top players:</strong> 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community.</li>
 <li><strong>Power hitters:</strong> Petey, DK, King Boo and the Bros. Pianta counts too in Superstars On and Big Balla. Bowser is left out because he can barely move forward or back in the box.</li>
 </ul>
-<p>The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.</p>
+<p>The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A green number is good for the hitter and an orange one is bad. A gray cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.</p>
 <h2>Front or back</h2>
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Superstars Off, value per 100 swings compared with the back</th><th colspan="2" class="g top">Middle</th><th colspan="2" class="g top">Front</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td>Power hitters</td>
-<td class="g">+1.4 <small>(±0.7)</small></td>
-<td class="unclear">+1.1 <small>(±1.1)</small></td>
-<td class="g">+2.7 <small>(±0.8)</small></td>
-<td>+2.7 <small>(±1.3)</small></td>
-</tr>
-<tr>
-<td>Everyone else</td>
-<td class="g">+0.6 <small>(±0.4)</small></td>
-<td class="unclear">+0.8 <small>(±1.2)</small></td>
-<td class="g">+1.6 <small>(±0.5)</small></td>
-<td>+2.0 <small>(±1.0)</small></td>
-</tr>
+<tr><td>Power hitters</td><td class="g good">+1.4 <small>(±0.7)</small></td><td class="unclear">+1.1 <small>(±1.1)</small></td><td class="g good">+2.7 <small>(±0.8)</small></td><td class="good">+2.7 <small>(±1.3)</small></td></tr>
+<tr><td>Everyone else</td><td class="g good">+0.6 <small>(±0.4)</small></td><td class="unclear">+0.8 <small>(±1.2)</small></td><td class="g good">+1.6 <small>(±0.5)</small></td><td class="good">+2.0 <small>(±1.0)</small></td></tr>
 </tbody>
 </table></div>
 <p>For a normal lineup, that adds up to about 0.9 runs per game between swinging from the front and swinging from the back.</p>
@@ -127,41 +118,11 @@ h3:has(+ .type), h2 { clear: both; }
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Superstars Off, change in points</th><th colspan="2" class="g top">Very front</th><th colspan="2" class="g top">Very back</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td>Swings that miss</td>
-<td class="g">−2.2 <small>(±0.5)</small></td>
-<td>−2.8 <small>(±1.0)</small></td>
-<td class="g">+2.6 <small>(±0.9)</small></td>
-<td class="unclear">−0.2 <small>(±0.9)</small></td>
-</tr>
-<tr>
-<td>Misses on normal and curving pitches</td>
-<td class="g">−2.4 <small>(±0.6)</small></td>
-<td>−2.9 <small>(±1.0)</small></td>
-<td class="g">+2.9 <small>(±1.0)</small></td>
-<td class="unclear">−0.2 <small>(±1.0)</small></td>
-</tr>
-<tr>
-<td>Misses on charged pitches</td>
-<td class="g unclear">+0.2 <small>(±1.1)</small></td>
-<td class="unclear">−0.5 <small>(±2.1)</small></td>
-<td class="g unclear">−0.7 <small>(±1.3)</small></td>
-<td class="unclear">−0.9 <small>(±1.8)</small></td>
-</tr>
-<tr>
-<td>Hits per fair ball</td>
-<td class="g">+1.5 <small>(±0.6)</small></td>
-<td>+1.9 <small>(±1.1)</small></td>
-<td class="g unclear">−0.5 <small>(±0.8)</small></td>
-<td class="unclear">−0.4 <small>(±1.5)</small></td>
-</tr>
-<tr>
-<td>Home runs per fair ball</td>
-<td class="g unclear">0.0 <small>(±0.2)</small></td>
-<td class="unclear">+0.2 <small>(±0.4)</small></td>
-<td class="g unclear">+0.1 <small>(±0.2)</small></td>
-<td class="unclear">0.0 <small>(±0.4)</small></td>
-</tr>
+<tr><td>Swings that miss</td><td class="g good">−2.2 <small>(±0.5)</small></td><td class="good">−2.8 <small>(±1.0)</small></td><td class="g bad">+2.6 <small>(±0.9)</small></td><td class="unclear">−0.2 <small>(±0.9)</small></td></tr>
+<tr><td>Misses on normal and curving pitches</td><td class="g good">−2.4 <small>(±0.6)</small></td><td class="good">−2.9 <small>(±1.0)</small></td><td class="g bad">+2.9 <small>(±1.0)</small></td><td class="unclear">−0.2 <small>(±1.0)</small></td></tr>
+<tr><td>Misses on charged pitches</td><td class="g unclear">+0.2 <small>(±1.1)</small></td><td class="unclear">−0.5 <small>(±2.1)</small></td><td class="g unclear">−0.7 <small>(±1.3)</small></td><td class="unclear">−0.9 <small>(±1.8)</small></td></tr>
+<tr><td>Hits per fair ball</td><td class="g good">+1.5 <small>(±0.6)</small></td><td class="good">+1.9 <small>(±1.1)</small></td><td class="g unclear">−0.5 <small>(±0.8)</small></td><td class="unclear">−0.4 <small>(±1.5)</small></td></tr>
+<tr><td>Home runs per fair ball</td><td class="g unclear">0.0 <small>(±0.2)</small></td><td class="unclear">+0.2 <small>(±0.4)</small></td><td class="g unclear">+0.1 <small>(±0.2)</small></td><td class="unclear">0.0 <small>(±0.4)</small></td></tr>
 </tbody>
 </table></div>
 <ul>
@@ -177,42 +138,10 @@ h3:has(+ .type), h2 { clear: both; }
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Front vs back, points</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td>Sour contact</td>
-<td class="g unclear">−0.1 <small>(±1.6)</small></td>
-<td>+2.6 <small>(±1.8)</small></td>
-<td class="g unclear">+1.3 <small>(±1.7)</small></td>
-<td>+2.9 <small>(±2.1)</small></td>
-<td class="g">+2.6 <small>(±2.0)</small></td>
-<td>+4.4 <small>(±4.1)</small></td>
-</tr>
-<tr>
-<td>Perfect contact</td>
-<td class="g unclear">+0.4 <small>(±0.5)</small></td>
-<td class="unclear">+0.3 <small>(±0.8)</small></td>
-<td class="g unclear">+0.5 <small>(±0.7)</small></td>
-<td class="unclear">+0.4 <small>(±0.8)</small></td>
-<td class="g unclear">−0.6 <small>(±0.7)</small></td>
-<td class="unclear">−0.4 <small>(±1.3)</small></td>
-</tr>
-<tr>
-<td>Foul balls</td>
-<td class="g">−2.4 <small>(±0.6)</small></td>
-<td>−2.6 <small>(±1.0)</small></td>
-<td class="g">−2.6 <small>(±1.3)</small></td>
-<td>−3.3 <small>(±1.8)</small></td>
-<td class="g">−2.5 <small>(±1.3)</small></td>
-<td>−2.6 <small>(±1.9)</small></td>
-</tr>
-<tr>
-<td>Hits on good contact</td>
-<td class="g">+2.5 <small>(±0.6)</small></td>
-<td>+3.4 <small>(±0.8)</small></td>
-<td class="g">+3.5 <small>(±2.1)</small></td>
-<td>+4.0 <small>(±2.9)</small></td>
-<td class="g">+3.3 <small>(±1.9)</small></td>
-<td>+6.2 <small>(±2.5)</small></td>
-</tr>
+<tr><td>Sour contact</td><td class="g unclear">−0.1 <small>(±1.6)</small></td><td class="bad">+2.6 <small>(±1.8)</small></td><td class="g unclear">+1.3 <small>(±1.7)</small></td><td class="bad">+2.9 <small>(±2.1)</small></td><td class="g bad">+2.6 <small>(±2.0)</small></td><td class="bad">+4.4 <small>(±4.1)</small></td></tr>
+<tr><td>Perfect contact</td><td class="g unclear">+0.4 <small>(±0.5)</small></td><td class="unclear">+0.3 <small>(±0.8)</small></td><td class="g unclear">+0.5 <small>(±0.7)</small></td><td class="unclear">+0.4 <small>(±0.8)</small></td><td class="g unclear">−0.6 <small>(±0.7)</small></td><td class="unclear">−0.4 <small>(±1.3)</small></td></tr>
+<tr><td>Foul balls</td><td class="g good">−2.4 <small>(±0.6)</small></td><td class="good">−2.6 <small>(±1.0)</small></td><td class="g good">−2.6 <small>(±1.3)</small></td><td class="good">−3.3 <small>(±1.8)</small></td><td class="g good">−2.5 <small>(±1.3)</small></td><td class="good">−2.6 <small>(±1.9)</small></td></tr>
+<tr><td>Hits on good contact</td><td class="g good">+2.5 <small>(±0.6)</small></td><td class="good">+3.4 <small>(±0.8)</small></td><td class="g good">+3.5 <small>(±2.1)</small></td><td class="good">+4.0 <small>(±2.9)</small></td><td class="g good">+3.3 <small>(±1.9)</small></td><td class="good">+6.2 <small>(±2.5)</small></td></tr>
 </tbody>
 </table></div>
 <ul>
@@ -224,16 +153,8 @@ h3:has(+ .type), h2 { clear: both; }
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Superstars Off, front compared with back</th><th colspan="2" class="g top">Value per 100 swings</th></tr><tr><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td>No strikes or one strike</td>
-<td class="g">+1.5 <small>(±0.5)</small></td>
-<td>+1.8 <small>(±0.9)</small></td>
-</tr>
-<tr>
-<td>Two strikes</td>
-<td class="g">+3.6 <small>(±1.0)</small></td>
-<td>+3.6 <small>(±1.5)</small></td>
-</tr>
+<tr><td>No strikes or one strike</td><td class="g good">+1.5 <small>(±0.5)</small></td><td class="good">+1.8 <small>(±0.9)</small></td></tr>
+<tr><td>Two strikes</td><td class="g good">+3.6 <small>(±1.0)</small></td><td class="good">+3.6 <small>(±1.5)</small></td></tr>
 </tbody>
 </table></div>
 <p>The front is worth the most with two strikes, when a miss ends the at-bat.</p>
@@ -249,18 +170,8 @@ h3:has(+ .type), h2 { clear: both; }
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Power hitters</td>
-<td>+2.6 <small>(±1.0)</small></td>
-<td>+3.3 <small>(±2.6)</small></td>
-<td>+2.7 <small>(±1.3)</small></td>
-</tr>
-<tr>
-<td>Everyone else</td>
-<td>+1.4 <small>(±0.6)</small></td>
-<td>+1.1 <small>(±1.0)</small></td>
-<td>+2.0 <small>(±1.0)</small></td>
-</tr>
+<tr><td>Power hitters</td><td class="good">+2.6 <small>(±1.0)</small></td><td class="good">+3.3 <small>(±2.6)</small></td><td class="good">+2.7 <small>(±1.3)</small></td></tr>
+<tr><td>Everyone else</td><td class="good">+1.4 <small>(±0.6)</small></td><td class="good">+1.1 <small>(±1.0)</small></td><td class="good">+2.0 <small>(±1.0)</small></td></tr>
 </tbody>
 </table></div>
 <p>Top players already stand at the very front more often than players under 1500, 56% of pitches to 46% before two strikes. With two strikes they go the other way: their time at the very front drops to 46%, and their time at the very back rises from 19% to 27%. Players under 1500 don't change. Among top players the front was still worth +3.6 (±1.5) per 100 swings with two strikes.</p>
@@ -294,20 +205,8 @@ h3:has(+ .type), h2 { clear: both; }
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Front compared with back, value per 100 swings</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td>Power hitters</td>
-<td class="g">+4.1 <small>(±2.0)</small></td>
-<td>+6.3 <small>(±3.1)</small></td>
-<td class="g unclear">+1.2 <small>(±1.6)</small></td>
-<td>+3.4 <small>(±3.3)</small></td>
-</tr>
-<tr>
-<td>Everyone else</td>
-<td class="g">+1.8 <small>(±1.1)</small></td>
-<td class="unclear">+1.5 <small>(±1.5)</small></td>
-<td class="g unclear">+1.1 <small>(±1.2)</small></td>
-<td>+2.7 <small>(±1.9)</small></td>
-</tr>
+<tr><td>Power hitters</td><td class="g good">+4.1 <small>(±2.0)</small></td><td class="good">+6.3 <small>(±3.1)</small></td><td class="g unclear">+1.2 <small>(±1.6)</small></td><td class="good">+3.4 <small>(±3.3)</small></td></tr>
+<tr><td>Everyone else</td><td class="g good">+1.8 <small>(±1.1)</small></td><td class="unclear">+1.5 <small>(±1.5)</small></td><td class="g unclear">+1.1 <small>(±1.2)</small></td><td class="good">+2.7 <small>(±1.9)</small></td></tr>
 </tbody>
 </table></div>
 <p>The front comes out ahead in Superstars On too, most of all for power hitters. In Big Balla it leads for top players, but across all players the gap isn't clear. Both modes have about a tenth as many swings as Superstars Off, so the margins are wider.</p>

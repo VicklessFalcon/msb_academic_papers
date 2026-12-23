@@ -33,7 +33,10 @@ thead tr + tr th { font-weight: 400; color: var(--muted); font-size: 13.5px; pad
 td { white-space: nowrap; }
 td.list { white-space: normal; }
 td small { color: var(--muted); font-size: 12.5px; }
-td.unclear { background: light-dark(#fdf3d3, #3b331c); }
+td.unclear { background: light-dark(#e9e9e6, #2c323b); }
+td.good { color: light-dark(#00604a, #6fe0ba); font-weight: 700; }
+td.bad { color: light-dark(#b04e00, #ee9040); font-weight: 700; }
+td.good small, td.bad small { font-weight: 400; }
 tr + tr td { border-top: 1px solid var(--line); }
 .papers { list-style: none; padding: 0; }
 .papers li { border-top: 1px solid var(--line); padding: 18px 0; }
@@ -102,7 +105,7 @@ h3:has(+ .type), h2 { clear: both; }
 <li><strong>Top players:</strong> 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community.</li>
 </ul>
 <p>The opposing lineup matters here. No character can be picked twice, so a team with no wall jumper is usually facing Mario and Luigi as hitters.</p>
-<p>The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.</p>
+<p>The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. When two groups are compared, a green number is good and an orange one is bad. A gray cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.</p>
 <h2>What one catch saves</h2>
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Without a wall jumper, the same ball is</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
@@ -187,33 +190,9 @@ h3:has(+ .type), h2 { clear: both; }
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Two against one</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td>Extra catches per 9</td>
-<td class="g">+0.05 <small>(±0.02)</small></td>
-<td>+0.09 <small>(±0.03)</small></td>
-<td class="g">+0.24 <small>(±0.10)</small></td>
-<td>+0.34 <small>(±0.12)</small></td>
-<td class="g">+0.28 <small>(±0.08)</small></td>
-<td>+0.35 <small>(±0.12)</small></td>
-</tr>
-<tr>
-<td>Worth, runs per 9</td>
-<td class="g">0.06</td>
-<td>0.11</td>
-<td class="g">0.27</td>
-<td>0.38</td>
-<td class="g">0.29</td>
-<td>0.35</td>
-</tr>
-<tr>
-<td>Runs allowed per 9</td>
-<td class="g">+0.16 <small>(±0.13)</small></td>
-<td class="unclear">+0.04 <small>(±0.21)</small></td>
-<td class="g unclear">−0.03 <small>(±0.30)</small></td>
-<td class="unclear">−0.03 <small>(±0.54)</small></td>
-<td class="g unclear">−0.17 <small>(±0.28)</small></td>
-<td class="unclear">+0.01 <small>(±0.45)</small></td>
-</tr>
+<tr><td>Extra catches per 9</td><td class="g good">+0.05 <small>(±0.02)</small></td><td class="good">+0.09 <small>(±0.03)</small></td><td class="g good">+0.24 <small>(±0.10)</small></td><td class="good">+0.34 <small>(±0.12)</small></td><td class="g good">+0.28 <small>(±0.08)</small></td><td class="good">+0.35 <small>(±0.12)</small></td></tr>
+<tr><td>Worth, runs per 9</td><td class="g">0.06</td><td>0.11</td><td class="g">0.27</td><td>0.38</td><td class="g">0.29</td><td>0.35</td></tr>
+<tr><td>Runs allowed per 9</td><td class="g bad">+0.16 <small>(±0.13)</small></td><td class="unclear">+0.04 <small>(±0.21)</small></td><td class="g unclear">−0.03 <small>(±0.30)</small></td><td class="unclear">−0.03 <small>(±0.54)</small></td><td class="g unclear">−0.17 <small>(±0.28)</small></td><td class="unclear">+0.01 <small>(±0.45)</small></td></tr>
 </tbody>
 </table></div>
 <ul>
@@ -500,60 +479,12 @@ h3:has(+ .type), h2 { clear: both; }
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Outs per 9 in right, against the other five</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td><i class="c c-mario"></i>Mario</td>
-<td class="g">−0.07 <small>(±0.05)</small></td>
-<td>−0.09 <small>(±0.08)</small></td>
-<td class="g unclear">−0.07 <small>(±0.18)</small></td>
-<td class="unclear">−0.09 <small>(±0.30)</small></td>
-<td class="g">−0.21 <small>(±0.13)</small></td>
-<td>−0.35 <small>(±0.29)</small></td>
-</tr>
-<tr>
-<td><i class="c c-luigi"></i>Luigi</td>
-<td class="g">+0.07 <small>(±0.05)</small></td>
-<td>+0.10 <small>(±0.09)</small></td>
-<td class="g unclear">+0.03 <small>(±0.16)</small></td>
-<td class="unclear">+0.08 <small>(±0.21)</small></td>
-<td class="g">+0.21 <small>(±0.19)</small></td>
-<td class="unclear">+0.19 <small>(±0.32)</small></td>
-</tr>
-<tr>
-<td><i class="c c-toadette"></i>Toadette</td>
-<td class="g">+0.19 <small>(±0.09)</small></td>
-<td>+0.21 <small>(±0.12)</small></td>
-<td class="g unclear">+0.03 <small>(±0.23)</small></td>
-<td class="unclear">+0.03 <small>(±0.31)</small></td>
-<td class="g">+0.43 <small>(±0.19)</small></td>
-<td>+0.40 <small>(±0.26)</small></td>
-</tr>
-<tr>
-<td><i class="c c-bowser-jr"></i>Bowser Jr.</td>
-<td class="g">−0.14 <small>(±0.09)</small></td>
-<td>−0.21 <small>(±0.14)</small></td>
-<td class="g unclear">+0.09 <small>(±0.25)</small></td>
-<td class="unclear">−0.17 <small>(±0.29)</small></td>
-<td class="g">−0.24 <small>(±0.18)</small></td>
-<td class="unclear">−0.29 <small>(±0.40)</small></td>
-</tr>
-<tr>
-<td><i class="c c-baby-mario"></i>Baby Mario</td>
-<td class="g unclear">−0.17 <small>(±0.33)</small></td>
-<td>too few</td>
-<td class="g unclear">+0.09 <small>(±0.46)</small></td>
-<td>too few</td>
-<td class="g">−0.38 <small>(±0.20)</small></td>
-<td>−0.53 <small>(±0.37)</small></td>
-</tr>
-<tr>
-<td><i class="c c-baby-luigi"></i>Baby Luigi</td>
-<td class="g">−0.58 <small>(±0.41)</small></td>
-<td>too few</td>
-<td class="g">too few</td>
-<td>too few</td>
-<td class="g unclear">−0.19 <small>(±0.30)</small></td>
-<td class="unclear">+0.30 <small>(±0.52)</small></td>
-</tr>
+<tr><td><i class="c c-mario"></i>Mario</td><td class="g bad">−0.07 <small>(±0.05)</small></td><td class="bad">−0.09 <small>(±0.08)</small></td><td class="g unclear">−0.07 <small>(±0.18)</small></td><td class="unclear">−0.09 <small>(±0.30)</small></td><td class="g bad">−0.21 <small>(±0.13)</small></td><td class="bad">−0.35 <small>(±0.29)</small></td></tr>
+<tr><td><i class="c c-luigi"></i>Luigi</td><td class="g good">+0.07 <small>(±0.05)</small></td><td class="good">+0.10 <small>(±0.09)</small></td><td class="g unclear">+0.03 <small>(±0.16)</small></td><td class="unclear">+0.08 <small>(±0.21)</small></td><td class="g good">+0.21 <small>(±0.19)</small></td><td class="unclear">+0.19 <small>(±0.32)</small></td></tr>
+<tr><td><i class="c c-toadette"></i>Toadette</td><td class="g good">+0.19 <small>(±0.09)</small></td><td class="good">+0.21 <small>(±0.12)</small></td><td class="g unclear">+0.03 <small>(±0.23)</small></td><td class="unclear">+0.03 <small>(±0.31)</small></td><td class="g good">+0.43 <small>(±0.19)</small></td><td class="good">+0.40 <small>(±0.26)</small></td></tr>
+<tr><td><i class="c c-bowser-jr"></i>Bowser Jr.</td><td class="g bad">−0.14 <small>(±0.09)</small></td><td class="bad">−0.21 <small>(±0.14)</small></td><td class="g unclear">+0.09 <small>(±0.25)</small></td><td class="unclear">−0.17 <small>(±0.29)</small></td><td class="g bad">−0.24 <small>(±0.18)</small></td><td class="unclear">−0.29 <small>(±0.40)</small></td></tr>
+<tr><td><i class="c c-baby-mario"></i>Baby Mario</td><td class="g unclear">−0.17 <small>(±0.33)</small></td><td>too few</td><td class="g unclear">+0.09 <small>(±0.46)</small></td><td>too few</td><td class="g bad">−0.38 <small>(±0.20)</small></td><td class="bad">−0.53 <small>(±0.37)</small></td></tr>
+<tr><td><i class="c c-baby-luigi"></i>Baby Luigi</td><td class="g bad">−0.58 <small>(±0.41)</small></td><td>too few</td><td class="g">too few</td><td>too few</td><td class="g unclear">−0.19 <small>(±0.30)</small></td><td class="unclear">+0.30 <small>(±0.52)</small></td></tr>
 </tbody>
 </table></div>
 <ul>

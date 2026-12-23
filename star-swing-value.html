@@ -33,7 +33,10 @@ thead tr + tr th { font-weight: 400; color: var(--muted); font-size: 13.5px; pad
 td { white-space: nowrap; }
 td.list { white-space: normal; }
 td small { color: var(--muted); font-size: 12.5px; }
-td.unclear { background: light-dark(#fdf3d3, #3b331c); }
+td.unclear { background: light-dark(#e9e9e6, #2c323b); }
+td.good { color: light-dark(#00604a, #6fe0ba); font-weight: 700; }
+td.bad { color: light-dark(#b04e00, #ee9040); font-weight: 700; }
+td.good small, td.bad small { font-weight: 400; }
 tr + tr td { border-top: 1px solid var(--line); }
 .papers { list-style: none; padding: 0; }
 .papers li { border-top: 1px solid var(--line); padding: 18px 0; }
@@ -110,7 +113,7 @@ h3:has(+ .type), h2 { clear: both; }
 <li><strong>Top players:</strong> 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community.</li>
 <li><strong>Left out:</strong> swings that the game marks as star swings although the team didn't have enough stars.</li>
 </ul>
-<p>The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.</p>
+<p>The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. In the character tables, a green number is a gain and an orange one is a loss. A gray cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.</p>
 <h2>What one swing adds</h2>
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Compared with a regular swing</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
@@ -216,118 +219,22 @@ h3:has(+ .type), h2 { clear: both; }
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Superstars Off</th><th rowspan="2">Star swings</th><th colspan="2" class="g top">Added per swing</th><th rowspan="2" class="g">Added per star</th></tr><tr><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td><i class="c c-pianta-r"></i>Pianta (Red)</td>
-<td>7,814</td>
-<td class="g">+0.21 <small>(±0.02)</small></td>
-<td>+0.24 <small>(±0.03)</small></td>
-<td class="g">+0.21</td>
-</tr>
-<tr>
-<td><i class="c c-mario"></i>Mario, captain</td>
-<td>26,303</td>
-<td class="g">+0.21 <small>(±0.01)</small></td>
-<td>+0.20 <small>(±0.01)</small></td>
-<td class="g">+0.21</td>
-</tr>
-<tr>
-<td><i class="c c-birdo"></i>Birdo, captain</td>
-<td>73,037</td>
-<td class="g">+0.21 <small>(±0.01)</small></td>
-<td>+0.20 <small>(±0.01)</small></td>
-<td class="g">+0.21</td>
-</tr>
-<tr>
-<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
-<td>50,647</td>
-<td class="g">+0.20 <small>(±0.01)</small></td>
-<td>+0.23 <small>(±0.02)</small></td>
-<td class="g">+0.20</td>
-</tr>
-<tr>
-<td><i class="c c-luigi"></i>Luigi, captain</td>
-<td>7,570</td>
-<td class="g">+0.17 <small>(±0.02)</small></td>
-<td>+0.18 <small>(±0.02)</small></td>
-<td class="g">+0.17</td>
-</tr>
-<tr>
-<td><i class="c c-noki-g"></i>Noki (Green)</td>
-<td>40,183</td>
-<td class="g">+0.17 <small>(±0.01)</small></td>
-<td>+0.19 <small>(±0.01)</small></td>
-<td class="g">+0.17</td>
-</tr>
-<tr>
-<td><i class="c c-yoshi"></i>Yoshi, captain</td>
-<td>15,197</td>
-<td class="g">+0.15 <small>(±0.01)</small></td>
-<td>+0.16 <small>(±0.02)</small></td>
-<td class="g">+0.15</td>
-</tr>
-<tr>
-<td><i class="c c-paratroopa-g"></i>Paratroopa (Green)</td>
-<td>8,622</td>
-<td class="g">+0.15 <small>(±0.02)</small></td>
-<td>+0.15 <small>(±0.02)</small></td>
-<td class="g">+0.15</td>
-</tr>
-<tr>
-<td><i class="c c-dk"></i>DK, captain</td>
-<td>7,319</td>
-<td class="g">+0.15 <small>(±0.02)</small></td>
-<td>+0.14 <small>(±0.06)</small></td>
-<td class="g">+0.15</td>
-</tr>
-<tr>
-<td><i class="c c-mario"></i>Mario, not captain</td>
-<td>6,892</td>
-<td class="g">+0.24 <small>(±0.02)</small></td>
-<td>+0.21 <small>(±0.05)</small></td>
-<td class="g">+0.14</td>
-</tr>
-<tr>
-<td><i class="c c-birdo"></i>Birdo, not captain</td>
-<td>4,176</td>
-<td class="g">+0.22 <small>(±0.03)</small></td>
-<td>+0.17 <small>(±0.10)</small></td>
-<td class="g">+0.13</td>
-</tr>
-<tr>
-<td><i class="c c-wario"></i>Wario, captain</td>
-<td>2,397</td>
-<td class="g">+0.13 <small>(±0.04)</small></td>
-<td>+0.12 <small>(±0.04)</small></td>
-<td class="g">+0.13</td>
-</tr>
-<tr>
-<td><i class="c c-dry-bones-g"></i>Dry Bones (Green)</td>
-<td>20,486</td>
-<td class="g">+0.12 <small>(±0.01)</small></td>
-<td>+0.13 <small>(±0.02)</small></td>
-<td class="g">+0.12</td>
-</tr>
-<tr>
-<td><i class="c c-toadsworth"></i>Toadsworth</td>
-<td>24,573</td>
-<td class="g">+0.11 <small>(±0.01)</small></td>
-<td>+0.14 <small>(±0.02)</small></td>
-<td class="g">+0.11</td>
-</tr>
-<tr>
-<td><i class="c c-king-boo"></i>King Boo</td>
-<td>2,892</td>
-<td class="g unclear">+0.02 <small>(±0.02)</small></td>
-<td class="unclear">−0.01 <small>(±0.05)</small></td>
-<td class="g">+0.02</td>
-</tr>
-<tr>
-<td><i class="c c-boo"></i>Boo</td>
-<td>2,115</td>
-<td class="g unclear">−0.02 <small>(±0.03)</small></td>
-<td class="unclear">−0.01 <small>(±0.06)</small></td>
-<td class="g">−0.02</td>
-</tr>
+<tr><td><i class="c c-pianta-r"></i>Pianta (Red)</td><td>7,814</td><td class="g good">+0.21 <small>(±0.02)</small></td><td class="good">+0.24 <small>(±0.03)</small></td><td class="g good">+0.21</td></tr>
+<tr><td><i class="c c-mario"></i>Mario, captain</td><td>26,303</td><td class="g good">+0.21 <small>(±0.01)</small></td><td class="good">+0.20 <small>(±0.01)</small></td><td class="g good">+0.21</td></tr>
+<tr><td><i class="c c-birdo"></i>Birdo, captain</td><td>73,037</td><td class="g good">+0.21 <small>(±0.01)</small></td><td class="good">+0.20 <small>(±0.01)</small></td><td class="g good">+0.21</td></tr>
+<tr><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td>50,647</td><td class="g good">+0.20 <small>(±0.01)</small></td><td class="good">+0.23 <small>(±0.02)</small></td><td class="g good">+0.20</td></tr>
+<tr><td><i class="c c-luigi"></i>Luigi, captain</td><td>7,570</td><td class="g good">+0.17 <small>(±0.02)</small></td><td class="good">+0.18 <small>(±0.02)</small></td><td class="g good">+0.17</td></tr>
+<tr><td><i class="c c-noki-g"></i>Noki (Green)</td><td>40,183</td><td class="g good">+0.17 <small>(±0.01)</small></td><td class="good">+0.19 <small>(±0.01)</small></td><td class="g good">+0.17</td></tr>
+<tr><td><i class="c c-yoshi"></i>Yoshi, captain</td><td>15,197</td><td class="g good">+0.15 <small>(±0.01)</small></td><td class="good">+0.16 <small>(±0.02)</small></td><td class="g good">+0.15</td></tr>
+<tr><td><i class="c c-paratroopa-g"></i>Paratroopa (Green)</td><td>8,622</td><td class="g good">+0.15 <small>(±0.02)</small></td><td class="good">+0.15 <small>(±0.02)</small></td><td class="g good">+0.15</td></tr>
+<tr><td><i class="c c-dk"></i>DK, captain</td><td>7,319</td><td class="g good">+0.15 <small>(±0.02)</small></td><td class="good">+0.14 <small>(±0.06)</small></td><td class="g good">+0.15</td></tr>
+<tr><td><i class="c c-mario"></i>Mario, not captain</td><td>6,892</td><td class="g good">+0.24 <small>(±0.02)</small></td><td class="good">+0.21 <small>(±0.05)</small></td><td class="g good">+0.14</td></tr>
+<tr><td><i class="c c-birdo"></i>Birdo, not captain</td><td>4,176</td><td class="g good">+0.22 <small>(±0.03)</small></td><td class="good">+0.17 <small>(±0.10)</small></td><td class="g good">+0.13</td></tr>
+<tr><td><i class="c c-wario"></i>Wario, captain</td><td>2,397</td><td class="g good">+0.13 <small>(±0.04)</small></td><td class="good">+0.12 <small>(±0.04)</small></td><td class="g good">+0.13</td></tr>
+<tr><td><i class="c c-dry-bones-g"></i>Dry Bones (Green)</td><td>20,486</td><td class="g good">+0.12 <small>(±0.01)</small></td><td class="good">+0.13 <small>(±0.02)</small></td><td class="g good">+0.12</td></tr>
+<tr><td><i class="c c-toadsworth"></i>Toadsworth</td><td>24,573</td><td class="g good">+0.11 <small>(±0.01)</small></td><td class="good">+0.14 <small>(±0.02)</small></td><td class="g good">+0.11</td></tr>
+<tr><td><i class="c c-king-boo"></i>King Boo</td><td>2,892</td><td class="g unclear">+0.02 <small>(±0.02)</small></td><td class="unclear">−0.01 <small>(±0.05)</small></td><td class="g">+0.02</td></tr>
+<tr><td><i class="c c-boo"></i>Boo</td><td>2,115</td><td class="g unclear">−0.02 <small>(±0.03)</small></td><td class="unclear">−0.01 <small>(±0.06)</small></td><td class="g">−0.02</td></tr>
 </tbody>
 </table></div>
 <p>This measures what the star adds to that character's own regular swing. A low number can mean a good regular swing, not a bad star swing. DK is the clearest case: his star swing misses 42% of the time, and his slap is already strong.</p>
@@ -336,122 +243,26 @@ h3:has(+ .type), h2 { clear: both; }
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Superstars Off captain</th><th colspan="2" class="g top">Bases empty</th><th colspan="2" class="g top">Runner on 1st</th><th colspan="2" class="g top">Scoring position</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td><i class="c c-birdo"></i>Birdo</td>
-<td class="g">+0.15 <small>(±0.01)</small></td>
-<td>+0.15 <small>(±0.01)</small></td>
-<td class="g">+0.22 <small>(±0.02)</small></td>
-<td>+0.19 <small>(±0.03)</small></td>
-<td class="g">+0.37 <small>(±0.03)</small></td>
-<td>+0.35 <small>(±0.04)</small></td>
-</tr>
-<tr>
-<td><i class="c c-mario"></i>Mario</td>
-<td class="g">+0.16 <small>(±0.01)</small></td>
-<td>+0.14 <small>(±0.01)</small></td>
-<td class="g">+0.22 <small>(±0.02)</small></td>
-<td>+0.20 <small>(±0.02)</small></td>
-<td class="g">+0.34 <small>(±0.04)</small></td>
-<td>+0.35 <small>(±0.05)</small></td>
-</tr>
-<tr>
-<td><i class="c c-yoshi"></i>Yoshi</td>
-<td class="g">+0.13 <small>(±0.01)</small></td>
-<td>+0.11 <small>(±0.02)</small></td>
-<td class="g">+0.15 <small>(±0.03)</small></td>
-<td>+0.18 <small>(±0.05)</small></td>
-<td class="g">+0.28 <small>(±0.06)</small></td>
-<td>+0.30 <small>(±0.10)</small></td>
-</tr>
-<tr>
-<td><i class="c c-luigi"></i>Luigi</td>
-<td class="g">+0.15 <small>(±0.02)</small></td>
-<td>+0.14 <small>(±0.02)</small></td>
-<td class="g">+0.18 <small>(±0.03)</small></td>
-<td>+0.21 <small>(±0.04)</small></td>
-<td class="g">+0.27 <small>(±0.07)</small></td>
-<td>+0.28 <small>(±0.08)</small></td>
-</tr>
-<tr>
-<td><i class="c c-wario"></i>Wario</td>
-<td class="g">+0.12 <small>(±0.03)</small></td>
-<td>+0.11 <small>(±0.05)</small></td>
-<td class="g unclear">+0.05 <small>(±0.08)</small></td>
-<td class="unclear">+0.04 <small>(±0.08)</small></td>
-<td class="g">+0.25 <small>(±0.09)</small></td>
-<td>+0.25 <small>(±0.08)</small></td>
-</tr>
-<tr>
-<td><i class="c c-dk"></i>DK</td>
-<td class="g">+0.09 <small>(±0.02)</small></td>
-<td class="unclear">+0.06 <small>(±0.07)</small></td>
-<td class="g">+0.19 <small>(±0.04)</small></td>
-<td>+0.11 <small>(±0.09)</small></td>
-<td class="g">+0.25 <small>(±0.06)</small></td>
-<td>+0.30 <small>(±0.13)</small></td>
-</tr>
+<tr><td><i class="c c-birdo"></i>Birdo</td><td class="g good">+0.15 <small>(±0.01)</small></td><td class="good">+0.15 <small>(±0.01)</small></td><td class="g good">+0.22 <small>(±0.02)</small></td><td class="good">+0.19 <small>(±0.03)</small></td><td class="g good">+0.37 <small>(±0.03)</small></td><td class="good">+0.35 <small>(±0.04)</small></td></tr>
+<tr><td><i class="c c-mario"></i>Mario</td><td class="g good">+0.16 <small>(±0.01)</small></td><td class="good">+0.14 <small>(±0.01)</small></td><td class="g good">+0.22 <small>(±0.02)</small></td><td class="good">+0.20 <small>(±0.02)</small></td><td class="g good">+0.34 <small>(±0.04)</small></td><td class="good">+0.35 <small>(±0.05)</small></td></tr>
+<tr><td><i class="c c-yoshi"></i>Yoshi</td><td class="g good">+0.13 <small>(±0.01)</small></td><td class="good">+0.11 <small>(±0.02)</small></td><td class="g good">+0.15 <small>(±0.03)</small></td><td class="good">+0.18 <small>(±0.05)</small></td><td class="g good">+0.28 <small>(±0.06)</small></td><td class="good">+0.30 <small>(±0.10)</small></td></tr>
+<tr><td><i class="c c-luigi"></i>Luigi</td><td class="g good">+0.15 <small>(±0.02)</small></td><td class="good">+0.14 <small>(±0.02)</small></td><td class="g good">+0.18 <small>(±0.03)</small></td><td class="good">+0.21 <small>(±0.04)</small></td><td class="g good">+0.27 <small>(±0.07)</small></td><td class="good">+0.28 <small>(±0.08)</small></td></tr>
+<tr><td><i class="c c-wario"></i>Wario</td><td class="g good">+0.12 <small>(±0.03)</small></td><td class="good">+0.11 <small>(±0.05)</small></td><td class="g unclear">+0.05 <small>(±0.08)</small></td><td class="unclear">+0.04 <small>(±0.08)</small></td><td class="g good">+0.25 <small>(±0.09)</small></td><td class="good">+0.25 <small>(±0.08)</small></td></tr>
+<tr><td><i class="c c-dk"></i>DK</td><td class="g good">+0.09 <small>(±0.02)</small></td><td class="unclear">+0.06 <small>(±0.07)</small></td><td class="g good">+0.19 <small>(±0.04)</small></td><td class="good">+0.11 <small>(±0.09)</small></td><td class="g good">+0.25 <small>(±0.06)</small></td><td class="good">+0.30 <small>(±0.13)</small></td></tr>
 </tbody>
 </table></div>
 <h3>Superstars On</h3>
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Superstars On</th><th rowspan="2">Star swings</th><th colspan="2" class="g top">Added per swing</th><th rowspan="2" class="g">Added per star</th></tr><tr><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td><i class="c c-noki-g"></i>Noki (Green)</td>
-<td>3,625</td>
-<td class="g">+0.19 <small>(±0.02)</small></td>
-<td>+0.19 <small>(±0.03)</small></td>
-<td class="g">+0.19</td>
-</tr>
-<tr>
-<td><i class="c c-toadsworth"></i>Toadsworth</td>
-<td>2,522</td>
-<td class="g">+0.15 <small>(±0.03)</small></td>
-<td>+0.14 <small>(±0.04)</small></td>
-<td class="g">+0.15</td>
-</tr>
-<tr>
-<td><i class="c c-pianta-r"></i>Pianta (Red)</td>
-<td>3,629</td>
-<td class="g">+0.14 <small>(±0.03)</small></td>
-<td>+0.16 <small>(±0.05)</small></td>
-<td class="g">+0.14</td>
-</tr>
-<tr>
-<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
-<td>5,654</td>
-<td class="g">+0.13 <small>(±0.03)</small></td>
-<td>+0.13 <small>(±0.03)</small></td>
-<td class="g">+0.13</td>
-</tr>
-<tr>
-<td><i class="c c-yoshi"></i>Yoshi, captain</td>
-<td>1,654</td>
-<td class="g">+0.11 <small>(±0.03)</small></td>
-<td>+0.15 <small>(±0.08)</small></td>
-<td class="g">+0.11</td>
-</tr>
-<tr>
-<td><i class="c c-king-boo"></i>King Boo</td>
-<td>4,657</td>
-<td class="g">+0.10 <small>(±0.03)</small></td>
-<td>+0.14 <small>(±0.04)</small></td>
-<td class="g">+0.10</td>
-</tr>
-<tr>
-<td><i class="c c-mario"></i>Mario, captain</td>
-<td>2,002</td>
-<td class="g">+0.09 <small>(±0.04)</small></td>
-<td>+0.08 <small>(±0.04)</small></td>
-<td class="g">+0.09</td>
-</tr>
-<tr>
-<td><i class="c c-birdo"></i>Birdo, captain</td>
-<td>5,819</td>
-<td class="g">+0.09 <small>(±0.03)</small></td>
-<td>+0.08 <small>(±0.05)</small></td>
-<td class="g">+0.09</td>
-</tr>
+<tr><td><i class="c c-noki-g"></i>Noki (Green)</td><td>3,625</td><td class="g good">+0.19 <small>(±0.02)</small></td><td class="good">+0.19 <small>(±0.03)</small></td><td class="g good">+0.19</td></tr>
+<tr><td><i class="c c-toadsworth"></i>Toadsworth</td><td>2,522</td><td class="g good">+0.15 <small>(±0.03)</small></td><td class="good">+0.14 <small>(±0.04)</small></td><td class="g good">+0.15</td></tr>
+<tr><td><i class="c c-pianta-r"></i>Pianta (Red)</td><td>3,629</td><td class="g good">+0.14 <small>(±0.03)</small></td><td class="good">+0.16 <small>(±0.05)</small></td><td class="g good">+0.14</td></tr>
+<tr><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td>5,654</td><td class="g good">+0.13 <small>(±0.03)</small></td><td class="good">+0.13 <small>(±0.03)</small></td><td class="g good">+0.13</td></tr>
+<tr><td><i class="c c-yoshi"></i>Yoshi, captain</td><td>1,654</td><td class="g good">+0.11 <small>(±0.03)</small></td><td class="good">+0.15 <small>(±0.08)</small></td><td class="g good">+0.11</td></tr>
+<tr><td><i class="c c-king-boo"></i>King Boo</td><td>4,657</td><td class="g good">+0.10 <small>(±0.03)</small></td><td class="good">+0.14 <small>(±0.04)</small></td><td class="g good">+0.10</td></tr>
+<tr><td><i class="c c-mario"></i>Mario, captain</td><td>2,002</td><td class="g good">+0.09 <small>(±0.04)</small></td><td class="good">+0.08 <small>(±0.04)</small></td><td class="g good">+0.09</td></tr>
+<tr><td><i class="c c-birdo"></i>Birdo, captain</td><td>5,819</td><td class="g good">+0.09 <small>(±0.03)</small></td><td class="good">+0.08 <small>(±0.05)</small></td><td class="g good">+0.09</td></tr>
 </tbody>
 </table></div>
 <p>Captains Mario and Birdo drop to less than half of what they add in Superstars Off. The likely reason is that superstar characters already have a stronger regular swing. King Boo goes the other way: his star swing is a home run 14% of the time here, against 3% in Superstars Off.</p>
@@ -502,132 +313,20 @@ h3:has(+ .type), h2 { clear: both; }
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Superstars Off</th><th colspan="2" class="g top">Won with a star swing</th><th colspan="2" class="g top">Won with regular swings</th><th colspan="2" class="g top">Added per star swing</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td><i class="c c-luigi"></i>Luigi, captain</td>
-<td class="g">62%</td>
-<td>61%</td>
-<td class="g">35%</td>
-<td>33%</td>
-<td class="g">+20 <small>(±5)</small></td>
-<td>+18 <small>(±7)</small></td>
-</tr>
-<tr>
-<td><i class="c c-mario"></i>Mario, captain</td>
-<td class="g">58%</td>
-<td>57%</td>
-<td class="g">33%</td>
-<td>37%</td>
-<td class="g">+19 <small>(±3)</small></td>
-<td>+14 <small>(±3)</small></td>
-</tr>
-<tr>
-<td><i class="c c-mario"></i>Mario, not captain</td>
-<td class="g">57%</td>
-<td>62%</td>
-<td class="g">34%</td>
-<td>37%</td>
-<td class="g">+24 <small>(±4)</small></td>
-<td>+21 <small>(±7)</small></td>
-</tr>
-<tr>
-<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
-<td class="g">57%</td>
-<td>60%</td>
-<td class="g">35%</td>
-<td>38%</td>
-<td class="g">+19 <small>(±2)</small></td>
-<td>+21 <small>(±3)</small></td>
-</tr>
-<tr>
-<td><i class="c c-yoshi"></i>Yoshi, not captain</td>
-<td class="g">56%</td>
-<td>59%</td>
-<td class="g">37%</td>
-<td>39%</td>
-<td class="g">+19 <small>(±4)</small></td>
-<td>+20 <small>(±6)</small></td>
-</tr>
-<tr>
-<td><i class="c c-yoshi"></i>Yoshi, captain</td>
-<td class="g">55%</td>
-<td>54%</td>
-<td class="g">38%</td>
-<td>43%</td>
-<td class="g">+15 <small>(±3)</small></td>
-<td>+9 <small>(±4)</small></td>
-</tr>
-<tr>
-<td><i class="c c-luigi"></i>Luigi, not captain</td>
-<td class="g">54%</td>
-<td>61%</td>
-<td class="g">36%</td>
-<td>38%</td>
-<td class="g">+22 <small>(±5)</small></td>
-<td>+27 <small>(±6)</small></td>
-</tr>
-<tr>
-<td><i class="c c-dk"></i>DK, captain</td>
-<td class="g">53%</td>
-<td>53%</td>
-<td class="g">39%</td>
-<td>52%</td>
-<td class="g">+9 <small>(±4)</small></td>
-<td class="unclear">+11 <small>(±16)</small></td>
-</tr>
-<tr>
-<td><i class="c c-toadsworth"></i>Toadsworth</td>
-<td class="g">53%</td>
-<td>56%</td>
-<td class="g">43%</td>
-<td>45%</td>
-<td class="g">+9 <small>(±2)</small></td>
-<td>+9 <small>(±3)</small></td>
-</tr>
-<tr>
-<td><i class="c c-birdo"></i>Birdo, captain</td>
-<td class="g">52%</td>
-<td>54%</td>
-<td class="g">30%</td>
-<td>34%</td>
-<td class="g">+19 <small>(±2)</small></td>
-<td>+17 <small>(±3)</small></td>
-</tr>
-<tr>
-<td><i class="c c-noki-g"></i>Noki (Green)</td>
-<td class="g">50%</td>
-<td>53%</td>
-<td class="g">32%</td>
-<td>34%</td>
-<td class="g">+16 <small>(±2)</small></td>
-<td>+17 <small>(±2)</small></td>
-</tr>
-<tr>
-<td><i class="c c-dry-bones-g"></i>Dry Bones (Green)</td>
-<td class="g">49%</td>
-<td>50%</td>
-<td class="g">38%</td>
-<td>41%</td>
-<td class="g">+10 <small>(±3)</small></td>
-<td>+10 <small>(±4)</small></td>
-</tr>
-<tr>
-<td><i class="c c-pianta-r"></i>Pianta (Red)</td>
-<td class="g">49%</td>
-<td>55%</td>
-<td class="g">27%</td>
-<td>31%</td>
-<td class="g">+21 <small>(±4)</small></td>
-<td>+21 <small>(±6)</small></td>
-</tr>
-<tr>
-<td><i class="c c-paratroopa-g"></i>Paratroopa (Green)</td>
-<td class="g">47%</td>
-<td>47%</td>
-<td class="g">29%</td>
-<td>35%</td>
-<td class="g">+16 <small>(±5)</small></td>
-<td>+19 <small>(±5)</small></td>
-</tr>
+<tr><td><i class="c c-luigi"></i>Luigi, captain</td><td class="g">62%</td><td>61%</td><td class="g">35%</td><td>33%</td><td class="g good">+20 <small>(±5)</small></td><td class="good">+18 <small>(±7)</small></td></tr>
+<tr><td><i class="c c-mario"></i>Mario, captain</td><td class="g">58%</td><td>57%</td><td class="g">33%</td><td>37%</td><td class="g good">+19 <small>(±3)</small></td><td class="good">+14 <small>(±3)</small></td></tr>
+<tr><td><i class="c c-mario"></i>Mario, not captain</td><td class="g">57%</td><td>62%</td><td class="g">34%</td><td>37%</td><td class="g good">+24 <small>(±4)</small></td><td class="good">+21 <small>(±7)</small></td></tr>
+<tr><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td class="g">57%</td><td>60%</td><td class="g">35%</td><td>38%</td><td class="g good">+19 <small>(±2)</small></td><td class="good">+21 <small>(±3)</small></td></tr>
+<tr><td><i class="c c-yoshi"></i>Yoshi, not captain</td><td class="g">56%</td><td>59%</td><td class="g">37%</td><td>39%</td><td class="g good">+19 <small>(±4)</small></td><td class="good">+20 <small>(±6)</small></td></tr>
+<tr><td><i class="c c-yoshi"></i>Yoshi, captain</td><td class="g">55%</td><td>54%</td><td class="g">38%</td><td>43%</td><td class="g good">+15 <small>(±3)</small></td><td class="good">+9 <small>(±4)</small></td></tr>
+<tr><td><i class="c c-luigi"></i>Luigi, not captain</td><td class="g">54%</td><td>61%</td><td class="g">36%</td><td>38%</td><td class="g good">+22 <small>(±5)</small></td><td class="good">+27 <small>(±6)</small></td></tr>
+<tr><td><i class="c c-dk"></i>DK, captain</td><td class="g">53%</td><td>53%</td><td class="g">39%</td><td>52%</td><td class="g good">+9 <small>(±4)</small></td><td class="unclear">+11 <small>(±16)</small></td></tr>
+<tr><td><i class="c c-toadsworth"></i>Toadsworth</td><td class="g">53%</td><td>56%</td><td class="g">43%</td><td>45%</td><td class="g good">+9 <small>(±2)</small></td><td class="good">+9 <small>(±3)</small></td></tr>
+<tr><td><i class="c c-birdo"></i>Birdo, captain</td><td class="g">52%</td><td>54%</td><td class="g">30%</td><td>34%</td><td class="g good">+19 <small>(±2)</small></td><td class="good">+17 <small>(±3)</small></td></tr>
+<tr><td><i class="c c-noki-g"></i>Noki (Green)</td><td class="g">50%</td><td>53%</td><td class="g">32%</td><td>34%</td><td class="g good">+16 <small>(±2)</small></td><td class="good">+17 <small>(±2)</small></td></tr>
+<tr><td><i class="c c-dry-bones-g"></i>Dry Bones (Green)</td><td class="g">49%</td><td>50%</td><td class="g">38%</td><td>41%</td><td class="g good">+10 <small>(±3)</small></td><td class="good">+10 <small>(±4)</small></td></tr>
+<tr><td><i class="c c-pianta-r"></i>Pianta (Red)</td><td class="g">49%</td><td>55%</td><td class="g">27%</td><td>31%</td><td class="g good">+21 <small>(±4)</small></td><td class="good">+21 <small>(±6)</small></td></tr>
+<tr><td><i class="c c-paratroopa-g"></i>Paratroopa (Green)</td><td class="g">47%</td><td>47%</td><td class="g">29%</td><td>35%</td><td class="g good">+16 <small>(±5)</small></td><td class="good">+19 <small>(±5)</small></td></tr>
 </tbody>
 </table></div>
 <p>Added per star swing is in percentage points. The table has every character with at least 500 star chances where they star swung, except Birdo when not captain, who has too few for top players.</p>
@@ -642,69 +341,13 @@ h3:has(+ .type), h2 { clear: both; }
 <div class="scroll"><table>
 <thead><tr><th rowspan="2">Superstars On</th><th colspan="2" class="g top">Won with a star swing</th><th colspan="2" class="g top">Won with regular swings</th><th colspan="2" class="g top">Added per star swing</th></tr><tr><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th><th class="g">All</th><th>Top players</th></tr></thead>
 <tbody>
-<tr>
-<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
-<td class="g">63%</td>
-<td>68%</td>
-<td class="g">37%</td>
-<td>42%</td>
-<td class="g">+21 <small>(±6)</small></td>
-<td>+21 <small>(±9)</small></td>
-</tr>
-<tr>
-<td><i class="c c-toadsworth"></i>Toadsworth</td>
-<td class="g">61%</td>
-<td>63%</td>
-<td class="g">38%</td>
-<td>34%</td>
-<td class="g">+15 <small>(±9)</small></td>
-<td class="unclear">+16 <small>(±18)</small></td>
-</tr>
-<tr>
-<td><i class="c c-noki-g"></i>Noki (Green)</td>
-<td class="g">58%</td>
-<td>59%</td>
-<td class="g">32%</td>
-<td>36%</td>
-<td class="g">+24 <small>(±5)</small></td>
-<td>+22 <small>(±7)</small></td>
-</tr>
-<tr>
-<td><i class="c c-mario"></i>Mario, captain</td>
-<td class="g">51%</td>
-<td>50%</td>
-<td class="g">34%</td>
-<td>34%</td>
-<td class="g">+19 <small>(±8)</small></td>
-<td>+28 <small>(±8)</small></td>
-</tr>
-<tr>
-<td><i class="c c-birdo"></i>Birdo, captain</td>
-<td class="g">47%</td>
-<td>51%</td>
-<td class="g">27%</td>
-<td>too few</td>
-<td class="g">+20 <small>(±8)</small></td>
-<td>too few</td>
-</tr>
-<tr>
-<td><i class="c c-king-boo"></i>King Boo</td>
-<td class="g">46%</td>
-<td>49%</td>
-<td class="g">35%</td>
-<td>34%</td>
-<td class="g unclear">+3 <small>(±5)</small></td>
-<td class="unclear">+6 <small>(±8)</small></td>
-</tr>
-<tr>
-<td><i class="c c-pianta-r"></i>Pianta (Red)</td>
-<td class="g">40%</td>
-<td>41%</td>
-<td class="g">35%</td>
-<td>37%</td>
-<td class="g unclear">+5 <small>(±5)</small></td>
-<td class="unclear">+5 <small>(±7)</small></td>
-</tr>
+<tr><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td class="g">63%</td><td>68%</td><td class="g">37%</td><td>42%</td><td class="g good">+21 <small>(±6)</small></td><td class="good">+21 <small>(±9)</small></td></tr>
+<tr><td><i class="c c-toadsworth"></i>Toadsworth</td><td class="g">61%</td><td>63%</td><td class="g">38%</td><td>34%</td><td class="g good">+15 <small>(±9)</small></td><td class="unclear">+16 <small>(±18)</small></td></tr>
+<tr><td><i class="c c-noki-g"></i>Noki (Green)</td><td class="g">58%</td><td>59%</td><td class="g">32%</td><td>36%</td><td class="g good">+24 <small>(±5)</small></td><td class="good">+22 <small>(±7)</small></td></tr>
+<tr><td><i class="c c-mario"></i>Mario, captain</td><td class="g">51%</td><td>50%</td><td class="g">34%</td><td>34%</td><td class="g good">+19 <small>(±8)</small></td><td class="good">+28 <small>(±8)</small></td></tr>
+<tr><td><i class="c c-birdo"></i>Birdo, captain</td><td class="g">47%</td><td>51%</td><td class="g">27%</td><td>too few</td><td class="g good">+20 <small>(±8)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-king-boo"></i>King Boo</td><td class="g">46%</td><td>49%</td><td class="g">35%</td><td>34%</td><td class="g unclear">+3 <small>(±5)</small></td><td class="unclear">+6 <small>(±8)</small></td></tr>
+<tr><td><i class="c c-pianta-r"></i>Pianta (Red)</td><td class="g">40%</td><td>41%</td><td class="g">35%</td><td>37%</td><td class="g unclear">+5 <small>(±5)</small></td><td class="unclear">+5 <small>(±7)</small></td></tr>
 </tbody>
 </table></div>
 <p><strong>Magikoopa is the best rebate swinger in Superstars On.</strong> Red Pianta and King Boo drop out, because their star swings there are built for home runs and find fewer hits.</p>

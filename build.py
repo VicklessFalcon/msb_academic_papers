@@ -64,7 +64,7 @@ def page(title, summary, body):
 
 
 def margins(body):
-    """Show 'value ± margin' as 'value (±margin)'. In tables, a cell is marked unclear when the margin
+    """Show 'value ± margin' as 'value (±margin)'. In tables, a cell is shaded (class unclear) when the margin
     is at least as big as a signed value, or at least a third of a plain one."""
     pair = r"([+−]?\d+(?:\.\d+)?%?) ± (\d+(?:\.\d+)?)"
     num = lambda v: abs(float(v.strip("+−%")))
@@ -77,6 +77,33 @@ def margins(body):
 
     body = re.sub(rf"<td>{pair}</td>", cell, body)
     return re.sub(pair, r"\1 (±\2)", body)
+
+
+def color_numbers(body):
+    """Color the gains and losses in a table that has a line like this above it:
+    <!-- color: 6 7 -->                               columns 6 and 7, counted from 1; more is good (green), less is bad (orange)
+    <!-- color: 6 7, fewer is better -->              the other way around
+    <!-- color: 2 3, fewer is better: Foul balls -->  the other way around only in these rows (separate several with ;)
+    A number stays plain when it has no + or −, when it is within its margin or, in a column's numbers without one, under a fifth of the biggest."""
+    value = re.compile(r">([+−][\d.]+)%?(?: (?:<small>)?\(±([\d.]+)\))?")
+
+    def table(m):
+        cols, fewer, only = [int(c) - 1 for c in m[1].split()], bool(m[2]), [r.strip() for r in (m[3] or "").split(";") if r.strip()]
+        rows = [re.findall(r"<td[^>]*>.*?</td>", r, re.S) for r in re.findall(r"<tr>\s*<td.*?</tr>", m[4], re.S)]
+        found = {(i, c): value.search(re.sub(r"<i .*?</i>", "", r[c])) for i, r in enumerate(rows) for c in cols}
+        num = {k: float(v[1].replace("−", "-")) for k, v in found.items() if v}
+        most = {c: max((abs(v) for (i, k), v in num.items() if k == c and not found[i, k][2]), default=0) for c in cols}
+        for (i, c), v in num.items():
+            margin = found[i, c][2]
+            if abs(v) <= float(margin) if margin else abs(v) < most[c] / 5 or v == 0:
+                continue
+            down = fewer and (not only or re.sub("<.*?>", "", rows[i][0]) in only)
+            tag = "good" if (v > 0) != down else "bad"
+            rows[i][c] = re.sub(r'<td(?: class="([^"]*)")?', lambda t: f'<td class="{(t[1] + " " if t[1] else "") + tag}"', rows[i][c], count=1)
+        done = iter(rows)
+        return re.sub(r"<tr>\s*<td.*?</tr>", lambda _: "<tr>" + "".join(next(done)) + "</tr>", m[4], flags=re.S)
+
+    return re.sub(r"<!-- color: ([\d ]+?)(, fewer is better(?:: (.*?))?)? -->\s*(<table>.*?</table>)", table, body, flags=re.S)
 
 
 def group_columns(table):
@@ -145,7 +172,7 @@ for f in sorted(src.glob("*.md")):
     m = dict(line.split(": ", 1) for line in meta.strip().splitlines())
     body = markdown.markdown(text, extensions=["tables"])
     body = re.sub(r"<td>([^<]*;)", r'<td class="list">\1', body)
-    body = portraits(margins(body))
+    body = color_numbers(portraits(margins(body)))
     body = re.sub(r'<p class="(spider[^"]*)" data-a="([^"]*)" data-b="([^"]*)">(.*?)</p>', spider, body, flags=re.S)
     body = re.sub(r"<table>.*?</table>", lambda t: f'<div class="scroll">{group_columns(t[0])}</div>', body, flags=re.S)
     head = (f'<p class="back"><a href="index.html">All papers</a></p>{faces(m)}<h1>{esc(m["title"])}</h1>'

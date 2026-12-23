@@ -21,7 +21,7 @@ We used ranked and tournament games from the Project Rio database, March 2023 to
 - **Magikoopa:** all four colors are combined.
 - **Top players:** 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community.
 
-The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it. Pitcher and catcher are left out because they make very few outs.
+The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A green number is better than the benchmark and an orange one is worse. A gray cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it. Pitcher and catcher are left out because they make very few outs.
 
 ## The benchmark
 
@@ -202,6 +202,8 @@ A character who plays there less is included only with at least 100 nine-inning 
 
 ### Superstars On
 
+<!-- color: 4 5 -->
+
 | Position | Character | Nine-inning games | Outs per 9 vs benchmark | Top players |
 | --- | --- | --- | --- | --- |
 | 3B | Magikoopa | 2,245 | +0.13 ± 0.05 | 0.00 ± 0.06 |
@@ -227,6 +229,8 @@ A character who plays there less is included only with at least 100 nine-inning 
 |  | Mario | 1,561 | 0.00 ± 0.09 | −0.05 ± 0.13 |
 
 ### Big Balla
+
+<!-- color: 4 5 -->
 
 | Position | Character | Nine-inning games | Outs per 9 vs benchmark | Top players |
 | --- | --- | --- | --- | --- |

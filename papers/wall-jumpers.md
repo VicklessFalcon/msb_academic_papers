@@ -22,7 +22,7 @@ We used ranked and tournament games without duplicate characters from the Projec
 
 The opposing lineup matters here. No character can be picked twice, so a team with no wall jumper is usually facing Mario and Luigi as hitters.
 
-The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. A faded yellow cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.
+The number in parentheses is the margin of error. For example, +0.10 (±0.02) means our best estimate is 0.10, and the real number is very likely between 0.08 and 0.12. When two groups are compared, a green number is good and an orange one is bad. A gray cell is too loose to lean on: for a gain or loss, the margin is at least as big as the number, so it could be zero. For a plain amount, the margin is at least a third of it.
 
 ## What one catch saves
 
@@ -52,6 +52,8 @@ Runs allowed point the same way but are far noisier. Teams with no wall jumper a
 ## The second one
 
 Most teams put the first wall jumper in right field and the second in left. Fewer balls can be caught off the wall in left, but there are some. The extra catches compare the same player with one and with two.
+
+<!-- color: 2 3 4 5 6 7, fewer is better: Runs allowed per 9 -->
 
 | Two against one | Superstars Off | Top players | Superstars On | Top players | Big Balla | Top players |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -132,6 +134,8 @@ And how often they finish the catch once they jump:
 ### Head to head
 
 Better players may prefer certain characters, so this compares each one with the other five when the same player used them in right field at the same stadium. It counts every out they made there, not only wall catches.
+
+<!-- color: 2 3 4 5 6 7 -->
 
 | Outs per 9 in right, against the other five | Superstars Off | Top players | Superstars On | Top players | Big Balla | Top players |
 | --- | --- | --- | --- | --- | --- | --- |
