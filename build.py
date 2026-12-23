@@ -84,11 +84,12 @@ def color_numbers(body):
     <!-- color: 6 7 -->                               columns 6 and 7, counted from 1; more is good (green), less is bad (orange)
     <!-- color: 6 7, fewer is better -->              the other way around
     <!-- color: 2 3, fewer is better: Foul balls -->  the other way around only in these rows (separate several with ;)
+    <!-- color: 3- 5 6 -->                            the other way around only in column 3
     A number stays plain when it has no + or −, when it is within its margin or, in a column's numbers without one, under a fifth of the biggest."""
     value = re.compile(r">([+−][\d.]+)%?(?: (?:<small>)?\(±([\d.]+)\))?")
 
     def table(m):
-        cols, fewer, only = [int(c) - 1 for c in m[1].split()], bool(m[2]), [r.strip() for r in (m[3] or "").split(";") if r.strip()]
+        cols, flip, fewer, only = [int(c.rstrip('-')) - 1 for c in m[1].split()], {int(c[:-1]) - 1 for c in m[1].split() if c.endswith('-')}, bool(m[2]), [r.strip() for r in (m[3] or "").split(";") if r.strip()]
         rows = [re.findall(r"<td[^>]*>.*?</td>", r, re.S) for r in re.findall(r"<tr>\s*<td.*?</tr>", m[4], re.S)]
         found = {(i, c): value.search(re.sub(r"<i .*?</i>", "", r[c])) for i, r in enumerate(rows) for c in cols}
         num = {k: float(v[1].replace("−", "-")) for k, v in found.items() if v}
@@ -97,13 +98,13 @@ def color_numbers(body):
             margin = found[i, c][2]
             if abs(v) <= float(margin) if margin else abs(v) < most[c] / 5 or v == 0:
                 continue
-            down = fewer and (not only or re.sub("<.*?>", "", rows[i][0]) in only)
+            down = fewer and (not only or re.sub("<.*?>", "", rows[i][0]) in only) or c in flip
             tag = "good" if (v > 0) != down else "bad"
             rows[i][c] = re.sub(r'<td(?: class="([^"]*)")?', lambda t: f'<td class="{(t[1] + " " if t[1] else "") + tag}"', rows[i][c], count=1)
         done = iter(rows)
         return re.sub(r"<tr>\s*<td.*?</tr>", lambda _: "<tr>" + "".join(next(done)) + "</tr>", m[4], flags=re.S)
 
-    return re.sub(r"<!-- color: ([\d ]+?)(, fewer is better(?:: (.*?))?)? -->\s*(<table>.*?</table>)", table, body, flags=re.S)
+    return re.sub(r"<!-- color: (\d+-?(?: \d+-?)*)(, fewer is better(?:: (.*?))?)? -->\s*(<table>.*?</table>)", table, body, flags=re.S)
 
 
 def group_columns(table):

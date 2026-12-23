@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does bunting with a runner on 3rd pay off?</title>
+<meta name="description" content="With a runner on 3rd and under two outs in Superstars Off, a bunt attempt adds about 0.10 runs compared with swinging, even after counting the misses and fouls. It lifts the chance of scoring at least once from 70% to 79%, and it doesn&#x27;t cost extra outs. Between top players the extra runs disappear. The bunt still scores at least one run more often, but it also makes more outs, so the two choices come out even. A bunt also cuts double plays in half, including the runner getting doubled off at 3rd, which mostly happens to left-handed hitters. Captains and Magikoopa don&#x27;t gain from bunting, likely because they give up a star swing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #14171c); --ink: light-dark(#1b1b1b, #e8e6e1); --muted: light-dark(#5c5c5c, #a9a69f); --line: light-dark(#cfcfcf, #3a3f47); --panel: light-dark(#f3f3f1, #1e2229); --link: light-dark(#1f4e8c, #8db8ee);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; --cond: "Lalezar", "Arial Black", sans-serif; }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+main { max-width: 880px; margin: 0 auto; padding: 40px 20px 60px; }
+h1, h2, h3 { font-family: var(--cond); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(34px, 7vw, 50px); line-height: 1.05; margin: 0 0 8px; }
+h2 { font-size: 29px; line-height: 1.15; margin: 40px 0 8px; }
+h3 { font-size: 22px; line-height: 1.2; margin: 28px 0 6px; }
+a { color: var(--link); }
+.meta, .back, footer { color: var(--muted); font-size: 15px; }
+.abstract { background: var(--panel); padding: 16px 20px; margin: 24px 0; }
+.abstract h2 { margin: 0; font-size: 22px; }
+.abstract p { margin: 4px 0 0; }
+.scroll { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; border-block: 2px solid var(--ink); }
+th, td { padding: 7px 9px; text-align: left; font-variant-numeric: tabular-nums; }
+th { border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+th.top { border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+th.top, th[rowspan] { white-space: normal; }
+thead tr + tr th { font-weight: 400; color: var(--muted); font-size: 13.5px; padding-top: 3px; white-space: nowrap; }
+.g { border-left: 1px solid var(--line); padding-left: 10px; }
+td { white-space: nowrap; }
+td.list { white-space: normal; }
+td small { color: var(--muted); font-size: 12.5px; }
+td.unclear { background: light-dark(#e9e9e6, #2c323b); }
+td.good { color: light-dark(#00604a, #6fe0ba); font-weight: 700; }
+td.bad { color: light-dark(#b04e00, #ee9040); font-weight: 700; }
+td.good small, td.bad small { font-weight: 400; }
+tr + tr td { border-top: 1px solid var(--line); }
+.papers { list-style: none; padding: 0; }
+.papers li { border-top: 1px solid var(--line); padding: 18px 0; }
+.papers h2, .papers p { margin: 0 0 4px; }
+footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 14px; }
+.dumb { --off: light-dark(#eb6834, #d95926); --on: light-dark(#2a78d6, #3987e5); margin: 20px 0; font-size: 14px; line-height: 1.3; }
+.dumb figcaption { font-weight: 600; font-size: 16px; }
+.dumb p { margin: 0; }
+.dumb .key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 14px; }
+.dumb .key .on { margin-left: 12px; }
+.dumb .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 32px; }
+.dumb .pt { font-weight: 600; font-size: 16px; }
+.dumb .pg { color: var(--muted); margin: 10px 0 2px; }
+.dumb .dr { white-space: nowrap; display: grid; grid-template-columns: 112px 1fr; align-items: center; height: 30px; }
+.dumb .track { position: relative; height: 30px; margin: 0 38px 0 26px; }
+.dumb .track::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--line); }
+.dumb .bar { position: absolute; top: calc(50% - 1px); height: 3px; background: var(--muted); }
+.dumb .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--on); }
+.dumb .off { background: var(--off); }
+.dumb .track .dot { position: absolute; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--bg); }
+.dumb .track b { position: absolute; top: 50%; font-weight: 400; font-variant-numeric: tabular-nums; background: var(--bg); padding: 0 2px; }
+.dumb .track .l { transform: translate(calc(-100% - 9px), -50%); }
+.dumb .track .r { transform: translate(9px, -50%); }
+.c { display: inline-block; width: 27px; height: 27px; margin: -4px 7px -4px 0; vertical-align: middle; background: center / contain no-repeat; }
+.who { display: block; white-space: nowrap; line-height: 2; }
+.faces { margin: 0 0 10px; }
+.faces .c { width: 48px; height: 48px; margin: 0 6px 0 0; }
+.papers .faces .c { width: 34px; height: 34px; }
+.team { display: block; }
+.team .c { margin: 0 4px 0 0; }
+.spider, .spkey { --a: light-dark(#2a78d6, #3987e5); --b: light-dark(#6b6b6b, #a9a69f); --low: light-dark(#eb6834, #d95926); }
+.spider { margin: 0; }
+.spider svg { display: block; width: 100%; height: auto; }
+.spider .ring { fill: none; stroke: var(--line); stroke-width: .8; }
+.spider .a { fill: var(--a); fill-opacity: .2; stroke: var(--a); stroke-width: 2; stroke-linejoin: round; }
+.spider .b { fill: none; stroke: var(--b); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.spider.big .b { stroke: var(--low); stroke-width: 2; stroke-dasharray: none; fill: var(--low); fill-opacity: .12; }
+.spider .dot { fill: var(--a); stroke: var(--bg); stroke-width: 1; }
+.spider .hit { fill: transparent; }
+.spider text { fill: var(--ink); font: 12px var(--sans); }
+.spider .v { fill: var(--muted); font-weight: 600; }
+.spider.type { float: right; width: 354px; margin: -34px 0 8px 24px; }
+h3:has(+ .type), h2 { clear: both; }
+.spkey { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+.spkey i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--a); margin-right: 7px; vertical-align: middle; }
+.spkey .avg { border-top: 2px dashed var(--b); }
+.spkey .low { border-color: var(--low); }
+.spiders { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 24px; }
+.spider figcaption { font-weight: 600; text-align: center; }
+@media (max-width: 640px) { .spider.type { float: none; width: auto; max-width: 340px; margin: 0 auto; } }
+.c-birdo { background-image: url(img/birdo.png); }
+.c-boo { background-image: url(img/boo.png); }
+.c-diddy { background-image: url(img/diddy.png); }
+.c-dixie { background-image: url(img/dixie.png); }
+.c-luigi { background-image: url(img/luigi.png); }
+.c-magikoopa-b { background-image: url(img/magikoopa-b.png); }
+.c-mario { background-image: url(img/mario.png); }
+.c-noki-g { background-image: url(img/noki-g.png); }
+.c-paratroopa-g { background-image: url(img/paratroopa-g.png); }
+.c-peach { background-image: url(img/peach.png); }
+.c-toadette { background-image: url(img/toadette.png); }
+.c-waluigi { background-image: url(img/waluigi.png); }
+.c-yoshi { background-image: url(img/yoshi.png); }
+</style></head><body><main>
+<p class="back"><a href="index.html">All papers</a></p><p class="faces"><i class="c c-toadette"></i><i class="c c-diddy"></i><i class="c c-dixie"></i><i class="c c-yoshi"></i><i class="c c-noki-g"></i><i class="c c-waluigi"></i></p><h1>Does bunting with a runner on 3rd pay off?</h1><p class="meta">VicklessFalcon · 2026-12-22 · Superstars Off, Superstars On, Big Balla</p><section class="abstract"><h2>Summary</h2><p>With a runner on 3rd and under two outs in Superstars Off, a bunt attempt adds about 0.10 runs compared with swinging, even after counting the misses and fouls. It lifts the chance of scoring at least once from 70% to 79%, and it doesn&#x27;t cost extra outs. Between top players the extra runs disappear. The bunt still scores at least one run more often, but it also makes more outs, so the two choices come out even. A bunt also cuts double plays in half, including the runner getting doubled off at 3rd, which mostly happens to left-handed hitters. Captains and Magikoopa don&#x27;t gain from bunting, likely because they give up a star swing.</p></section><h2>The question</h2>
+<p>A bunt with a runner on 3rd often scores the run, but it can hand the pitcher an out. Swinging has its own risk: a ball caught at third base can double off the runner. That sounds a lot like walking Bowser: a safe-looking choice that might cost more than it's worth. We wanted to know whether players bunt too much here.</p>
+<h2>Data and method</h2>
+<p>We used ranked and tournament games with complete pitch logs from the Project Rio database, March 2023 to December 2026. With a runner on 3rd and nobody or one out, that gives 11,641 bunt attempts in Superstars Off, 533 in Superstars On and 538 in Big Balla.</p>
+<ul>
+<li><strong>Bunt attempt:</strong> every bunt that touched the ball, plus the ones that missed. The game doesn't log a missed bunt, but it leaves a trace: a pitch outside the zone that nobody swung at and still counted as a strike.</li>
+<li><strong>Value of a bunt:</strong> what happened in the rest of the inning after a bunt attempt, minus what similar spots give when the hitter swings on that pitch. Above zero means the bunt helped the hitter's team.</li>
+<li><strong>Similar spots:</strong> the comparison adjusts for outs, runners, count, score, inning, hitter, next hitter, pitcher, runner speed, stars, chemistry on base, stadium and both players' ratings.</li>
+<li><strong>Win chance:</strong> the runs that score are turned into win chance using the score and innings left.</li>
+<li><strong>Top players:</strong> 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community. "Top matchups" means the hitter and the pitcher are both on that list.</li>
+</ul>
+<p>The number in parentheses is the margin of error. For example, +0.10 (±0.04) means our best estimate is 0.10, and the real number is very likely between 0.06 and 0.14. A green number means the bunt helped the hitter's team, and an orange one means it hurt. Some tables and columns have no color because every clear result in them points the same way. A gray cell is too loose to lean on, because the margin is at least as big as the number.</p>
+<p>Everything below is nobody or one out unless it says otherwise.</p>
+<h2>How often players bunt</h2>
+<p>In Superstars Off, 8.7% of plate appearances with a runner on 3rd have a bunt attempt, and 9.3% in top matchups. Top players differ a lot: one of them bunts in 0.3% of these spots and another in 24%.</p>
+<h2>What happens on a bunt attempt</h2>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Result of the attempt</th><th colspan="2" class="g top">Superstars Off</th><th rowspan="2" class="g">Superstars On</th><th rowspan="2">Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Run scores</strong></td>
+<td class="g"><strong>52.9%</strong></td>
+<td><strong>51.9%</strong></td>
+<td class="g"><strong>58.0%</strong></td>
+<td><strong>50.6%</strong></td>
+</tr>
+<tr>
+<td>Everyone safe</td>
+<td class="g">24.2%</td>
+<td>14.4%</td>
+<td class="g">33.4%</td>
+<td>25.1%</td>
+</tr>
+<tr>
+<td>One out</td>
+<td class="g">28.7%</td>
+<td>37.5%</td>
+<td class="g">24.6%</td>
+<td>25.5%</td>
+</tr>
+<tr>
+<td><strong>Out, no run</strong></td>
+<td class="g"><strong>10.7%</strong></td>
+<td><strong>12.2%</strong></td>
+<td class="g"><strong>7.5%</strong></td>
+<td><strong>13.2%</strong></td>
+</tr>
+<tr>
+<td>On the ground</td>
+<td class="g">6.8%</td>
+<td>7.8%</td>
+<td class="g">5.4%</td>
+<td>8.7%</td>
+</tr>
+<tr>
+<td>Popped up and caught</td>
+<td class="g">3.9%</td>
+<td>4.4%</td>
+<td class="g">2.1%</td>
+<td>4.5%</td>
+</tr>
+<tr>
+<td><strong>Double play</strong></td>
+<td class="g"><strong>4.3%</strong></td>
+<td><strong>3.7%</strong></td>
+<td class="g"><strong>3.4%</strong></td>
+<td><strong>4.9%</strong></td>
+</tr>
+<tr>
+<td><strong>Strike</strong></td>
+<td class="g"><strong>31.2%</strong></td>
+<td><strong>31.2%</strong></td>
+<td class="g"><strong>30.7%</strong></td>
+<td><strong>30.5%</strong></td>
+</tr>
+<tr>
+<td>Missed</td>
+<td class="g">17.6%</td>
+<td>19.4%</td>
+<td class="g">16.3%</td>
+<td>14.9%</td>
+</tr>
+<tr>
+<td>Fouled</td>
+<td class="g">9.6%</td>
+<td>8.7%</td>
+<td class="g">9.9%</td>
+<td>7.4%</td>
+</tr>
+<tr>
+<td>Strikeout, missed or fouled</td>
+<td class="g">4.0%</td>
+<td>3.1%</td>
+<td class="g">4.5%</td>
+<td>8.2%</td>
+</tr>
+<tr>
+<td><strong>Everyone safe, no run</strong></td>
+<td class="g"><strong>1.0%</strong></td>
+<td><strong>1.0%</strong></td>
+<td class="g"><strong>0.4%</strong></td>
+<td><strong>0.9%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>About half of all attempts score the run right away.</strong> Three in ten are a strike and nothing else, or a strikeout.</li>
+<li><strong>Top matchups score the run just as often, but the defense gets an out for it.</strong> Everyone is safe on 14% of attempts there, against 24% across all players.</li>
+</ul>
+<h2>Bunting compared with swinging</h2>
+<p>These are the same spots, bunting against swinging, in Superstars Off:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Result</th><th colspan="2" class="g top">Swing</th><th colspan="2" class="g top">Bunt</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Average runs, rest of the inning</td>
+<td class="g">1.60</td>
+<td>1.63</td>
+<td class="g">1.70</td>
+<td>1.63</td>
+</tr>
+<tr>
+<td>At least one run scores</td>
+<td class="g">69.5%</td>
+<td>69.9%</td>
+<td class="g">78.9%</td>
+<td>79.5%</td>
+</tr>
+<tr>
+<td>Two or more score</td>
+<td class="g">38.2%</td>
+<td>39.2%</td>
+<td class="g">39.1%</td>
+<td>37.8%</td>
+</tr>
+<tr>
+<td>Three or more score</td>
+<td class="g">22.4%</td>
+<td>23.2%</td>
+<td class="g">22.2%</td>
+<td>20.7%</td>
+</tr>
+<tr>
+<td>A run scores in this plate appearance</td>
+<td class="g">51.3%</td>
+<td>50.5%</td>
+<td class="g">65.6%</td>
+<td>64.6%</td>
+</tr>
+<tr>
+<td>Outs made in this plate appearance</td>
+<td class="g">0.79</td>
+<td>0.80</td>
+<td class="g">0.79</td>
+<td>0.88</td>
+</tr>
+</tbody>
+</table></div>
+<p>And the differences with their margins:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Bunt compared with swing</th><th colspan="2" class="g top">Superstars Off</th></tr><tr><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr><td>Runs</td><td class="g good">+0.10 <small>(±0.04)</small></td><td class="unclear">0.00 <small>(±0.08)</small></td></tr>
+<tr><td>Chance of at least one run, points</td><td class="g good">+9.3 <small>(±0.9)</small></td><td class="good">+9.6 <small>(±2.1)</small></td></tr>
+<tr><td>Chance of two or more, points</td><td class="g unclear">+0.9 <small>(±1.1)</small></td><td class="unclear">−1.3 <small>(±2.1)</small></td></tr>
+<tr><td>Chance of three or more, points</td><td class="g unclear">−0.3 <small>(±0.9)</small></td><td class="bad">−2.5 <small>(±1.8)</small></td></tr>
+<tr><td>Win chance, points</td><td class="g good">+1.0 <small>(±0.3)</small></td><td class="unclear">+0.4 <small>(±0.6)</small></td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Bunting doesn't give up more outs overall.</strong> Swinging makes just as many, 0.79 per plate appearance.</li>
+<li><strong>In top matchups it does.</strong> A bunt costs 0.08 (±0.03) more outs than swinging. That cancels the runs it scores.</li>
+<li><strong>It doesn't kill the big inning.</strong> The chance of two or more runs is about the same either way, at both levels. In top matchups the chance of three or more may drop a little.</li>
+<li><strong>The win chance says the same.</strong> It's about a point better across all players and even in top matchups.</li>
+</ul>
+<p>Two tougher checks agree. Comparing bunts and swings by the same team in the same game gives +0.06 (±0.03) runs for all players and −0.04 (±0.07) in top matchups. Comparing each hitter's own bunts and swings gives +0.08 (±0.04) and 0.00 (±0.10).</p>
+<h2>The double play at 3rd</h2>
+<p>There is another reason to bunt. When the third baseman catches a fair ball in the air with a runner on 3rd, the base is right there, and about 6 times in 10 the runner is doubled off. This compares how often it happens by the end of the plate appearance, in the same spots:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">How often it happens</th><th colspan="2" class="g top">Swing</th><th colspan="2" class="g top">Bunt</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Any double play</td>
+<td class="g">12.9%</td>
+<td>13.0%</td>
+<td class="g">6.5%</td>
+<td>5.8%</td>
+</tr>
+<tr>
+<td>Runner on 3rd doubled off at the base</td>
+<td class="g">4.8%</td>
+<td>5.8%</td>
+<td class="g">2.7%</td>
+<td>2.2%</td>
+</tr>
+<tr>
+<td>That one, caught by the third baseman</td>
+<td class="g">3.1%</td>
+<td>4.6%</td>
+<td class="g">0.6%</td>
+<td>0.8%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>A bunt cuts all double plays in half.</strong> That is why the outs come out even overall: bunts trade some double plays for single outs.</li>
+<li><strong>It also cuts the double play at 3rd,</strong> from 4.8% to 2.7%, and from 5.8% to 2.2% in top matchups. Popped-up bunts still cause some, mostly caught by the pitcher.</li>
+<li><strong>It explains part of the bunt's value, but not most of it.</strong> Getting doubled off at 3rd costs about 1.1 runs compared with a play that makes one out. Avoiding it is worth roughly 2 runs per 100 bunts, out of a total gain of about 10. All double plays together are worth roughly 7, but bunts give some of that back in extra single outs.</li>
+</ul>
+<p><strong>It is mostly a left-handed problem.</strong></p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Hitter's side</th><th rowspan="2">Doubled off at 3rd, swinging</th><th rowspan="2">Doubled off at 3rd, bunting</th><th colspan="2" class="g top">Bunt value in runs</th><th rowspan="2" class="g">At least one run, points</th></tr><tr><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Left-handed</td>
+<td>5.4%</td>
+<td>2.6%</td>
+<td class="g">+0.12 <small>(±0.04)</small></td>
+<td class="unclear">+0.03 <small>(±0.08)</small></td>
+<td class="g">+9.7 <small>(±1.0)</small></td>
+</tr>
+<tr>
+<td>Right-handed</td>
+<td>3.2%</td>
+<td>3.1%</td>
+<td class="g unclear">+0.03 <small>(±0.08)</small></td>
+<td class="unclear">−0.10 <small>(±0.15)</small></td>
+<td class="g">+8.1 <small>(±2.0)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>Bunting lowers the risk for lefties and doesn't change it for righties. It also pays more for lefties across all players, though the gap between the two sides is within the margins. When the same player uses the same character from both sides, the left side gets the runner doubled off 1.5 (±0.5) points more often. Lefties bunt more too, in 9.6% of these plate appearances against 6.3% for righties.</p>
+<p>These hitters get the runner doubled off at 3rd most often when they swing. All of them are batting left-handed, and most are among the ones who bunt the most:</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Left-handed hitter</th><th rowspan="2">Swinging plate appearances</th><th rowspan="2">Any double play</th><th colspan="2" class="g top">Doubled off at 3rd</th></tr><tr><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td><i class="c c-dixie"></i>Dixie</td>
+<td>1,017</td>
+<td>14.2%</td>
+<td class="g">8.5%</td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-noki-g"></i>Noki</td>
+<td>3,354</td>
+<td>14.9%</td>
+<td class="g">7.9%</td>
+<td>10.4%</td>
+</tr>
+<tr>
+<td><i class="c c-waluigi"></i>Waluigi</td>
+<td>5,478</td>
+<td>17.2%</td>
+<td class="g">7.8%</td>
+<td>11.5%</td>
+</tr>
+<tr>
+<td><i class="c c-paratroopa-g"></i>Paratroopa</td>
+<td>831</td>
+<td>18.5%</td>
+<td class="g">6.6%</td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-diddy"></i>Diddy</td>
+<td>1,112</td>
+<td>13.8%</td>
+<td class="g">6.0%</td>
+<td>too few</td>
+</tr>
+<tr>
+<td><i class="c c-magikoopa-b"></i>Magikoopa</td>
+<td>6,506</td>
+<td>12.5%</td>
+<td class="g">5.3%</td>
+<td>7.5%</td>
+</tr>
+<tr>
+<td><i class="c c-boo"></i>Boo</td>
+<td>6,153</td>
+<td>13.9%</td>
+<td class="g">5.2%</td>
+<td>5.8%</td>
+</tr>
+<tr>
+<td><i class="c c-yoshi"></i>Yoshi</td>
+<td>5,126</td>
+<td>11.5%</td>
+<td class="g">4.5%</td>
+<td>5.6%</td>
+</tr>
+<tr>
+<td><i class="c c-luigi"></i>Luigi</td>
+<td>4,421</td>
+<td>9.3%</td>
+<td class="g">4.1%</td>
+<td>4.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Too few" means under 300. The power hitters rarely do it: Petey, the Bros and Bowser are all at about 1% from the left side.</p>
+<p><strong>Magikoopa at third base makes it more common.</strong> The runner is doubled off 1.4 (±0.3) points more often than with other third basemen, for the same pitching player and the same hitters. Players don't bunt any more often because of it, 8.5% against 8.6%.</p>
+<h2>Skill level: the gain fades for top hitters</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Who is a top player</th>
+<th>Bunt attempts</th>
+<th>Extra outs</th>
+<th>At least one run, points</th>
+<th>Runs</th>
+<th>Win chance, points</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Neither is a top player</td><td>5,464</td><td class="good">−0.07 <small>(±0.02)</small></td><td>+10.6 <small>(±1.3)</small></td><td class="good">+0.16 <small>(±0.05)</small></td><td class="good">+1.5 <small>(±0.5)</small></td></tr>
+<tr><td>Only the pitcher is</td><td>1,389</td><td class="unclear">+0.03 <small>(±0.04)</small></td><td>+9.9 <small>(±2.7)</small></td><td class="good">+0.15 <small>(±0.08)</small></td><td class="unclear">+0.5 <small>(±0.8)</small></td></tr>
+<tr><td>Only the hitter is</td><td>2,238</td><td class="bad">+0.04 <small>(±0.03)</small></td><td>+7.2 <small>(±1.9)</small></td><td class="unclear">+0.09 <small>(±0.10)</small></td><td class="unclear">+0.5 <small>(±0.7)</small></td></tr>
+<tr><td>Both are</td><td>2,550</td><td class="bad">+0.08 <small>(±0.03)</small></td><td>+9.6 <small>(±2.1)</small></td><td class="unclear">0.00 <small>(±0.08)</small></td><td class="unclear">+0.4 <small>(±0.6)</small></td></tr>
+</tbody>
+</table></div>
+<p><strong>The gain is clear when the hitter isn't a top player, whoever is pitching.</strong> The chance of scoring at least once goes up in every group, by 7 to 11 points. What changes is the outs.</p>
+<p>Two things work against the bunt at the top:</p>
+<ul>
+<li><strong>Top defenses get the out.</strong> When neither is a top player, everyone is safe on 46% of bunts in play. When a top player is pitching, that drops to 24%, and it's 22% in top matchups.</li>
+<li><strong>Top hitters have a better swing to give up.</strong> Hitters outside the list score far less when they swing against a top player, so the bunt still pays for them even with the extra outs.</li>
+</ul>
+<p>Taking over the pitcher with Y goes with better results for the defense. On bunts hit in the same direction with the same outs and runners, the run scored 12 points less often (±3) when the defense pressed Y, and 10 points less often (±4) for top players. Part of that is that players press Y on the balls they can reach.</p>
+<h2>Outs, runners and count</h2>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Superstars Off</th><th colspan="2" class="g top">Runs</th><th colspan="2" class="g top">At least one run, points</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Nobody out</td>
+<td class="g">+0.12 <small>(±0.08)</small></td>
+<td class="unclear">+0.07 <small>(±0.14)</small></td>
+<td class="g">+5.8 <small>(±1.5)</small></td>
+<td>+4.6 <small>(±2.9)</small></td>
+</tr>
+<tr>
+<td>One out</td>
+<td class="g">+0.09 <small>(±0.04)</small></td>
+<td class="unclear">−0.03 <small>(±0.08)</small></td>
+<td class="g">+10.8 <small>(±1.1)</small></td>
+<td>+11.7 <small>(±2.4)</small></td>
+</tr>
+<tr>
+<td>Runner on 3rd only</td>
+<td class="g">+0.14 <small>(±0.08)</small></td>
+<td class="unclear">−0.09 <small>(±0.16)</small></td>
+<td class="g">+9.4 <small>(±2.5)</small></td>
+<td>+7.7 <small>(±6.7)</small></td>
+</tr>
+<tr>
+<td>1st and 3rd</td>
+<td class="g">+0.11 <small>(±0.06)</small></td>
+<td class="unclear">+0.04 <small>(±0.12)</small></td>
+<td class="g">+10.5 <small>(±1.4)</small></td>
+<td>+10.6 <small>(±3.0)</small></td>
+</tr>
+<tr>
+<td>2nd and 3rd</td>
+<td class="g">+0.15 <small>(±0.08)</small></td>
+<td class="unclear">+0.12 <small>(±0.14)</small></td>
+<td class="g">+11.3 <small>(±1.8)</small></td>
+<td>+13.8 <small>(±3.2)</small></td>
+</tr>
+<tr>
+<td>Bases loaded</td>
+<td class="g unclear">+0.04 <small>(±0.07)</small></td>
+<td class="unclear">−0.13 <small>(±0.15)</small></td>
+<td class="g">+6.2 <small>(±1.8)</small></td>
+<td>+4.9 <small>(±3.6)</small></td>
+</tr>
+<tr>
+<td>No strikes</td>
+<td class="g">+0.07 <small>(±0.05)</small></td>
+<td class="unclear">−0.03 <small>(±0.09)</small></td>
+<td class="g">+9.2 <small>(±1.1)</small></td>
+<td>+9.9 <small>(±2.3)</small></td>
+</tr>
+<tr>
+<td>One strike</td>
+<td class="g">+0.12 <small>(±0.06)</small></td>
+<td class="unclear">+0.03 <small>(±0.12)</small></td>
+<td class="g">+8.5 <small>(±1.6)</small></td>
+<td>+9.6 <small>(±3.2)</small></td>
+</tr>
+<tr>
+<td>Two strikes</td>
+<td class="g">+0.24 <small>(±0.10)</small></td>
+<td class="unclear">+0.16 <small>(±0.25)</small></td>
+<td class="g">+11.9 <small>(±2.6)</small></td>
+<td>+6.8 <small>(±6.3)</small></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Bases loaded is the weakest spot.</strong> A bunt there adds the least to the chance of a run, and nothing clear in runs.</li>
+<li><strong>Second and third is the strongest of the runner setups in top matchups,</strong> though its margin still reaches zero in runs.</li>
+<li><strong>Two strikes is the best count for it across all players.</strong> Swinging is much weaker with two strikes, so the bunt gains more even though a miss or a foul is a strikeout.</li>
+<li><strong>With two outs a bunt is about even,</strong> at +0.03 (±0.06) runs. It has to be a hit, and top matchups had only 30 tries.</li>
+</ul>
+<h2>Who is bunting</h2>
+<p>Every hitter here had at least 250 attempts in Superstars Off. "Too few" means under 90.</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Hitter</th><th rowspan="2">Bunt attempts</th><th colspan="2" class="g top">Runs</th><th rowspan="2" class="g">At least one run, points</th></tr><tr><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr><td><i class="c c-paratroopa-g"></i>Paratroopa</td><td>279</td><td class="g good">+0.26 <small>(±0.25)</small></td><td>too few</td><td class="g">+10.1 <small>(±6.4)</small></td></tr>
+<tr><td><i class="c c-toadette"></i>Toadette</td><td>538</td><td class="g good">+0.25 <small>(±0.22)</small></td><td>too few</td><td class="g">+10.8 <small>(±5.3)</small></td></tr>
+<tr><td><i class="c c-waluigi"></i>Waluigi</td><td>1,290</td><td class="g good">+0.19 <small>(±0.11)</small></td><td class="unclear">+0.09 <small>(±0.18)</small></td><td class="g">+13.1 <small>(±2.8)</small></td></tr>
+<tr><td><i class="c c-diddy"></i>Diddy</td><td>789</td><td class="g good">+0.17 <small>(±0.12)</small></td><td>too few</td><td class="g">+10.8 <small>(±4.0)</small></td></tr>
+<tr><td><i class="c c-boo"></i>Boo</td><td>702</td><td class="g unclear">+0.13 <small>(±0.15)</small></td><td class="unclear">+0.03 <small>(±0.22)</small></td><td class="g">+13.7 <small>(±3.2)</small></td></tr>
+<tr><td><i class="c c-noki-g"></i>Noki</td><td>1,051</td><td class="g good">+0.13 <small>(±0.12)</small></td><td class="unclear">+0.09 <small>(±0.21)</small></td><td class="g">+10.7 <small>(±2.9)</small></td></tr>
+<tr><td><i class="c c-dixie"></i>Dixie</td><td>783</td><td class="g unclear">+0.11 <small>(±0.18)</small></td><td class="bad">−0.42 <small>(±0.28)</small></td><td class="g">+10.5 <small>(±4.0)</small></td></tr>
+<tr><td><i class="c c-peach"></i>Peach</td><td>323</td><td class="g unclear">+0.10 <small>(±0.23)</small></td><td>too few</td><td class="g">+9.4 <small>(±5.2)</small></td></tr>
+<tr><td><i class="c c-yoshi"></i>Yoshi</td><td>1,557</td><td class="g unclear">+0.08 <small>(±0.10)</small></td><td class="unclear">−0.01 <small>(±0.18)</small></td><td class="g">+6.3 <small>(±2.4)</small></td></tr>
+<tr><td><i class="c c-mario"></i>Mario</td><td>353</td><td class="g unclear">−0.03 <small>(±0.19)</small></td><td>too few</td><td class="g">+7.1 <small>(±5.4)</small></td></tr>
+<tr><td><i class="c c-luigi"></i>Luigi</td><td>751</td><td class="g unclear">−0.04 <small>(±0.12)</small></td><td class="unclear">+0.10 <small>(±0.23)</small></td><td class="g">+7.6 <small>(±3.1)</small></td></tr>
+<tr><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td>581</td><td class="g unclear">−0.10 <small>(±0.15)</small></td><td class="bad">−0.36 <small>(±0.21)</small></td><td class="g">+6.8 <small>(±3.5)</small></td></tr>
+<tr><td><i class="c c-birdo"></i>Birdo, captain</td><td>331</td><td class="g unclear">−0.17 <small>(±0.18)</small></td><td>too few</td><td class="g unclear">+4.9 <small>(±5.5)</small></td></tr>
+</tbody>
+</table></div>
+<p><strong>Captain Birdo and Magikoopa are at the bottom.</strong> Grouping every captain with Magikoopa shows why:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Superstars Off</th>
+<th>Captains and Magikoopa, runs</th>
+<th>Two or more runs, points</th>
+<th>Everyone else, runs</th>
+<th>Two or more runs for everyone else</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>All players</td><td class="unclear">−0.04 <small>(±0.09)</small></td><td class="bad">−4.3 <small>(±2.7)</small></td><td class="good">+0.12 <small>(±0.04)</small></td><td class="good">+1.6 <small>(±1.2)</small></td></tr>
+<tr><td>Top matchups</td><td class="unclear">−0.17 <small>(±0.18)</small></td><td class="bad">−8.5 <small>(±5.4)</small></td><td class="unclear">+0.02 <small>(±0.08)</small></td><td class="unclear">−0.3 <small>(±2.3)</small></td></tr>
+</tbody>
+</table></div>
+<p>For captains and Magikoopa, a bunt makes a big inning less likely. The likely reason is the star swing they gave up: against only their slaps and charges, the bunt is worth +0.12 (±0.10) runs.</p>
+<h2>Score and inning</h2>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Superstars Off</th><th colspan="2" class="g top">Runs</th><th colspan="2" class="g top">Win chance, points</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<tbody>
+<tr>
+<td>Down 3 or more</td>
+<td class="g">+0.17 <small>(±0.09)</small></td>
+<td class="unclear">+0.01 <small>(±0.22)</small></td>
+<td class="g unclear">+0.8 <small>(±1.0)</small></td>
+<td class="unclear">−0.8 <small>(±2.2)</small></td>
+</tr>
+<tr>
+<td>Down 1 or 2</td>
+<td class="g unclear">+0.08 <small>(±0.08)</small></td>
+<td class="unclear">−0.03 <small>(±0.15)</small></td>
+<td class="g unclear">+0.3 <small>(±1.1)</small></td>
+<td class="unclear">−0.3 <small>(±2.0)</small></td>
+</tr>
+<tr>
+<td>Tied</td>
+<td class="g">+0.08 <small>(±0.07)</small></td>
+<td class="unclear">+0.04 <small>(±0.16)</small></td>
+<td class="g">+1.3 <small>(±0.8)</small></td>
+<td class="unclear">+0.6 <small>(±1.8)</small></td>
+</tr>
+<tr>
+<td>Up 1 or 2</td>
+<td class="g">+0.09 <small>(±0.08)</small></td>
+<td class="unclear">+0.03 <small>(±0.15)</small></td>
+<td class="g">+1.0 <small>(±0.4)</small></td>
+<td class="unclear">+0.6 <small>(±0.9)</small></td>
+</tr>
+<tr>
+<td>Up 3 or more</td>
+<td class="g">+0.10 <small>(±0.06)</small></td>
+<td class="unclear">−0.04 <small>(±0.14)</small></td>
+<td class="g">+1.2 <small>(±0.2)</small></td>
+<td>+1.1 <small>(±0.5)</small></td>
+</tr>
+<tr>
+<td>Late and close</td>
+<td class="g unclear">+0.05 <small>(±0.09)</small></td>
+<td class="unclear">+0.02 <small>(±0.17)</small></td>
+<td class="g unclear">+1.1 <small>(±1.3)</small></td>
+<td class="unclear">+1.5 <small>(±2.1)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>Late and close means the last three innings, within two runs. Players bunt more there, on 10% of the pitches they go after, against 6% the rest of the time. It doesn't clearly pay any better.</p>
+<h2>Superstars On and Big Balla</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Bunt attempts</th>
+<th>Plate appearances with one</th>
+<th>Runs</th>
+<th>At least one run, points</th>
+<th>Win chance, points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Superstars Off</td>
+<td>11,641</td>
+<td>8.7%</td>
+<td>+0.10 <small>(±0.04)</small></td>
+<td>+9.3 <small>(±0.9)</small></td>
+<td>+1.0 <small>(±0.3)</small></td>
+</tr>
+<tr>
+<td>Superstars On</td>
+<td>533</td>
+<td>4.7%</td>
+<td>+0.20 <small>(±0.18)</small></td>
+<td>+12.9 <small>(±3.6)</small></td>
+<td class="unclear">+1.1 <small>(±1.2)</small></td>
+</tr>
+<tr>
+<td>Big Balla</td>
+<td>538</td>
+<td>6.9%</td>
+<td class="unclear">+0.04 <small>(±0.14)</small></td>
+<td>+6.8 <small>(±4.4)</small></td>
+<td class="unclear">0.0 <small>(±1.3)</small></td>
+</tr>
+</tbody>
+</table></div>
+<p>Both raise the chance of at least one run. Superstars On also gains runs, though the margin is almost as big as the gain. Big Balla isn't clear. Top matchups have only 32 attempts in Superstars On and 49 in Big Balla, too few to say anything.</p>
+<h2>Limits</h2>
+<ul>
+<li>Bunts aren't handed out at random. We adjust for the spot and both ratings, but a player may bunt because of something the data can't see, such as a slow infielder or a pitcher who is hard to hit that day.</li>
+<li>Missed bunts on pitches in the zone look the same as a taken strike, so we can't count them directly. By our estimate there are few. Even at the high end of that estimate, a bunt is still worth +0.07 runs across all players and −0.01 in top matchups.</li>
+<li>Swings are the comparison because a hitter who takes a pitch hasn't committed to either choice. Comparing with every other pitch, takes included, gives the same answer (+0.10 runs, and +0.03 in top matchups).</li>
+<li>The hitter and situation tables cut the data finely, so read small differences loosely.</li>
+</ul>
+<h2>Biggest takeaways</h2>
+<ul>
+<li><strong>Across all players, bunting with a runner on 3rd and under two outs pays.</strong> It adds about 0.10 runs and 9 points to the chance of scoring at least once, without making more outs.</li>
+<li><strong>Between top players it comes out even.</strong> The run still scores more often, but the bunt costs about 0.08 more outs.</li>
+<li><strong>It cuts double plays in half.</strong> The runner on 3rd gets doubled off at the base on 4.8% of swinging plate appearances and 2.7% with a bunt, and almost all of that drop is for left-handed hitters.</li>
+<li><strong>Captains and Magikoopa don't gain from it.</strong> Bunting gives up their star swing, and big innings with it.</li>
+<li><strong>Bases loaded is the weakest spot for it,</strong> at +0.04 (±0.07) runs across all players and −0.13 (±0.15) in top matchups.</li>
+</ul>
+<footer>Fan-made research using data from the Project Rio community database. Not affiliated with Nintendo or Project Rio. Stats are defined in the <a href="https://vicklessfalcon.github.io/msb_stats_glossary/">stats glossary</a>.</footer>
+</main></body></html>
