@@ -1,5 +1,5 @@
 ---
-title: Which characters does each stadium help?
+title: Stadium boosts and nerfs
 date: 2026-12-22
 characters: Bowser, King Boo, Petey, Hammer Bro, Waluigi, Toadette, Yoshi, Diddy
 order: 10

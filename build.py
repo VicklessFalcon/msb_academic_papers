@@ -1,6 +1,6 @@
 """Build the site: python build.py [source folder, default papers] [output folder, default .]
 Each paper is <source>/<slug>.md with a front matter block (title, date, modes, summary, and an optional order)
-and becomes <slug>.html. index.html lists every paper, newest first, then by order."""
+and becomes <slug>.html. index.html lists every paper, oldest first, then by order."""
 import html, math, pathlib, re, sys
 import markdown
 
@@ -183,7 +183,7 @@ for f in sorted(src.glob("*.md")):
     papers.append((m["date"], f.stem, m))
 
 papers.sort(key=lambda p: int(p[2].get("order", 0)))
-papers.sort(key=lambda p: p[0], reverse=True)
+papers.sort(key=lambda p: p[0])
 items = "".join(f'<li>{faces(m)}<h2><a href="{s}.html">{esc(m["title"])}</a></h2><p class="meta">{esc(d)} · {esc(m["modes"])}</p>'
                 f'<p>{esc(m["summary"])}</p></li>' for d, s, m in papers)
 intro = "Research on how Mario Superstar Baseball works and how it is played, measured from Project Rio netplay games."
