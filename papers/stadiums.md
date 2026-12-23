@@ -18,10 +18,10 @@ We used ranked and tournament games from the Project Rio database, March 2023 to
 | Plate appearances | All | Top matchups |
 | --- | --- | --- |
 | Superstars Off | 1,633,674 | 318,791 |
-| Superstars On | 190,565 | 36,007 |
-| Big Balla | 157,177 | 29,475 |
+| Superstars On + Big Balla | 347,742 | 65,482 |
 
 - **Hazards:** Superstars Off is played with hazards off, and Superstars On and Big Balla with hazards on. The Superstars Off Hazards seasons are left out of the Superstars Off numbers and used only to see what hazards do.
+- **Superstars On and Big Balla are combined.** Both have superstar characters and hazards on, and neither has enough games to stand alone here. The main difference is that Big Balla has no star swings. We account for a character being better in one of the two modes, so what's left is the stadium.
 - **Boost or nerf:** first we take a character's hitting value at each stadium, which is runs added per 100 plate appearances compared with the average hitter in that stadium and mode, adjusted for who is batting and pitching. Then we subtract the same character's average over the six stadiums, with each stadium counting once. A boost of +3.0 means the character is worth 3 runs per 100 more there than on average.
 - **Top matchups:** games where both players are among 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community.
 - **Fences:** measured from where home runs came down and how high the ball was. Distances are in the game's own units from home plate.
@@ -53,14 +53,14 @@ All the Magikoopa, Toad and Shy Guy colors count as one hitter each.
 
 Different hitters play at different stadiums, so we also took every ball put in play and worked out how often it would be a home run at each one, from how hard and at what angle it was hit. Each column uses the balls from its own games, so compare down a column first.
 
-| Home runs per 100 balls in play | Superstars Off, hazards off | Superstars Off, hazards on | Superstars On | Big Balla |
-| --- | --- | --- | --- | --- |
-| Mario Stadium | 4.0 | 3.8 | 8.3 | 8.7 |
-| Bowser Castle | 4.0 | 1.4 | 3.4 | 3.7 |
-| Wario Palace | 4.5 | 4.3 | 9.6 | 10.1 |
-| Yoshi Park | 3.6 | 3.4 | 7.8 | 8.0 |
-| Peach Garden | 1.1 | 1.4 | 3.4 | 3.7 |
-| DK Jungle | 4.8 | 4.6 | 10.0 | 10.7 |
+| Home runs per 100 balls in play | Superstars Off, hazards off | Superstars Off, hazards on | Superstars On + Big Balla |
+| --- | --- | --- | --- |
+| Mario Stadium | 4.0 | 3.8 | 8.5 |
+| Bowser Castle | 4.0 | 1.4 | 3.5 |
+| Wario Palace | 4.5 | 4.3 | 9.8 |
+| Yoshi Park | 3.6 | 3.4 | 7.9 |
+| Peach Garden | 1.1 | 1.4 | 3.5 |
+| DK Jungle | 4.8 | 4.6 | 10.3 |
 
 - **Hazards take away about two thirds of the home runs at Bowser Castle.** With hazards off it plays like Mario Stadium. With hazards on it's as hard to homer in as Peach Garden. No other stadium changes by much.
 - **Those balls turn into extra-base hits.** In Superstars Off, doubles at Bowser Castle go from 6.0 to 8.7 per 100 fair balls with hazards on, and triples from 0.7 to 1.3.
@@ -68,116 +68,110 @@ Different hitters play at different stadiums, so we also took every ball put in 
 
 ### How the games play
 
-Runs and home runs are per team, per 9 innings.
+Runs and home runs are per team, per 9 innings. Superstars On and Big Balla are mixed in the same proportion at every stadium.
 
-| Runs | Superstars Off | Superstars Off, top matchups | Superstars On | Superstars On, top matchups | Big Balla | Big Balla, top matchups |
-| --- | --- | --- | --- | --- | --- | --- |
-| Mario Stadium | 7.9 | 8.4 | 7.3 | 9.0 | 6.2 | 6.2 |
-| Bowser Castle | 9.0 | 8.9 | 8.7 | 9.7 | 6.5 | 6.9 |
-| Wario Palace | 8.5 | 8.7 | 9.4 | 10.3 | 7.4 | 8.0 |
-| Yoshi Park | 8.0 | 7.8 | 8.6 | 9.0 | 6.3 | 6.9 |
-| Peach Garden | 7.6 | 7.0 | 6.7 | 7.1 | 4.7 | 4.7 |
-| DK Jungle | 8.6 | 9.0 | 10.5 | 12.1 | 7.9 | 8.6 |
+| Runs | Superstars Off | Superstars Off, top matchups | Superstars On + Big Balla | Superstars On + Big Balla, top matchups |
+| --- | --- | --- | --- | --- |
+| Mario Stadium | 7.9 | 8.4 | 6.9 | 7.9 |
+| Bowser Castle | 9.0 | 8.9 | 7.8 | 8.7 |
+| Wario Palace | 8.5 | 8.7 | 8.6 | 9.4 |
+| Yoshi Park | 8.0 | 7.8 | 7.7 | 8.2 |
+| Peach Garden | 7.6 | 7.0 | 5.9 | 6.2 |
+| DK Jungle | 8.6 | 9.0 | 9.5 | 10.8 |
 
-| Home runs | Superstars Off | Superstars Off, top matchups | Superstars On | Superstars On, top matchups | Big Balla | Big Balla, top matchups |
-| --- | --- | --- | --- | --- | --- | --- |
-| Mario Stadium | 1.3 | 1.5 | 2.1 | 4.2 | 2.3 | 3.7 |
-| Bowser Castle | 1.5 | 1.7 | 1.4 | 2.1 | 1.3 | 1.8 |
-| Wario Palace | 1.7 | 1.9 | 4.0 | 5.1 | 3.4 | 4.4 |
-| Yoshi Park | 1.2 | 1.4 | 2.8 | 3.7 | 2.4 | 3.1 |
-| Peach Garden | 0.3 | 0.4 | 1.2 | 1.6 | 1.1 | 1.4 |
-| DK Jungle | 1.8 | 2.2 | 4.1 | 6.0 | 3.4 | 4.8 |
+| Home runs | Superstars Off | Superstars Off, top matchups | Superstars On + Big Balla | Superstars On + Big Balla, top matchups |
+| --- | --- | --- | --- | --- |
+| Mario Stadium | 1.3 | 1.5 | 2.2 | 4.0 |
+| Bowser Castle | 1.5 | 1.7 | 1.4 | 2.0 |
+| Wario Palace | 1.7 | 1.9 | 3.8 | 4.8 |
+| Yoshi Park | 1.2 | 1.4 | 2.7 | 3.5 |
+| Peach Garden | 0.3 | 0.4 | 1.1 | 1.5 |
+| DK Jungle | 1.8 | 2.2 | 3.8 | 5.6 |
 
-- **DK Jungle and Wario Palace have the most home runs in every mode.** In Superstars On and Big Balla they also have the most runs.
+- **DK Jungle and Wario Palace have the most home runs in both groups.** In Superstars On and Big Balla they also have the most runs.
 - **Bowser Castle has the most runs in Superstars Off,** where hazards are off. In top matchups it's level with DK Jungle.
-- **Peach Garden has the fewest runs and home runs in every mode.**
+- **Peach Garden has the fewest runs and home runs in both groups.**
 
 ## Boosts and nerfs, stadium by stadium
 
-Each table lists the hitters who clearly move by at least 2 runs in Superstars Off, or by at least 3 in Superstars On or Big Balla. They go from the biggest boost to the biggest nerf, with all three modes weighed together.
+Each table lists the hitters who clearly move by at least 2 runs in Superstars Off, or by at least 3 in Superstars On and Big Balla combined. They go from the biggest boost to the biggest nerf, with both columns weighed together.
 
 ### Mario Stadium
 
 The right field side is closer than the left. In the right-center gap the fence is at 87, and in left-center it's at 93. Straight center is the deepest of any stadium, and the fence is one of the lowest. It is also the plain one: hazards change very little here.
 
-<!-- color: 2 3 4 5 6 7 -->
+<!-- color: 2 3 4 5 -->
 
-| Hitter | Superstars Off | Superstars Off, top matchups | Superstars On | Superstars On, top matchups | Big Balla | Big Balla, top matchups |
-| --- | --- | --- | --- | --- | --- | --- |
-| Diddy | +1.7 ± 1.0 | too few | +5.5 ± 3.0 | too few | +2.9 ± 2.5 | too few |
-| Bowser | +2.1 ± 0.9 | +4.2 ± 1.8 | +1.4 ± 2.6 | +4.1 ± 7.2 | +4.2 ± 3.1 | +7.6 ± 7.3 |
-| Daisy | +0.5 ± 1.5 | too few | +3.6 ± 3.2 | too few | −3.1 ± 2.9 | too few |
-| Magikoopa | +0.5 ± 0.7 | +1.3 ± 1.7 | −4.2 ± 1.9 | −2.4 ± 4.6 | −2.1 ± 2.5 | +1.2 ± 6.2 |
-| DK | −0.5 ± 0.8 | −1.4 ± 2.0 | +0.6 ± 2.5 | −0.8 ± 6.3 | +3.8 ± 3.1 | +2.1 ± 6.6 |
-| King Boo | −1.5 ± 0.9 | −2.5 ± 2.2 | −3.3 ± 2.5 | −5.0 ± 6.3 | +1.4 ± 3.2 | −0.8 ± 7.0 |
-| Boomerang Bro | −2.2 ± 1.8 | −3.7 ± 5.0 | −0.2 ± 3.7 | −6.9 ± 6.9 | −2.4 ± 4.6 | too few |
+| Hitter | Superstars Off | Superstars Off, top matchups | Superstars On + Big Balla | Superstars On + Big Balla, top matchups |
+| --- | --- | --- | --- | --- |
+| Diddy | +1.7 ± 1.0 | too few | +4.3 ± 1.9 | too few |
+| Bowser | +2.1 ± 0.9 | +4.2 ± 1.8 | +2.4 ± 2.0 | +5.7 ± 4.9 |
+| Magikoopa | +0.5 ± 0.7 | +1.3 ± 1.7 | −3.4 ± 1.6 | −1.0 ± 3.9 |
+| Boomerang Bro | −2.2 ± 1.8 | −3.7 ± 5.0 | −0.9 ± 2.9 | −5.8 ± 5.7 |
 
-**Mario Stadium changes hitters the least.** In Superstars Off no hitter moves by more than about 2 runs. Bowser gains a little in every mode, and so does Diddy.
+**Mario Stadium changes hitters the least.** In Superstars Off no hitter moves by more than about 2 runs. Bowser and Diddy gain a little in both groups.
 
 ### Bowser Castle
 
 Center field is close, 88 against an average of 94, but the wall there is about 12 high, more than twice as high as the rest of the fence. With hazards on, Thwomps knock home run balls down.
 
-<!-- color: 2 3 4 5 6 7 -->
+<!-- color: 2 3 4 5 -->
 
-| Hitter | Superstars Off | Superstars Off, top matchups | Superstars On | Superstars On, top matchups | Big Balla | Big Balla, top matchups |
-| --- | --- | --- | --- | --- | --- | --- |
-| Fire Bro | +6.3 ± 2.7 | +1.3 ± 4.5 | too few | too few | too few | too few |
-| Bowser | +6.8 ± 1.0 | +8.0 ± 2.0 | +0.4 ± 3.3 | +6.8 ± 6.6 | +0.7 ± 3.4 | −1.2 ± 7.0 |
-| Hammer Bro | +3.7 ± 1.6 | too few | +9.1 ± 7.9 | too few | too few | too few |
-| Petey | +4.1 ± 1.2 | +4.8 ± 2.6 | +1.4 ± 3.2 | +3.0 ± 6.7 | −0.7 ± 3.6 | +0.4 ± 6.4 |
-| Boomerang Bro | +0.2 ± 2.1 | −0.9 ± 5.3 | −0.1 ± 3.9 | +3.1 ± 7.4 | +5.9 ± 5.3 | too few |
-| Birdo | −1.2 ± 1.0 | −2.2 ± 2.3 | −3.2 ± 3.0 | −0.4 ± 5.8 | −2.0 ± 3.1 | too few |
-| Mario | −2.2 ± 0.9 | −2.1 ± 2.0 | −0.7 ± 3.0 | 0.0 ± 6.0 | +1.7 ± 3.2 | +0.1 ± 6.0 |
-| Toadette | −3.5 ± 1.9 | too few | +1.0 ± 3.5 | +4.2 ± 6.0 | −0.4 ± 3.0 | too few |
-| Daisy | −2.1 ± 2.1 | too few | −5.0 ± 4.7 | too few | −1.0 ± 3.5 | too few |
-| Peach | −3.2 ± 1.5 | −1.1 ± 3.2 | −0.2 ± 3.4 | −0.2 ± 6.4 | +0.9 ± 3.4 | −0.2 ± 7.4 |
-| Diddy | −3.0 ± 1.3 | too few | +2.6 ± 5.0 | too few | −2.0 ± 3.5 | too few |
-| Boo | −2.7 ± 0.9 | −2.2 ± 1.9 | −1.8 ± 3.1 | −9.5 ± 6.1 | −4.6 ± 3.3 | −5.3 ± 6.2 |
+| Hitter | Superstars Off | Superstars Off, top matchups | Superstars On + Big Balla | Superstars On + Big Balla, top matchups |
+| --- | --- | --- | --- | --- |
+| Fire Bro | +6.3 ± 2.7 | +1.3 ± 4.5 | too few | too few |
+| Bowser | +6.8 ± 1.0 | +8.0 ± 2.0 | +0.5 ± 2.5 | +3.6 ± 5.0 |
+| Hammer Bro | +3.7 ± 1.6 | too few | too few | too few |
+| Petey | +4.1 ± 1.2 | +4.8 ± 2.6 | +0.5 ± 2.5 | +1.8 ± 4.9 |
+| Bowser Jr | −1.0 ± 1.7 | too few | +3.1 ± 3.0 | too few |
+| Dixie | −1.5 ± 1.3 | −4.7 ± 2.7 | −3.7 ± 3.5 | too few |
+| Mario | −2.2 ± 0.9 | −2.1 ± 2.0 | +0.3 ± 2.2 | +0.1 ± 4.3 |
+| Toadette | −3.5 ± 1.9 | too few | +0.3 ± 2.2 | +0.9 ± 3.6 |
+| Peach | −3.2 ± 1.5 | −1.1 ± 3.2 | +0.3 ± 2.4 | −0.2 ± 4.9 |
+| Diddy | −3.0 ± 1.3 | too few | −0.3 ± 2.9 | too few |
+| Boo | −2.7 ± 0.9 | −2.2 ± 1.9 | −3.0 ± 2.3 | −7.7 ± 4.5 |
 
-**The hazards decide who Bowser Castle helps.** With hazards off it's Bowser's best stadium, and Petey, Fire Bro and Hammer Bro gain too. With hazards on, Bowser's boost is gone. Putting Superstars On, Big Balla and the Superstars Off hazards games together, he is at +0.4 ± 2.1, and Petey is at +0.2 ± 2.1.
+**The hazards decide who Bowser Castle helps.** With hazards off it's Bowser's best stadium, and Petey, Fire Bro and Hammer Bro gain too. With hazards on, Bowser's boost is gone. In Superstars On and Big Balla he and Petey are both at +0.5 ± 2.5, which is about even.
 
-Boo is the hitter it hurts most steadily, in all three modes.
+Boo loses about 3 runs either way.
 
 ### Wario Palace
 
 Both corners are the shortest in the game, tied with DK Jungle at 73, and the fence is a bit over 5 high all the way around. The hazards are Chain Chomps in foul ground and sandstorms that move the ball.
 
-<!-- color: 2 3 4 5 6 7 -->
+<!-- color: 2 3 4 5 -->
 
-| Hitter | Superstars Off | Superstars Off, top matchups | Superstars On | Superstars On, top matchups | Big Balla | Big Balla, top matchups |
-| --- | --- | --- | --- | --- | --- | --- |
-| Boomerang Bro | +4.5 ± 2.3 | +5.8 ± 5.2 | +5.4 ± 4.1 | +6.0 ± 7.7 | +2.8 ± 5.2 | too few |
-| Bowser | +4.3 ± 1.0 | +5.7 ± 2.0 | +1.7 ± 3.4 | −1.8 ± 6.8 | +3.9 ± 3.7 | +2.4 ± 8.1 |
-| Hammer Bro | +4.0 ± 1.5 | too few | −3.0 ± 6.8 | too few | too few | too few |
-| King Boo | +3.3 ± 1.1 | +5.7 ± 2.5 | +4.6 ± 3.5 | +3.0 ± 7.0 | +3.1 ± 3.6 | +5.8 ± 7.6 |
-| Wario | +0.1 ± 1.0 | −1.3 ± 2.1 | −4.4 ± 3.2 | −3.6 ± 6.3 | −0.5 ± 3.3 | +2.0 ± 8.0 |
-| Mario | +0.1 ± 1.0 | +1.5 ± 2.2 | −3.3 ± 3.0 | −4.8 ± 5.9 | −2.7 ± 3.1 | −4.4 ± 6.1 |
-| Yoshi | −0.8 ± 0.8 | −1.4 ± 1.7 | −5.4 ± 2.7 | −1.8 ± 5.7 | −0.7 ± 3.0 | −0.1 ± 6.7 |
-| Waluigi | −1.2 ± 0.8 | −1.7 ± 1.7 | −0.5 ± 3.0 | −1.1 ± 6.0 | −3.1 ± 2.6 | +0.1 ± 5.7 |
-| Boo | −2.4 ± 0.8 | −2.6 ± 1.9 | +0.9 ± 3.3 | +4.2 ± 6.9 | +4.7 ± 3.5 | +0.8 ± 6.9 |
-| Toadette | −1.4 ± 1.8 | too few | −4.8 ± 3.3 | −4.2 ± 5.4 | −2.6 ± 2.9 | too few |
-| Toad | −2.9 ± 1.8 | −1.5 ± 3.4 | −2.8 ± 6.8 | too few | −0.3 ± 4.9 | too few |
-| Luigi | −2.7 ± 0.8 | −2.1 ± 1.7 | −1.7 ± 3.1 | −5.7 ± 5.9 | −2.4 ± 3.2 | −3.4 ± 6.2 |
+| Hitter | Superstars Off | Superstars Off, top matchups | Superstars On + Big Balla | Superstars On + Big Balla, top matchups |
+| --- | --- | --- | --- | --- |
+| Boomerang Bro | +4.5 ± 2.3 | +5.8 ± 5.2 | +4.6 ± 3.1 | +4.9 ± 5.6 |
+| Bowser | +4.3 ± 1.0 | +5.7 ± 2.0 | +2.6 ± 2.4 | −0.1 ± 5.1 |
+| Hammer Bro | +4.0 ± 1.5 | too few | too few | too few |
+| King Boo | +3.3 ± 1.1 | +5.7 ± 2.5 | +4.1 ± 2.4 | +4.1 ± 4.9 |
+| Mario | +0.1 ± 1.0 | +1.5 ± 2.2 | −3.1 ± 2.1 | −4.7 ± 4.3 |
+| Diddy | −0.5 ± 1.3 | too few | −3.7 ± 3.0 | too few |
+| Yoshi | −0.8 ± 0.8 | −1.4 ± 1.7 | −3.4 ± 2.0 | −1.2 ± 4.0 |
+| Boo | −2.4 ± 0.8 | −2.6 ± 1.9 | +2.5 ± 2.2 | +2.9 ± 4.6 |
+| Toadette | −1.4 ± 1.8 | too few | −3.7 ± 2.2 | −4.2 ± 3.7 |
+| Toad | −2.9 ± 1.8 | −1.5 ± 3.4 | −1.3 ± 3.8 | too few |
+| Luigi | −2.7 ± 0.8 | −2.1 ± 1.7 | −2.0 ± 2.1 | −4.8 ± 4.3 |
 
-**Wario Palace helps King Boo, Boomerang Bro and Bowser.** All three hit the ball far enough to use the short corners, and all three lean up in every mode. King Boo goes from 7% home runs at Mario Stadium to 12% here in Superstars Off. Luigi loses in all three modes, though only Superstars Off is clear. Wario himself gets nothing from his own stadium.
+**Wario Palace helps King Boo, Boomerang Bro and Bowser.** All three hit the ball far enough to use the short corners, and all three clearly gain in both groups. King Boo goes from 7% home runs at Mario Stadium to 12% here in Superstars Off. Luigi leans down in both, though only Superstars Off is clear. Boo flips: he loses here and at DK Jungle in Superstars Off, but gains at both in Superstars On and Big Balla. Wario himself gets nothing from his own stadium.
 
 ### Yoshi Park
 
 The fence is the lowest of the six, under 3 high, but it's never short: 82 in the corners and 90 in the gaps. With hazards on, Piranha Plants stop fielders on about 1 to 2 of every 100 fair balls.
 
-<!-- color: 2 3 4 5 6 7 -->
+<!-- color: 2 3 4 5 -->
 
-| Hitter | Superstars Off | Superstars Off, top matchups | Superstars On | Superstars On, top matchups | Big Balla | Big Balla, top matchups |
-| --- | --- | --- | --- | --- | --- | --- |
-| Toad | +2.7 ± 1.7 | +3.1 ± 3.3 | −2.5 ± 5.9 | too few | +0.8 ± 4.5 | too few |
-| Daisy | +2.1 ± 2.0 | too few | +2.4 ± 4.4 | too few | −1.2 ± 3.5 | too few |
-| Petey | +0.2 ± 1.1 | +0.6 ± 2.7 | +1.8 ± 3.3 | −2.6 ± 7.5 | +4.5 ± 3.8 | +4.4 ± 8.7 |
-| Bowser | −2.0 ± 1.1 | −3.2 ± 2.1 | −0.2 ± 3.3 | −3.5 ± 7.5 | +0.1 ± 3.6 | +1.5 ± 8.6 |
-| King Boo | −2.4 ± 1.0 | −2.3 ± 2.4 | +0.1 ± 3.4 | +4.8 ± 8.2 | +1.9 ± 3.9 | 0.0 ± 7.8 |
-| Fire Bro | −2.5 ± 2.3 | −5.5 ± 3.9 | too few | too few | too few | too few |
-| Boomerang Bro | −3.4 ± 2.2 | −4.0 ± 5.3 | −2.7 ± 4.1 | −5.9 ± 8.0 | −3.4 ± 5.4 | too few |
-| Hammer Bro | −3.4 ± 1.6 | too few | −3.8 ± 6.8 | too few | too few | too few |
+| Hitter | Superstars Off | Superstars Off, top matchups | Superstars On + Big Balla | Superstars On + Big Balla, top matchups |
+| --- | --- | --- | --- | --- |
+| Toad | +2.7 ± 1.7 | +3.1 ± 3.3 | −0.5 ± 3.6 | too few |
+| Daisy | +2.1 ± 2.0 | too few | +0.2 ± 2.9 | too few |
+| Bowser | −2.0 ± 1.1 | −3.2 ± 2.1 | −0.1 ± 2.5 | −1.3 ± 5.7 |
+| King Boo | −2.4 ± 1.0 | −2.3 ± 2.4 | +0.9 ± 2.5 | +2.9 ± 5.6 |
+| Fire Bro | −2.5 ± 2.3 | −5.5 ± 3.9 | too few | too few |
+| Boomerang Bro | −3.4 ± 2.2 | −4.0 ± 5.3 | −2.9 ± 3.4 | −5.2 ± 6.3 |
+| Hammer Bro | −3.4 ± 1.6 | too few | too few | too few |
 
 **Yoshi Park is a small nerf for the power hitters in Superstars Off.** Bowser, King Boo and all three Bros lose 2 to 3.5 runs. Petey doesn't. Yoshi gets no boost here.
 
@@ -185,34 +179,34 @@ The fence is the lowest of the six, under 3 high, but it's never short: 82 in th
 
 The biggest park. The gaps are at 95, and the wall is about 7 high in the corners and much higher around center, where the castle is.
 
-<!-- color: 2 3 4 5 6 7 -->
+<!-- color: 2 3 4 5 -->
 
-| Hitter | Superstars Off | Superstars Off, top matchups | Superstars On | Superstars On, top matchups | Big Balla | Big Balla, top matchups |
-| --- | --- | --- | --- | --- | --- | --- |
-| Toadette | +3.1 ± 1.8 | too few | +4.3 ± 3.4 | +6.6 ± 5.7 | +6.2 ± 3.0 | too few |
-| Boo | +4.4 ± 1.0 | +3.8 ± 2.6 | −0.6 ± 3.1 | +5.0 ± 6.9 | +1.1 ± 3.5 | +6.5 ± 7.6 |
-| Birdo | +4.0 ± 1.2 | +5.6 ± 3.1 | +3.8 ± 3.3 | +0.6 ± 6.3 | +0.3 ± 3.1 | too few |
-| Waluigi | +3.0 ± 1.0 | +2.2 ± 2.4 | +4.0 ± 3.0 | +7.8 ± 5.8 | +5.0 ± 2.8 | −1.6 ± 5.1 |
-| Paratroopa (Green) | +3.3 ± 2.4 | too few | too few | too few | too few | too few |
-| Yoshi | +3.4 ± 0.9 | +3.6 ± 2.4 | +3.0 ± 2.9 | +8.0 ± 6.1 | +1.6 ± 3.0 | +2.8 ± 6.2 |
-| Dry Bones (Green) | +2.9 ± 1.4 | +5.6 ± 3.3 | too few | too few | too few | too few |
-| Noki (Green) | +2.7 ± 1.1 | +1.1 ± 2.6 | +3.4 ± 3.4 | +1.2 ± 5.4 | too few | too few |
-| Magikoopa | +3.3 ± 1.0 | +5.1 ± 2.6 | +1.4 ± 2.7 | +2.6 ± 5.8 | −0.9 ± 3.0 | −6.1 ± 5.7 |
-| Dixie | +2.4 ± 1.5 | +5.2 ± 3.7 | too few | too few | +3.7 ± 3.9 | too few |
-| Diddy | +2.0 ± 1.4 | too few | +3.4 ± 4.7 | too few | +4.0 ± 2.8 | too few |
-| Peach | +2.8 ± 1.7 | +2.6 ± 4.0 | +2.2 ± 3.7 | +5.7 ± 7.7 | +1.1 ± 3.5 | −0.7 ± 7.0 |
-| Luigi | +2.7 ± 1.0 | +1.6 ± 2.4 | −2.2 ± 3.1 | +2.6 ± 6.2 | +3.1 ± 3.3 | +4.1 ± 6.9 |
-| Toadsworth | +2.3 ± 1.1 | +1.6 ± 2.5 | +1.5 ± 3.9 | +0.1 ± 8.0 | +0.9 ± 4.0 | too few |
-| Mario | +2.0 ± 1.1 | +2.4 ± 2.8 | +4.2 ± 3.2 | −0.9 ± 6.9 | +0.1 ± 3.1 | −3.0 ± 6.8 |
-| Pianta (Red) | +0.5 ± 1.5 | +3.8 ± 4.5 | −5.1 ± 4.0 | −3.5 ± 8.5 | too few | too few |
-| King Boo | −5.0 ± 1.1 | −8.2 ± 2.7 | −3.6 ± 3.3 | −7.9 ± 7.2 | −5.3 ± 3.6 | −4.6 ± 6.7 |
-| Boomerang Bro | −5.1 ± 1.9 | −6.5 ± 4.5 | −7.1 ± 3.9 | +2.1 ± 7.3 | −1.5 ± 6.0 | too few |
-| Petey | −7.5 ± 1.1 | −8.9 ± 3.0 | −1.8 ± 3.1 | −3.2 ± 6.6 | −3.7 ± 3.7 | −1.6 ± 7.8 |
-| Hammer Bro | −8.7 ± 1.7 | too few | −1.4 ± 7.3 | too few | too few | too few |
-| Fire Bro | −9.9 ± 2.6 | −8.5 ± 5.3 | too few | too few | too few | too few |
-| Bowser | −15.2 ± 1.1 | −18.3 ± 2.9 | −7.0 ± 3.3 | −15.5 ± 7.0 | −13.1 ± 3.3 | −10.9 ± 7.4 |
+| Hitter | Superstars Off | Superstars Off, top matchups | Superstars On + Big Balla | Superstars On + Big Balla, top matchups |
+| --- | --- | --- | --- | --- |
+| Shy Guy | too few | too few | +4.2 ± 4.0 | too few |
+| Toadette | +3.1 ± 1.8 | too few | +5.2 ± 2.3 | +7.9 ± 4.1 |
+| Boo | +4.4 ± 1.0 | +3.8 ± 2.6 | +0.1 ± 2.6 | +5.6 ± 5.3 |
+| Birdo | +4.0 ± 1.2 | +5.6 ± 3.1 | +2.4 ± 2.4 | +0.7 ± 4.9 |
+| Paratroopa (Green) | +3.3 ± 2.4 | too few | too few | too few |
+| Waluigi | +3.0 ± 1.0 | +2.2 ± 2.4 | +4.4 ± 2.2 | +4.0 ± 4.5 |
+| Yoshi | +3.4 ± 0.9 | +3.6 ± 2.4 | +2.4 ± 2.2 | +5.8 ± 4.6 |
+| Dry Bones (Green) | +2.9 ± 1.4 | +5.6 ± 3.3 | too few | too few |
+| Magikoopa | +3.3 ± 1.0 | +5.1 ± 2.6 | +0.6 ± 2.2 | −0.8 ± 4.6 |
+| Dixie | +2.4 ± 1.5 | +5.2 ± 3.7 | +5.0 ± 3.6 | too few |
+| Noki (Green) | +2.7 ± 1.1 | +1.1 ± 2.6 | +3.4 ± 3.0 | too few |
+| Peach | +2.8 ± 1.7 | +2.6 ± 4.0 | +1.7 ± 2.7 | +2.8 ± 6.0 |
+| Diddy | +2.0 ± 1.4 | too few | +3.7 ± 2.7 | too few |
+| Luigi | +2.7 ± 1.0 | +1.6 ± 2.4 | +0.1 ± 2.4 | +3.3 ± 4.9 |
+| Toadsworth | +2.3 ± 1.1 | +1.6 ± 2.5 | +1.2 ± 2.9 | too few |
+| Pianta (Red) | +0.5 ± 1.5 | +3.8 ± 4.5 | −5.1 ± 3.9 | too few |
+| King Boo | −5.0 ± 1.1 | −8.2 ± 2.7 | −4.1 ± 2.8 | −6.6 ± 5.7 |
+| Boomerang Bro | −5.1 ± 1.9 | −6.5 ± 4.5 | −5.6 ± 3.7 | +1.7 ± 6.5 |
+| Petey | −7.5 ± 1.1 | −8.9 ± 3.0 | −2.5 ± 2.7 | −2.6 ± 5.7 |
+| Hammer Bro | −8.7 ± 1.7 | too few | too few | too few |
+| Fire Bro | −9.9 ± 2.6 | −8.5 ± 5.3 | too few | too few |
+| Bowser | −15.2 ± 1.1 | −18.3 ± 2.9 | −9.4 ± 2.8 | −13.6 ± 5.9 |
 
-**Peach Garden hurts the power hitters and helps most of the others.** Bowser loses 15 runs in Superstars Off, 7 in Superstars On and 13 in Big Balla. Petey, King Boo and the Bros lose as well. Contact hitters and star swingers go up, partly because everyone is compared with the average hitter in the same park, and that average drops when the power goes away. Waluigi, Toadette, Yoshi and Diddy gain in all three modes. Birdo, Boo, Magikoopa and Yoshi gain the most among regular Superstars Off picks.
+**Peach Garden hurts the power hitters and helps most of the others.** Bowser loses 15 runs in Superstars Off and 9 in Superstars On and Big Balla. King Boo and Boomerang Bro lose 4 to 6 in both. Petey, Hammer Bro and Fire Bro lose 7 to 10 in Superstars Off. In the other modes Petey only leans down, and the other two don't have enough plate appearances. Contact hitters and star swingers go up, partly because everyone is compared with the average hitter in the same park, and that average drops when the power goes away. Waluigi, Toadette, Yoshi, Diddy, Dixie and Green Noki clearly gain in both groups. Birdo, Boo, Magikoopa and Yoshi gain the most among regular Superstars Off picks.
 
 The Peach Garden paper shows bigger numbers for the same thing because it compares Peach Garden with the other five stadiums. Here it's compared with the average of all six.
 
@@ -220,51 +214,53 @@ The Peach Garden paper shows bigger numbers for the same thing because it compar
 
 The corners are as short as Wario Palace's, and the fence is lower, under 4. With hazards on, Klaptraps and barrels stop fielders on 2 to 4 of every 100 fair balls, the most of any stadium.
 
-<!-- color: 2 3 4 5 6 7 -->
+<!-- color: 2 3 4 5 -->
 
-| Hitter | Superstars Off | Superstars Off, top matchups | Superstars On | Superstars On, top matchups | Big Balla | Big Balla, top matchups |
-| --- | --- | --- | --- | --- | --- | --- |
-| Boomerang Bro | +6.0 ± 2.1 | +9.4 ± 5.2 | +4.6 ± 4.6 | +1.6 ± 9.6 | −1.3 ± 6.2 | too few |
-| King Boo | +5.0 ± 1.1 | +5.5 ± 2.5 | −0.9 ± 3.4 | +0.4 ± 8.2 | +1.1 ± 4.1 | +1.3 ± 8.7 |
-| Hammer Bro | +4.4 ± 1.5 | too few | +0.3 ± 6.7 | too few | too few | too few |
-| Bowser | +3.9 ± 1.0 | +3.5 ± 2.0 | +3.8 ± 3.6 | +9.8 ± 8.8 | +4.4 ± 3.7 | +0.7 ± 8.8 |
-| Wario | +1.4 ± 1.0 | +1.9 ± 2.2 | +3.9 ± 3.7 | −1.7 ± 8.4 | −3.0 ± 3.7 | −4.3 ± 9.0 |
-| Petey | +2.0 ± 1.1 | +2.2 ± 2.7 | −3.6 ± 3.4 | −1.5 ± 8.7 | −0.4 ± 3.9 | +0.3 ± 9.6 |
-| Diddy | −0.6 ± 1.3 | too few | −5.6 ± 5.3 | too few | −2.6 ± 3.6 | too few |
-| Mario | −0.8 ± 0.9 | −2.1 ± 2.1 | −3.6 ± 3.1 | −3.4 ± 6.9 | −3.2 ± 3.4 | +3.7 ± 8.1 |
-| Daisy | −2.9 ± 2.1 | too few | −2.4 ± 5.0 | too few | +5.0 ± 4.0 | too few |
-| Birdo | −2.3 ± 1.0 | −0.8 ± 2.3 | −0.9 ± 3.2 | −2.9 ± 7.0 | +0.5 ± 3.3 | too few |
-| Magikoopa | −2.5 ± 0.8 | −3.0 ± 1.8 | +1.9 ± 2.9 | +0.1 ± 6.6 | +0.3 ± 3.5 | −1.8 ± 7.9 |
-| Dry Bones (Green) | −2.2 ± 1.2 | −2.1 ± 2.5 | too few | too few | too few | too few |
-| Toadsworth | −2.3 ± 0.9 | −1.7 ± 1.9 | −2.0 ± 4.0 | −2.1 ± 8.8 | +0.3 ± 4.0 | too few |
-| Paratroopa (Green) | −3.5 ± 2.0 | too few | too few | too few | too few | too few |
+| Hitter | Superstars Off | Superstars Off, top matchups | Superstars On + Big Balla | Superstars On + Big Balla, top matchups |
+| --- | --- | --- | --- | --- |
+| Boomerang Bro | +6.0 ± 2.1 | +9.4 ± 5.2 | +2.8 ± 3.4 | +0.6 ± 6.8 |
+| Hammer Bro | +4.4 ± 1.5 | too few | too few | too few |
+| King Boo | +5.0 ± 1.1 | +5.5 ± 2.5 | −0.1 ± 2.6 | +0.8 ± 6.0 |
+| Bowser | +3.9 ± 1.0 | +3.5 ± 2.0 | +4.0 ± 2.5 | +5.7 ± 5.9 |
+| Diddy | −0.6 ± 1.3 | too few | −3.8 ± 2.8 | too few |
+| Daisy | −2.9 ± 2.1 | too few | +2.0 ± 2.8 | too few |
+| Mario | −0.8 ± 0.9 | −2.1 ± 2.1 | −3.4 ± 2.2 | −0.2 ± 5.2 |
+| Boo | −1.8 ± 0.9 | −2.2 ± 2.0 | +3.2 ± 2.3 | +6.4 ± 5.5 |
+| Birdo | −2.3 ± 1.0 | −0.8 ± 2.3 | −0.4 ± 2.2 | −3.4 ± 5.1 |
+| Magikoopa | −2.5 ± 0.8 | −3.0 ± 1.8 | +1.3 ± 2.0 | −0.7 ± 4.7 |
+| Toadsworth | −2.3 ± 0.9 | −1.7 ± 1.9 | −0.9 ± 2.6 | too few |
+| Dry Bones (Green) | −2.2 ± 1.2 | −2.1 ± 2.5 | too few | too few |
+| Paratroopa (Green) | −3.5 ± 2.0 | too few | too few | too few |
+| Monty | too few | too few | −3.7 ± 3.4 | too few |
 
-**DK Jungle helps the same power hitters as Wario Palace.** Boomerang Bro, King Boo, Hammer Bro and Bowser gain 4 to 6 runs in Superstars Off. Bowser's boost is about the same in the other modes. DK isn't in the table because he gets no clear boost here in any mode, and in Superstars Off he is one of the steadiest hitters across all six.
+**DK Jungle helps the same power hitters as Wario Palace.** Boomerang Bro, King Boo, Hammer Bro and Bowser gain 4 to 6 runs in Superstars Off. Bowser is the only one whose boost is also clear in Superstars On and Big Balla, and it's the same size. DK isn't in the table because he gets no clear boost here in either group, and in Superstars Off he is one of the steadiest hitters across all six.
 
-## The ones that hold up in every mode
+## The ones that hold up in both
 
-These hitters clearly move the same way in Superstars Off and in the other two modes put together, and lean that way in Superstars On and Big Balla separately too.
+These hitters clearly move the same way in Superstars Off and in Superstars On and Big Balla.
 
 <!-- color: 3 4 -->
 
-| Stadium | Hitter | Superstars Off | Superstars On and Big Balla together |
+| Stadium | Hitter | Superstars Off | Superstars On + Big Balla |
 | --- | --- | --- | --- |
-| Mario Stadium | Diddy | +1.7 ± 1.0 | +4.0 ± 1.9 |
-| Mario Stadium | Bowser | +2.1 ± 0.9 | +2.5 ± 2.0 |
-| Bowser Castle | Birdo | −1.2 ± 1.0 | −2.6 ± 2.2 |
-| Bowser Castle | Boo | −2.7 ± 0.9 | −3.1 ± 2.3 |
-| Wario Palace | Boomerang Bro | +4.5 ± 2.3 | +4.4 ± 3.2 |
-| Wario Palace | King Boo | +3.3 ± 1.1 | +3.9 ± 2.5 |
-| Wario Palace | Bowser | +4.3 ± 1.0 | +2.7 ± 2.5 |
-| Peach Garden | Toadette | +3.1 ± 1.8 | +5.3 ± 2.2 |
-| Peach Garden | Waluigi | +3.0 ± 1.0 | +4.5 ± 2.0 |
-| Peach Garden | Diddy | +2.0 ± 1.4 | +3.8 ± 2.4 |
-| Peach Garden | Yoshi | +3.4 ± 0.9 | +2.4 ± 2.1 |
-| Peach Garden | Petey | −7.5 ± 1.1 | −2.6 ± 2.4 |
-| Peach Garden | King Boo | −5.0 ± 1.1 | −4.4 ± 2.4 |
-| Peach Garden | Boomerang Bro | −5.1 ± 1.9 | −5.5 ± 3.3 |
-| Peach Garden | Bowser | −15.2 ± 1.1 | −10.1 ± 2.3 |
-| DK Jungle | Bowser | +3.9 ± 1.0 | +4.1 ± 2.6 |
+| Mario Stadium | Diddy | +1.7 ± 1.0 | +4.3 ± 1.9 |
+| Mario Stadium | Bowser | +2.1 ± 0.9 | +2.4 ± 2.0 |
+| Bowser Castle | Birdo | −1.2 ± 1.0 | −2.8 ± 2.2 |
+| Bowser Castle | Boo | −2.7 ± 0.9 | −3.0 ± 2.3 |
+| Bowser Castle | Dixie | −1.5 ± 1.3 | −3.7 ± 3.5 |
+| Wario Palace | Boomerang Bro | +4.5 ± 2.3 | +4.6 ± 3.1 |
+| Wario Palace | King Boo | +3.3 ± 1.1 | +4.1 ± 2.4 |
+| Wario Palace | Bowser | +4.3 ± 1.0 | +2.6 ± 2.4 |
+| Peach Garden | Toadette | +3.1 ± 1.8 | +5.2 ± 2.3 |
+| Peach Garden | Dixie | +2.4 ± 1.5 | +5.0 ± 3.6 |
+| Peach Garden | Waluigi | +3.0 ± 1.0 | +4.4 ± 2.2 |
+| Peach Garden | Diddy | +2.0 ± 1.4 | +3.7 ± 2.7 |
+| Peach Garden | Noki (Green) | +2.7 ± 1.1 | +3.4 ± 3.0 |
+| Peach Garden | Yoshi | +3.4 ± 0.9 | +2.4 ± 2.2 |
+| Peach Garden | King Boo | −5.0 ± 1.1 | −4.1 ± 2.8 |
+| Peach Garden | Boomerang Bro | −5.1 ± 1.9 | −5.6 ± 3.7 |
+| Peach Garden | Bowser | −15.2 ± 1.1 | −9.4 ± 2.8 |
+| DK Jungle | Bowser | +3.9 ± 1.0 | +4.0 ± 2.5 |
 
 ## Power hitters by stadium
 
@@ -283,7 +279,7 @@ These are plain actual results in Superstars Off, with hazards off.
 
 ## Every hitter in Superstars Off
 
-The first number is how good the hitter is on average, in runs per 100 plate appearances above the average hitter. The rest are the boosts and nerfs. This table is for all players. We left out the same lists for Superstars On and Big Balla, because most of those numbers are too loose to lean on. The hitters who clearly move in those modes are in the stadium tables above.
+The first number is how good the hitter is on average, in runs per 100 plate appearances above the average hitter. The rest are the boosts and nerfs. This table is for all players. We left out the same list for Superstars On and Big Balla, because most of those numbers are too loose to lean on. The hitters who clearly move there are in the stadium tables above.
 
 <!-- color: 3 4 5 6 7 8 -->
 
@@ -322,19 +318,19 @@ The first number is how good the hitter is on average, in runs per 100 plate app
 - **Superstars Off is solid.** When we split the games into two random halves, the boosts in one half matched the other closely (correlation .89).
 - **The fences explain most of it.** Running every hitter's balls through each stadium, without looking at how that hitter did there, gives nearly the same boosts in Superstars Off (correlation .87).
 - **Skill level doesn't change the picture.** In Superstars Off, boosts in top matchups line up with those for all players (correlation .91), and so do the ones where neither player is a top player (.93).
-- **Superstars On and Big Balla are much looser.** The two halves only match a little (.28 and .27), and with this many cells about 1 in 20 would look clear by luck. A number that shows up in one of those modes and nowhere else could easily be noise.
+- **Superstars On and Big Balla are looser, even combined.** The two random halves match only partly (correlation .41), and with this many cells about 1 in 20 would look clear by luck. A number that shows up there but not in Superstars Off could easily be noise.
 
 ## Limits
 
-- This is hitting only. We checked pitching and fielding too. Pitchers showed no stadium boost we could trust in any mode. Fielders barely moved: at most about 0.2 outs per 9 in Superstars Off, and nothing reliable in the other modes.
+- This is hitting only.
 - Stadiums are mostly random in Superstars Off, though in many seasons Yoshi Park could be vetoed. In the other modes players often pick, so people who like a stadium play there more. We adjust for how good the players are, but not for how well they know a stadium.
 - Boosts compare a hitter with the average hitter in the same stadium. When the power hitters drop at Peach Garden, everyone else goes up a little without hitting any better.
 - Descriptions of what each hazard does come from the [Super Mario Wiki](https://www.mariowiki.com/MSB). How much they change the results is measured from the games.
 
 ## Biggest takeaways
 
-- **Power hitters lose value at Peach Garden.** Bowser loses 15 runs per 100 plate appearances in Superstars Off, 7 in Superstars On and 13 in Big Balla. Petey, King Boo and the Bros lose there too.
-- **Waluigi, Toadette, Yoshi and Diddy gain at Peach Garden in all three modes.**
-- **Wario Palace and DK Jungle are the power stadiums.** Their short corners boost King Boo and Boomerang Bro by 3 to 6 runs in Superstars Off, and Bowser gains at both in every mode.
+- **Power hitters lose value at Peach Garden.** Bowser loses 15 runs per 100 plate appearances in Superstars Off and 9 in Superstars On and Big Balla. King Boo and Boomerang Bro lose there in both too.
+- **Waluigi, Toadette, Yoshi, Diddy, Dixie and Green Noki gain at Peach Garden in both groups.**
+- **Wario Palace and DK Jungle are the power stadiums.** Their short corners boost King Boo and Boomerang Bro by 3 to 6 runs in Superstars Off, and Bowser gains at both in all the modes.
 - **Bowser Castle is two different stadiums.** With hazards off it's Bowser's best one, at +6.8. With hazards on, about two thirds of the home runs are gone and so is his boost.
 - **DK is about the same hitter everywhere.** In Superstars Off he never moves more than 2 runs from his average.

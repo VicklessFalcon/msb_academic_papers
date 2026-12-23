@@ -103,11 +103,13 @@ h3:has(+ .type), h2 { clear: both; }
 .c-luigi { background-image: url(img/luigi.png); }
 .c-magikoopa-b { background-image: url(img/magikoopa-b.png); }
 .c-mario { background-image: url(img/mario.png); }
+.c-monty { background-image: url(img/monty.png); }
 .c-noki-g { background-image: url(img/noki-g.png); }
 .c-paratroopa-g { background-image: url(img/paratroopa-g.png); }
 .c-peach { background-image: url(img/peach.png); }
 .c-petey { background-image: url(img/petey.png); }
 .c-pianta-r { background-image: url(img/pianta-r.png); }
+.c-shy-guy-r { background-image: url(img/shy-guy-r.png); }
 .c-toad-r { background-image: url(img/toad-r.png); }
 .c-toadette { background-image: url(img/toadette.png); }
 .c-toadsworth { background-image: url(img/toadsworth.png); }
@@ -134,19 +136,15 @@ h3:has(+ .type), h2 { clear: both; }
 <td>318,791</td>
 </tr>
 <tr>
-<td>Superstars On</td>
-<td>190,565</td>
-<td>36,007</td>
-</tr>
-<tr>
-<td>Big Balla</td>
-<td>157,177</td>
-<td>29,475</td>
+<td>Superstars On + Big Balla</td>
+<td>347,742</td>
+<td>65,482</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
 <li><strong>Hazards:</strong> Superstars Off is played with hazards off, and Superstars On and Big Balla with hazards on. The Superstars Off Hazards seasons are left out of the Superstars Off numbers and used only to see what hazards do.</li>
+<li><strong>Superstars On and Big Balla are combined.</strong> Both have superstar characters and hazards on, and neither has enough games to stand alone here. The main difference is that Big Balla has no star swings. We account for a character being better in one of the two modes, so what's left is the stadium.</li>
 <li><strong>Boost or nerf:</strong> first we take a character's hitting value at each stadium, which is runs added per 100 plate appearances compared with the average hitter in that stadium and mode, adjusted for who is batting and pitching. Then we subtract the same character's average over the six stadiums, with each stadium counting once. A boost of +3.0 means the character is worth 3 runs per 100 more there than on average.</li>
 <li><strong>Top matchups:</strong> games where both players are among 38 players with over 100 total games and a win rate of 55% or higher across Superstars Off, Hazards, Superstars On and Big Balla combined, who are known in the community.</li>
 <li><strong>Fences:</strong> measured from where home runs came down and how high the ball was. Distances are in the game's own units from home plate.</li>
@@ -240,8 +238,7 @@ h3:has(+ .type), h2 { clear: both; }
 <th>Home runs per 100 balls in play</th>
 <th>Superstars Off, hazards off</th>
 <th>Superstars Off, hazards on</th>
-<th>Superstars On</th>
-<th>Big Balla</th>
+<th>Superstars On + Big Balla</th>
 </tr>
 </thead>
 <tbody>
@@ -249,43 +246,37 @@ h3:has(+ .type), h2 { clear: both; }
 <td>Mario Stadium</td>
 <td>4.0</td>
 <td>3.8</td>
-<td>8.3</td>
-<td>8.7</td>
+<td>8.5</td>
 </tr>
 <tr>
 <td>Bowser Castle</td>
 <td>4.0</td>
 <td>1.4</td>
-<td>3.4</td>
-<td>3.7</td>
+<td>3.5</td>
 </tr>
 <tr>
 <td>Wario Palace</td>
 <td>4.5</td>
 <td>4.3</td>
-<td>9.6</td>
-<td>10.1</td>
+<td>9.8</td>
 </tr>
 <tr>
 <td>Yoshi Park</td>
 <td>3.6</td>
 <td>3.4</td>
-<td>7.8</td>
-<td>8.0</td>
+<td>7.9</td>
 </tr>
 <tr>
 <td>Peach Garden</td>
 <td>1.1</td>
 <td>1.4</td>
-<td>3.4</td>
-<td>3.7</td>
+<td>3.5</td>
 </tr>
 <tr>
 <td>DK Jungle</td>
 <td>4.8</td>
 <td>4.6</td>
-<td>10.0</td>
-<td>10.7</td>
+<td>10.3</td>
 </tr>
 </tbody>
 </table></div>
@@ -295,285 +286,257 @@ h3:has(+ .type), h2 { clear: both; }
 <li><strong>Hazards also mean more triples at Wario Palace and DK Jungle,</strong> 0.4 to 1.9 per 100 fair balls at Wario Palace, and 0.5 to 1.8 at DK Jungle.</li>
 </ul>
 <h3>How the games play</h3>
-<p>Runs and home runs are per team, per 9 innings.</p>
+<p>Runs and home runs are per team, per 9 innings. Superstars On and Big Balla are mixed in the same proportion at every stadium.</p>
 <div class="scroll"><table>
-<thead><tr><th rowspan="2">Runs</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<thead><tr><th rowspan="2">Runs</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On + Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
 <tbody>
 <tr>
 <td>Mario Stadium</td>
 <td class="g">7.9</td>
 <td>8.4</td>
-<td class="g">7.3</td>
-<td>9.0</td>
-<td class="g">6.2</td>
-<td>6.2</td>
+<td class="g">6.9</td>
+<td>7.9</td>
 </tr>
 <tr>
 <td>Bowser Castle</td>
 <td class="g">9.0</td>
 <td>8.9</td>
-<td class="g">8.7</td>
-<td>9.7</td>
-<td class="g">6.5</td>
-<td>6.9</td>
+<td class="g">7.8</td>
+<td>8.7</td>
 </tr>
 <tr>
 <td>Wario Palace</td>
 <td class="g">8.5</td>
 <td>8.7</td>
-<td class="g">9.4</td>
-<td>10.3</td>
-<td class="g">7.4</td>
-<td>8.0</td>
+<td class="g">8.6</td>
+<td>9.4</td>
 </tr>
 <tr>
 <td>Yoshi Park</td>
 <td class="g">8.0</td>
 <td>7.8</td>
-<td class="g">8.6</td>
-<td>9.0</td>
-<td class="g">6.3</td>
-<td>6.9</td>
+<td class="g">7.7</td>
+<td>8.2</td>
 </tr>
 <tr>
 <td>Peach Garden</td>
 <td class="g">7.6</td>
 <td>7.0</td>
-<td class="g">6.7</td>
-<td>7.1</td>
-<td class="g">4.7</td>
-<td>4.7</td>
+<td class="g">5.9</td>
+<td>6.2</td>
 </tr>
 <tr>
 <td>DK Jungle</td>
 <td class="g">8.6</td>
 <td>9.0</td>
-<td class="g">10.5</td>
-<td>12.1</td>
-<td class="g">7.9</td>
-<td>8.6</td>
+<td class="g">9.5</td>
+<td>10.8</td>
 </tr>
 </tbody>
 </table></div>
 <div class="scroll"><table>
-<thead><tr><th rowspan="2">Home runs</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<thead><tr><th rowspan="2">Home runs</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On + Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
 <tbody>
 <tr>
 <td>Mario Stadium</td>
 <td class="g">1.3</td>
 <td>1.5</td>
-<td class="g">2.1</td>
-<td>4.2</td>
-<td class="g">2.3</td>
-<td>3.7</td>
+<td class="g">2.2</td>
+<td>4.0</td>
 </tr>
 <tr>
 <td>Bowser Castle</td>
 <td class="g">1.5</td>
 <td>1.7</td>
 <td class="g">1.4</td>
-<td>2.1</td>
-<td class="g">1.3</td>
-<td>1.8</td>
+<td>2.0</td>
 </tr>
 <tr>
 <td>Wario Palace</td>
 <td class="g">1.7</td>
 <td>1.9</td>
-<td class="g">4.0</td>
-<td>5.1</td>
-<td class="g">3.4</td>
-<td>4.4</td>
+<td class="g">3.8</td>
+<td>4.8</td>
 </tr>
 <tr>
 <td>Yoshi Park</td>
 <td class="g">1.2</td>
 <td>1.4</td>
-<td class="g">2.8</td>
-<td>3.7</td>
-<td class="g">2.4</td>
-<td>3.1</td>
+<td class="g">2.7</td>
+<td>3.5</td>
 </tr>
 <tr>
 <td>Peach Garden</td>
 <td class="g">0.3</td>
 <td>0.4</td>
-<td class="g">1.2</td>
-<td>1.6</td>
 <td class="g">1.1</td>
-<td>1.4</td>
+<td>1.5</td>
 </tr>
 <tr>
 <td>DK Jungle</td>
 <td class="g">1.8</td>
 <td>2.2</td>
-<td class="g">4.1</td>
-<td>6.0</td>
-<td class="g">3.4</td>
-<td>4.8</td>
+<td class="g">3.8</td>
+<td>5.6</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>DK Jungle and Wario Palace have the most home runs in every mode.</strong> In Superstars On and Big Balla they also have the most runs.</li>
+<li><strong>DK Jungle and Wario Palace have the most home runs in both groups.</strong> In Superstars On and Big Balla they also have the most runs.</li>
 <li><strong>Bowser Castle has the most runs in Superstars Off,</strong> where hazards are off. In top matchups it's level with DK Jungle.</li>
-<li><strong>Peach Garden has the fewest runs and home runs in every mode.</strong></li>
+<li><strong>Peach Garden has the fewest runs and home runs in both groups.</strong></li>
 </ul>
 <h2>Boosts and nerfs, stadium by stadium</h2>
-<p>Each table lists the hitters who clearly move by at least 2 runs in Superstars Off, or by at least 3 in Superstars On or Big Balla. They go from the biggest boost to the biggest nerf, with all three modes weighed together.</p>
+<p>Each table lists the hitters who clearly move by at least 2 runs in Superstars Off, or by at least 3 in Superstars On and Big Balla combined. They go from the biggest boost to the biggest nerf, with both columns weighed together.</p>
 <h3>Mario Stadium</h3>
 <p>The right field side is closer than the left. In the right-center gap the fence is at 87, and in left-center it's at 93. Straight center is the deepest of any stadium, and the fence is one of the lowest. It is also the plain one: hazards change very little here.</p>
 <div class="scroll"><table>
-<thead><tr><th rowspan="2">Hitter</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<thead><tr><th rowspan="2">Hitter</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On + Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
 <tbody>
-<tr><td><i class="c c-diddy"></i>Diddy</td><td class="g good">+1.7 <small>(±1.0)</small></td><td>too few</td><td class="g good">+5.5 <small>(±3.0)</small></td><td>too few</td><td class="g good">+2.9 <small>(±2.5)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-bowser"></i>Bowser</td><td class="g good">+2.1 <small>(±0.9)</small></td><td class="good">+4.2 <small>(±1.8)</small></td><td class="g unclear">+1.4 <small>(±2.6)</small></td><td class="unclear">+4.1 <small>(±7.2)</small></td><td class="g good">+4.2 <small>(±3.1)</small></td><td class="good">+7.6 <small>(±7.3)</small></td></tr>
-<tr><td><i class="c c-daisy"></i>Daisy</td><td class="g unclear">+0.5 <small>(±1.5)</small></td><td>too few</td><td class="g good">+3.6 <small>(±3.2)</small></td><td>too few</td><td class="g bad">−3.1 <small>(±2.9)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td class="g unclear">+0.5 <small>(±0.7)</small></td><td class="unclear">+1.3 <small>(±1.7)</small></td><td class="g bad">−4.2 <small>(±1.9)</small></td><td class="unclear">−2.4 <small>(±4.6)</small></td><td class="g unclear">−2.1 <small>(±2.5)</small></td><td class="unclear">+1.2 <small>(±6.2)</small></td></tr>
-<tr><td><i class="c c-dk"></i>DK</td><td class="g unclear">−0.5 <small>(±0.8)</small></td><td class="unclear">−1.4 <small>(±2.0)</small></td><td class="g unclear">+0.6 <small>(±2.5)</small></td><td class="unclear">−0.8 <small>(±6.3)</small></td><td class="g good">+3.8 <small>(±3.1)</small></td><td class="unclear">+2.1 <small>(±6.6)</small></td></tr>
-<tr><td><i class="c c-king-boo"></i>King Boo</td><td class="g bad">−1.5 <small>(±0.9)</small></td><td class="bad">−2.5 <small>(±2.2)</small></td><td class="g bad">−3.3 <small>(±2.5)</small></td><td class="unclear">−5.0 <small>(±6.3)</small></td><td class="g unclear">+1.4 <small>(±3.2)</small></td><td class="unclear">−0.8 <small>(±7.0)</small></td></tr>
-<tr><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="g bad">−2.2 <small>(±1.8)</small></td><td class="unclear">−3.7 <small>(±5.0)</small></td><td class="g unclear">−0.2 <small>(±3.7)</small></td><td class="unclear">−6.9 <small>(±6.9)</small></td><td class="g unclear">−2.4 <small>(±4.6)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-diddy"></i>Diddy</td><td class="g good">+1.7 <small>(±1.0)</small></td><td>too few</td><td class="g good">+4.3 <small>(±1.9)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-bowser"></i>Bowser</td><td class="g good">+2.1 <small>(±0.9)</small></td><td class="good">+4.2 <small>(±1.8)</small></td><td class="g good">+2.4 <small>(±2.0)</small></td><td class="good">+5.7 <small>(±4.9)</small></td></tr>
+<tr><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td class="g unclear">+0.5 <small>(±0.7)</small></td><td class="unclear">+1.3 <small>(±1.7)</small></td><td class="g bad">−3.4 <small>(±1.6)</small></td><td class="unclear">−1.0 <small>(±3.9)</small></td></tr>
+<tr><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="g bad">−2.2 <small>(±1.8)</small></td><td class="unclear">−3.7 <small>(±5.0)</small></td><td class="g unclear">−0.9 <small>(±2.9)</small></td><td class="bad">−5.8 <small>(±5.7)</small></td></tr>
 </tbody>
 </table></div>
-<p><strong>Mario Stadium changes hitters the least.</strong> In Superstars Off no hitter moves by more than about 2 runs. Bowser gains a little in every mode, and so does Diddy.</p>
+<p><strong>Mario Stadium changes hitters the least.</strong> In Superstars Off no hitter moves by more than about 2 runs. Bowser and Diddy gain a little in both groups.</p>
 <h3>Bowser Castle</h3>
 <p>Center field is close, 88 against an average of 94, but the wall there is about 12 high, more than twice as high as the rest of the fence. With hazards on, Thwomps knock home run balls down.</p>
 <div class="scroll"><table>
-<thead><tr><th rowspan="2">Hitter</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<thead><tr><th rowspan="2">Hitter</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On + Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
 <tbody>
-<tr><td><i class="c c-bro-f"></i>Fire Bro</td><td class="g good">+6.3 <small>(±2.7)</small></td><td class="unclear">+1.3 <small>(±4.5)</small></td><td class="g">too few</td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
-<tr><td><i class="c c-bowser"></i>Bowser</td><td class="g good">+6.8 <small>(±1.0)</small></td><td class="good">+8.0 <small>(±2.0)</small></td><td class="g unclear">+0.4 <small>(±3.3)</small></td><td class="good">+6.8 <small>(±6.6)</small></td><td class="g unclear">+0.7 <small>(±3.4)</small></td><td class="unclear">−1.2 <small>(±7.0)</small></td></tr>
-<tr><td><i class="c c-bro-h"></i>Hammer Bro</td><td class="g good">+3.7 <small>(±1.6)</small></td><td>too few</td><td class="g good">+9.1 <small>(±7.9)</small></td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
-<tr><td><i class="c c-petey"></i>Petey</td><td class="g good">+4.1 <small>(±1.2)</small></td><td class="good">+4.8 <small>(±2.6)</small></td><td class="g unclear">+1.4 <small>(±3.2)</small></td><td class="unclear">+3.0 <small>(±6.7)</small></td><td class="g unclear">−0.7 <small>(±3.6)</small></td><td class="unclear">+0.4 <small>(±6.4)</small></td></tr>
-<tr><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="g unclear">+0.2 <small>(±2.1)</small></td><td class="unclear">−0.9 <small>(±5.3)</small></td><td class="g unclear">−0.1 <small>(±3.9)</small></td><td class="unclear">+3.1 <small>(±7.4)</small></td><td class="g good">+5.9 <small>(±5.3)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-birdo"></i>Birdo</td><td class="g bad">−1.2 <small>(±1.0)</small></td><td class="unclear">−2.2 <small>(±2.3)</small></td><td class="g bad">−3.2 <small>(±3.0)</small></td><td class="unclear">−0.4 <small>(±5.8)</small></td><td class="g unclear">−2.0 <small>(±3.1)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-mario"></i>Mario</td><td class="g bad">−2.2 <small>(±0.9)</small></td><td class="bad">−2.1 <small>(±2.0)</small></td><td class="g unclear">−0.7 <small>(±3.0)</small></td><td class="unclear">0.0 <small>(±6.0)</small></td><td class="g unclear">+1.7 <small>(±3.2)</small></td><td class="unclear">+0.1 <small>(±6.0)</small></td></tr>
-<tr><td><i class="c c-toadette"></i>Toadette</td><td class="g bad">−3.5 <small>(±1.9)</small></td><td>too few</td><td class="g unclear">+1.0 <small>(±3.5)</small></td><td class="unclear">+4.2 <small>(±6.0)</small></td><td class="g unclear">−0.4 <small>(±3.0)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-daisy"></i>Daisy</td><td class="g unclear">−2.1 <small>(±2.1)</small></td><td>too few</td><td class="g bad">−5.0 <small>(±4.7)</small></td><td>too few</td><td class="g unclear">−1.0 <small>(±3.5)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-peach"></i>Peach</td><td class="g bad">−3.2 <small>(±1.5)</small></td><td class="unclear">−1.1 <small>(±3.2)</small></td><td class="g unclear">−0.2 <small>(±3.4)</small></td><td class="unclear">−0.2 <small>(±6.4)</small></td><td class="g unclear">+0.9 <small>(±3.4)</small></td><td class="unclear">−0.2 <small>(±7.4)</small></td></tr>
-<tr><td><i class="c c-diddy"></i>Diddy</td><td class="g bad">−3.0 <small>(±1.3)</small></td><td>too few</td><td class="g unclear">+2.6 <small>(±5.0)</small></td><td>too few</td><td class="g unclear">−2.0 <small>(±3.5)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-boo"></i>Boo</td><td class="g bad">−2.7 <small>(±0.9)</small></td><td class="bad">−2.2 <small>(±1.9)</small></td><td class="g unclear">−1.8 <small>(±3.1)</small></td><td class="bad">−9.5 <small>(±6.1)</small></td><td class="g bad">−4.6 <small>(±3.3)</small></td><td class="unclear">−5.3 <small>(±6.2)</small></td></tr>
+<tr><td><i class="c c-bro-f"></i>Fire Bro</td><td class="g good">+6.3 <small>(±2.7)</small></td><td class="unclear">+1.3 <small>(±4.5)</small></td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-bowser"></i>Bowser</td><td class="g good">+6.8 <small>(±1.0)</small></td><td class="good">+8.0 <small>(±2.0)</small></td><td class="g unclear">+0.5 <small>(±2.5)</small></td><td class="unclear">+3.6 <small>(±5.0)</small></td></tr>
+<tr><td><i class="c c-bro-h"></i>Hammer Bro</td><td class="g good">+3.7 <small>(±1.6)</small></td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-petey"></i>Petey</td><td class="g good">+4.1 <small>(±1.2)</small></td><td class="good">+4.8 <small>(±2.6)</small></td><td class="g unclear">+0.5 <small>(±2.5)</small></td><td class="unclear">+1.8 <small>(±4.9)</small></td></tr>
+<tr><td><i class="c c-bowser-jr"></i>Bowser Jr</td><td class="g unclear">−1.0 <small>(±1.7)</small></td><td>too few</td><td class="g good">+3.1 <small>(±3.0)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-dixie"></i>Dixie</td><td class="g bad">−1.5 <small>(±1.3)</small></td><td class="bad">−4.7 <small>(±2.7)</small></td><td class="g bad">−3.7 <small>(±3.5)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-mario"></i>Mario</td><td class="g bad">−2.2 <small>(±0.9)</small></td><td class="bad">−2.1 <small>(±2.0)</small></td><td class="g unclear">+0.3 <small>(±2.2)</small></td><td class="unclear">+0.1 <small>(±4.3)</small></td></tr>
+<tr><td><i class="c c-toadette"></i>Toadette</td><td class="g bad">−3.5 <small>(±1.9)</small></td><td>too few</td><td class="g unclear">+0.3 <small>(±2.2)</small></td><td class="unclear">+0.9 <small>(±3.6)</small></td></tr>
+<tr><td><i class="c c-peach"></i>Peach</td><td class="g bad">−3.2 <small>(±1.5)</small></td><td class="unclear">−1.1 <small>(±3.2)</small></td><td class="g unclear">+0.3 <small>(±2.4)</small></td><td class="unclear">−0.2 <small>(±4.9)</small></td></tr>
+<tr><td><i class="c c-diddy"></i>Diddy</td><td class="g bad">−3.0 <small>(±1.3)</small></td><td>too few</td><td class="g unclear">−0.3 <small>(±2.9)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-boo"></i>Boo</td><td class="g bad">−2.7 <small>(±0.9)</small></td><td class="bad">−2.2 <small>(±1.9)</small></td><td class="g bad">−3.0 <small>(±2.3)</small></td><td class="bad">−7.7 <small>(±4.5)</small></td></tr>
 </tbody>
 </table></div>
-<p><strong>The hazards decide who Bowser Castle helps.</strong> With hazards off it's Bowser's best stadium, and Petey, Fire Bro and Hammer Bro gain too. With hazards on, Bowser's boost is gone. Putting Superstars On, Big Balla and the Superstars Off hazards games together, he is at +0.4 (±2.1), and Petey is at +0.2 (±2.1).</p>
-<p>Boo is the hitter it hurts most steadily, in all three modes.</p>
+<p><strong>The hazards decide who Bowser Castle helps.</strong> With hazards off it's Bowser's best stadium, and Petey, Fire Bro and Hammer Bro gain too. With hazards on, Bowser's boost is gone. In Superstars On and Big Balla he and Petey are both at +0.5 (±2.5), which is about even.</p>
+<p>Boo loses about 3 runs either way.</p>
 <h3>Wario Palace</h3>
 <p>Both corners are the shortest in the game, tied with DK Jungle at 73, and the fence is a bit over 5 high all the way around. The hazards are Chain Chomps in foul ground and sandstorms that move the ball.</p>
 <div class="scroll"><table>
-<thead><tr><th rowspan="2">Hitter</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<thead><tr><th rowspan="2">Hitter</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On + Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
 <tbody>
-<tr><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="g good">+4.5 <small>(±2.3)</small></td><td class="good">+5.8 <small>(±5.2)</small></td><td class="g good">+5.4 <small>(±4.1)</small></td><td class="unclear">+6.0 <small>(±7.7)</small></td><td class="g unclear">+2.8 <small>(±5.2)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-bowser"></i>Bowser</td><td class="g good">+4.3 <small>(±1.0)</small></td><td class="good">+5.7 <small>(±2.0)</small></td><td class="g unclear">+1.7 <small>(±3.4)</small></td><td class="unclear">−1.8 <small>(±6.8)</small></td><td class="g good">+3.9 <small>(±3.7)</small></td><td class="unclear">+2.4 <small>(±8.1)</small></td></tr>
-<tr><td><i class="c c-bro-h"></i>Hammer Bro</td><td class="g good">+4.0 <small>(±1.5)</small></td><td>too few</td><td class="g unclear">−3.0 <small>(±6.8)</small></td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
-<tr><td><i class="c c-king-boo"></i>King Boo</td><td class="g good">+3.3 <small>(±1.1)</small></td><td class="good">+5.7 <small>(±2.5)</small></td><td class="g good">+4.6 <small>(±3.5)</small></td><td class="unclear">+3.0 <small>(±7.0)</small></td><td class="g unclear">+3.1 <small>(±3.6)</small></td><td class="unclear">+5.8 <small>(±7.6)</small></td></tr>
-<tr><td><i class="c c-wario"></i>Wario</td><td class="g unclear">+0.1 <small>(±1.0)</small></td><td class="unclear">−1.3 <small>(±2.1)</small></td><td class="g bad">−4.4 <small>(±3.2)</small></td><td class="unclear">−3.6 <small>(±6.3)</small></td><td class="g unclear">−0.5 <small>(±3.3)</small></td><td class="unclear">+2.0 <small>(±8.0)</small></td></tr>
-<tr><td><i class="c c-mario"></i>Mario</td><td class="g unclear">+0.1 <small>(±1.0)</small></td><td class="unclear">+1.5 <small>(±2.2)</small></td><td class="g bad">−3.3 <small>(±3.0)</small></td><td class="unclear">−4.8 <small>(±5.9)</small></td><td class="g unclear">−2.7 <small>(±3.1)</small></td><td class="unclear">−4.4 <small>(±6.1)</small></td></tr>
-<tr><td><i class="c c-yoshi"></i>Yoshi</td><td class="g unclear">−0.8 <small>(±0.8)</small></td><td class="unclear">−1.4 <small>(±1.7)</small></td><td class="g bad">−5.4 <small>(±2.7)</small></td><td class="unclear">−1.8 <small>(±5.7)</small></td><td class="g unclear">−0.7 <small>(±3.0)</small></td><td class="unclear">−0.1 <small>(±6.7)</small></td></tr>
-<tr><td><i class="c c-waluigi"></i>Waluigi</td><td class="g bad">−1.2 <small>(±0.8)</small></td><td class="unclear">−1.7 <small>(±1.7)</small></td><td class="g unclear">−0.5 <small>(±3.0)</small></td><td class="unclear">−1.1 <small>(±6.0)</small></td><td class="g bad">−3.1 <small>(±2.6)</small></td><td class="unclear">+0.1 <small>(±5.7)</small></td></tr>
-<tr><td><i class="c c-boo"></i>Boo</td><td class="g bad">−2.4 <small>(±0.8)</small></td><td class="bad">−2.6 <small>(±1.9)</small></td><td class="g unclear">+0.9 <small>(±3.3)</small></td><td class="unclear">+4.2 <small>(±6.9)</small></td><td class="g good">+4.7 <small>(±3.5)</small></td><td class="unclear">+0.8 <small>(±6.9)</small></td></tr>
-<tr><td><i class="c c-toadette"></i>Toadette</td><td class="g unclear">−1.4 <small>(±1.8)</small></td><td>too few</td><td class="g bad">−4.8 <small>(±3.3)</small></td><td class="unclear">−4.2 <small>(±5.4)</small></td><td class="g unclear">−2.6 <small>(±2.9)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-toad-r"></i>Toad</td><td class="g bad">−2.9 <small>(±1.8)</small></td><td class="unclear">−1.5 <small>(±3.4)</small></td><td class="g unclear">−2.8 <small>(±6.8)</small></td><td>too few</td><td class="g unclear">−0.3 <small>(±4.9)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-luigi"></i>Luigi</td><td class="g bad">−2.7 <small>(±0.8)</small></td><td class="bad">−2.1 <small>(±1.7)</small></td><td class="g unclear">−1.7 <small>(±3.1)</small></td><td class="unclear">−5.7 <small>(±5.9)</small></td><td class="g unclear">−2.4 <small>(±3.2)</small></td><td class="unclear">−3.4 <small>(±6.2)</small></td></tr>
+<tr><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="g good">+4.5 <small>(±2.3)</small></td><td class="good">+5.8 <small>(±5.2)</small></td><td class="g good">+4.6 <small>(±3.1)</small></td><td class="unclear">+4.9 <small>(±5.6)</small></td></tr>
+<tr><td><i class="c c-bowser"></i>Bowser</td><td class="g good">+4.3 <small>(±1.0)</small></td><td class="good">+5.7 <small>(±2.0)</small></td><td class="g good">+2.6 <small>(±2.4)</small></td><td class="unclear">−0.1 <small>(±5.1)</small></td></tr>
+<tr><td><i class="c c-bro-h"></i>Hammer Bro</td><td class="g good">+4.0 <small>(±1.5)</small></td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-king-boo"></i>King Boo</td><td class="g good">+3.3 <small>(±1.1)</small></td><td class="good">+5.7 <small>(±2.5)</small></td><td class="g good">+4.1 <small>(±2.4)</small></td><td class="unclear">+4.1 <small>(±4.9)</small></td></tr>
+<tr><td><i class="c c-mario"></i>Mario</td><td class="g unclear">+0.1 <small>(±1.0)</small></td><td class="unclear">+1.5 <small>(±2.2)</small></td><td class="g bad">−3.1 <small>(±2.1)</small></td><td class="bad">−4.7 <small>(±4.3)</small></td></tr>
+<tr><td><i class="c c-diddy"></i>Diddy</td><td class="g unclear">−0.5 <small>(±1.3)</small></td><td>too few</td><td class="g bad">−3.7 <small>(±3.0)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-yoshi"></i>Yoshi</td><td class="g unclear">−0.8 <small>(±0.8)</small></td><td class="unclear">−1.4 <small>(±1.7)</small></td><td class="g bad">−3.4 <small>(±2.0)</small></td><td class="unclear">−1.2 <small>(±4.0)</small></td></tr>
+<tr><td><i class="c c-boo"></i>Boo</td><td class="g bad">−2.4 <small>(±0.8)</small></td><td class="bad">−2.6 <small>(±1.9)</small></td><td class="g good">+2.5 <small>(±2.2)</small></td><td class="unclear">+2.9 <small>(±4.6)</small></td></tr>
+<tr><td><i class="c c-toadette"></i>Toadette</td><td class="g unclear">−1.4 <small>(±1.8)</small></td><td>too few</td><td class="g bad">−3.7 <small>(±2.2)</small></td><td class="bad">−4.2 <small>(±3.7)</small></td></tr>
+<tr><td><i class="c c-toad-r"></i>Toad</td><td class="g bad">−2.9 <small>(±1.8)</small></td><td class="unclear">−1.5 <small>(±3.4)</small></td><td class="g unclear">−1.3 <small>(±3.8)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-luigi"></i>Luigi</td><td class="g bad">−2.7 <small>(±0.8)</small></td><td class="bad">−2.1 <small>(±1.7)</small></td><td class="g unclear">−2.0 <small>(±2.1)</small></td><td class="bad">−4.8 <small>(±4.3)</small></td></tr>
 </tbody>
 </table></div>
-<p><strong>Wario Palace helps King Boo, Boomerang Bro and Bowser.</strong> All three hit the ball far enough to use the short corners, and all three lean up in every mode. King Boo goes from 7% home runs at Mario Stadium to 12% here in Superstars Off. Luigi loses in all three modes, though only Superstars Off is clear. Wario himself gets nothing from his own stadium.</p>
+<p><strong>Wario Palace helps King Boo, Boomerang Bro and Bowser.</strong> All three hit the ball far enough to use the short corners, and all three clearly gain in both groups. King Boo goes from 7% home runs at Mario Stadium to 12% here in Superstars Off. Luigi leans down in both, though only Superstars Off is clear. Boo flips: he loses here and at DK Jungle in Superstars Off, but gains at both in Superstars On and Big Balla. Wario himself gets nothing from his own stadium.</p>
 <h3>Yoshi Park</h3>
 <p>The fence is the lowest of the six, under 3 high, but it's never short: 82 in the corners and 90 in the gaps. With hazards on, Piranha Plants stop fielders on about 1 to 2 of every 100 fair balls.</p>
 <div class="scroll"><table>
-<thead><tr><th rowspan="2">Hitter</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<thead><tr><th rowspan="2">Hitter</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On + Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
 <tbody>
-<tr><td><i class="c c-toad-r"></i>Toad</td><td class="g good">+2.7 <small>(±1.7)</small></td><td class="unclear">+3.1 <small>(±3.3)</small></td><td class="g unclear">−2.5 <small>(±5.9)</small></td><td>too few</td><td class="g unclear">+0.8 <small>(±4.5)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-daisy"></i>Daisy</td><td class="g good">+2.1 <small>(±2.0)</small></td><td>too few</td><td class="g unclear">+2.4 <small>(±4.4)</small></td><td>too few</td><td class="g unclear">−1.2 <small>(±3.5)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-petey"></i>Petey</td><td class="g unclear">+0.2 <small>(±1.1)</small></td><td class="unclear">+0.6 <small>(±2.7)</small></td><td class="g unclear">+1.8 <small>(±3.3)</small></td><td class="unclear">−2.6 <small>(±7.5)</small></td><td class="g good">+4.5 <small>(±3.8)</small></td><td class="unclear">+4.4 <small>(±8.7)</small></td></tr>
-<tr><td><i class="c c-bowser"></i>Bowser</td><td class="g bad">−2.0 <small>(±1.1)</small></td><td class="bad">−3.2 <small>(±2.1)</small></td><td class="g unclear">−0.2 <small>(±3.3)</small></td><td class="unclear">−3.5 <small>(±7.5)</small></td><td class="g unclear">+0.1 <small>(±3.6)</small></td><td class="unclear">+1.5 <small>(±8.6)</small></td></tr>
-<tr><td><i class="c c-king-boo"></i>King Boo</td><td class="g bad">−2.4 <small>(±1.0)</small></td><td class="unclear">−2.3 <small>(±2.4)</small></td><td class="g unclear">+0.1 <small>(±3.4)</small></td><td class="unclear">+4.8 <small>(±8.2)</small></td><td class="g unclear">+1.9 <small>(±3.9)</small></td><td class="unclear">0.0 <small>(±7.8)</small></td></tr>
-<tr><td><i class="c c-bro-f"></i>Fire Bro</td><td class="g bad">−2.5 <small>(±2.3)</small></td><td class="bad">−5.5 <small>(±3.9)</small></td><td class="g">too few</td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
-<tr><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="g bad">−3.4 <small>(±2.2)</small></td><td class="unclear">−4.0 <small>(±5.3)</small></td><td class="g unclear">−2.7 <small>(±4.1)</small></td><td class="unclear">−5.9 <small>(±8.0)</small></td><td class="g unclear">−3.4 <small>(±5.4)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-bro-h"></i>Hammer Bro</td><td class="g bad">−3.4 <small>(±1.6)</small></td><td>too few</td><td class="g unclear">−3.8 <small>(±6.8)</small></td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-toad-r"></i>Toad</td><td class="g good">+2.7 <small>(±1.7)</small></td><td class="unclear">+3.1 <small>(±3.3)</small></td><td class="g unclear">−0.5 <small>(±3.6)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-daisy"></i>Daisy</td><td class="g good">+2.1 <small>(±2.0)</small></td><td>too few</td><td class="g unclear">+0.2 <small>(±2.9)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-bowser"></i>Bowser</td><td class="g bad">−2.0 <small>(±1.1)</small></td><td class="bad">−3.2 <small>(±2.1)</small></td><td class="g unclear">−0.1 <small>(±2.5)</small></td><td class="unclear">−1.3 <small>(±5.7)</small></td></tr>
+<tr><td><i class="c c-king-boo"></i>King Boo</td><td class="g bad">−2.4 <small>(±1.0)</small></td><td class="unclear">−2.3 <small>(±2.4)</small></td><td class="g unclear">+0.9 <small>(±2.5)</small></td><td class="unclear">+2.9 <small>(±5.6)</small></td></tr>
+<tr><td><i class="c c-bro-f"></i>Fire Bro</td><td class="g bad">−2.5 <small>(±2.3)</small></td><td class="bad">−5.5 <small>(±3.9)</small></td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="g bad">−3.4 <small>(±2.2)</small></td><td class="unclear">−4.0 <small>(±5.3)</small></td><td class="g unclear">−2.9 <small>(±3.4)</small></td><td class="unclear">−5.2 <small>(±6.3)</small></td></tr>
+<tr><td><i class="c c-bro-h"></i>Hammer Bro</td><td class="g bad">−3.4 <small>(±1.6)</small></td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
 </tbody>
 </table></div>
 <p><strong>Yoshi Park is a small nerf for the power hitters in Superstars Off.</strong> Bowser, King Boo and all three Bros lose 2 to 3.5 runs. Petey doesn't. Yoshi gets no boost here.</p>
 <h3>Peach Garden</h3>
 <p>The biggest park. The gaps are at 95, and the wall is about 7 high in the corners and much higher around center, where the castle is.</p>
 <div class="scroll"><table>
-<thead><tr><th rowspan="2">Hitter</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<thead><tr><th rowspan="2">Hitter</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On + Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
 <tbody>
-<tr><td><i class="c c-toadette"></i>Toadette</td><td class="g good">+3.1 <small>(±1.8)</small></td><td>too few</td><td class="g good">+4.3 <small>(±3.4)</small></td><td class="good">+6.6 <small>(±5.7)</small></td><td class="g good">+6.2 <small>(±3.0)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-boo"></i>Boo</td><td class="g good">+4.4 <small>(±1.0)</small></td><td class="good">+3.8 <small>(±2.6)</small></td><td class="g unclear">−0.6 <small>(±3.1)</small></td><td class="unclear">+5.0 <small>(±6.9)</small></td><td class="g unclear">+1.1 <small>(±3.5)</small></td><td class="unclear">+6.5 <small>(±7.6)</small></td></tr>
-<tr><td><i class="c c-birdo"></i>Birdo</td><td class="g good">+4.0 <small>(±1.2)</small></td><td class="good">+5.6 <small>(±3.1)</small></td><td class="g good">+3.8 <small>(±3.3)</small></td><td class="unclear">+0.6 <small>(±6.3)</small></td><td class="g unclear">+0.3 <small>(±3.1)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-waluigi"></i>Waluigi</td><td class="g good">+3.0 <small>(±1.0)</small></td><td class="unclear">+2.2 <small>(±2.4)</small></td><td class="g good">+4.0 <small>(±3.0)</small></td><td class="good">+7.8 <small>(±5.8)</small></td><td class="g good">+5.0 <small>(±2.8)</small></td><td class="unclear">−1.6 <small>(±5.1)</small></td></tr>
-<tr><td><i class="c c-paratroopa-g"></i>Paratroopa (Green)</td><td class="g good">+3.3 <small>(±2.4)</small></td><td>too few</td><td class="g">too few</td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
-<tr><td><i class="c c-yoshi"></i>Yoshi</td><td class="g good">+3.4 <small>(±0.9)</small></td><td class="good">+3.6 <small>(±2.4)</small></td><td class="g good">+3.0 <small>(±2.9)</small></td><td class="good">+8.0 <small>(±6.1)</small></td><td class="g unclear">+1.6 <small>(±3.0)</small></td><td class="unclear">+2.8 <small>(±6.2)</small></td></tr>
-<tr><td><i class="c c-dry-bones-g"></i>Dry Bones (Green)</td><td class="g good">+2.9 <small>(±1.4)</small></td><td class="good">+5.6 <small>(±3.3)</small></td><td class="g">too few</td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
-<tr><td><i class="c c-noki-g"></i>Noki (Green)</td><td class="g good">+2.7 <small>(±1.1)</small></td><td class="unclear">+1.1 <small>(±2.6)</small></td><td class="g unclear">+3.4 <small>(±3.4)</small></td><td class="unclear">+1.2 <small>(±5.4)</small></td><td class="g">too few</td><td>too few</td></tr>
-<tr><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td class="g good">+3.3 <small>(±1.0)</small></td><td class="good">+5.1 <small>(±2.6)</small></td><td class="g unclear">+1.4 <small>(±2.7)</small></td><td class="unclear">+2.6 <small>(±5.8)</small></td><td class="g unclear">−0.9 <small>(±3.0)</small></td><td class="bad">−6.1 <small>(±5.7)</small></td></tr>
-<tr><td><i class="c c-dixie"></i>Dixie</td><td class="g good">+2.4 <small>(±1.5)</small></td><td class="good">+5.2 <small>(±3.7)</small></td><td class="g">too few</td><td>too few</td><td class="g unclear">+3.7 <small>(±3.9)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-diddy"></i>Diddy</td><td class="g good">+2.0 <small>(±1.4)</small></td><td>too few</td><td class="g unclear">+3.4 <small>(±4.7)</small></td><td>too few</td><td class="g good">+4.0 <small>(±2.8)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-peach"></i>Peach</td><td class="g good">+2.8 <small>(±1.7)</small></td><td class="unclear">+2.6 <small>(±4.0)</small></td><td class="g unclear">+2.2 <small>(±3.7)</small></td><td class="unclear">+5.7 <small>(±7.7)</small></td><td class="g unclear">+1.1 <small>(±3.5)</small></td><td class="unclear">−0.7 <small>(±7.0)</small></td></tr>
-<tr><td><i class="c c-luigi"></i>Luigi</td><td class="g good">+2.7 <small>(±1.0)</small></td><td class="unclear">+1.6 <small>(±2.4)</small></td><td class="g unclear">−2.2 <small>(±3.1)</small></td><td class="unclear">+2.6 <small>(±6.2)</small></td><td class="g unclear">+3.1 <small>(±3.3)</small></td><td class="unclear">+4.1 <small>(±6.9)</small></td></tr>
-<tr><td><i class="c c-toadsworth"></i>Toadsworth</td><td class="g good">+2.3 <small>(±1.1)</small></td><td class="unclear">+1.6 <small>(±2.5)</small></td><td class="g unclear">+1.5 <small>(±3.9)</small></td><td class="unclear">+0.1 <small>(±8.0)</small></td><td class="g unclear">+0.9 <small>(±4.0)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-mario"></i>Mario</td><td class="g good">+2.0 <small>(±1.1)</small></td><td class="unclear">+2.4 <small>(±2.8)</small></td><td class="g good">+4.2 <small>(±3.2)</small></td><td class="unclear">−0.9 <small>(±6.9)</small></td><td class="g unclear">+0.1 <small>(±3.1)</small></td><td class="unclear">−3.0 <small>(±6.8)</small></td></tr>
-<tr><td><i class="c c-pianta-r"></i>Pianta (Red)</td><td class="g unclear">+0.5 <small>(±1.5)</small></td><td class="unclear">+3.8 <small>(±4.5)</small></td><td class="g bad">−5.1 <small>(±4.0)</small></td><td class="unclear">−3.5 <small>(±8.5)</small></td><td class="g">too few</td><td>too few</td></tr>
-<tr><td><i class="c c-king-boo"></i>King Boo</td><td class="g bad">−5.0 <small>(±1.1)</small></td><td class="bad">−8.2 <small>(±2.7)</small></td><td class="g bad">−3.6 <small>(±3.3)</small></td><td class="bad">−7.9 <small>(±7.2)</small></td><td class="g bad">−5.3 <small>(±3.6)</small></td><td class="unclear">−4.6 <small>(±6.7)</small></td></tr>
-<tr><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="g bad">−5.1 <small>(±1.9)</small></td><td class="bad">−6.5 <small>(±4.5)</small></td><td class="g bad">−7.1 <small>(±3.9)</small></td><td class="unclear">+2.1 <small>(±7.3)</small></td><td class="g unclear">−1.5 <small>(±6.0)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-petey"></i>Petey</td><td class="g bad">−7.5 <small>(±1.1)</small></td><td class="bad">−8.9 <small>(±3.0)</small></td><td class="g unclear">−1.8 <small>(±3.1)</small></td><td class="unclear">−3.2 <small>(±6.6)</small></td><td class="g unclear">−3.7 <small>(±3.7)</small></td><td class="unclear">−1.6 <small>(±7.8)</small></td></tr>
-<tr><td><i class="c c-bro-h"></i>Hammer Bro</td><td class="g bad">−8.7 <small>(±1.7)</small></td><td>too few</td><td class="g unclear">−1.4 <small>(±7.3)</small></td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
-<tr><td><i class="c c-bro-f"></i>Fire Bro</td><td class="g bad">−9.9 <small>(±2.6)</small></td><td class="bad">−8.5 <small>(±5.3)</small></td><td class="g">too few</td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
-<tr><td><i class="c c-bowser"></i>Bowser</td><td class="g bad">−15.2 <small>(±1.1)</small></td><td class="bad">−18.3 <small>(±2.9)</small></td><td class="g bad">−7.0 <small>(±3.3)</small></td><td class="bad">−15.5 <small>(±7.0)</small></td><td class="g bad">−13.1 <small>(±3.3)</small></td><td class="bad">−10.9 <small>(±7.4)</small></td></tr>
+<tr><td><i class="c c-shy-guy-r"></i>Shy Guy</td><td class="g">too few</td><td>too few</td><td class="g good">+4.2 <small>(±4.0)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-toadette"></i>Toadette</td><td class="g good">+3.1 <small>(±1.8)</small></td><td>too few</td><td class="g good">+5.2 <small>(±2.3)</small></td><td class="good">+7.9 <small>(±4.1)</small></td></tr>
+<tr><td><i class="c c-boo"></i>Boo</td><td class="g good">+4.4 <small>(±1.0)</small></td><td class="good">+3.8 <small>(±2.6)</small></td><td class="g unclear">+0.1 <small>(±2.6)</small></td><td class="good">+5.6 <small>(±5.3)</small></td></tr>
+<tr><td><i class="c c-birdo"></i>Birdo</td><td class="g good">+4.0 <small>(±1.2)</small></td><td class="good">+5.6 <small>(±3.1)</small></td><td class="g unclear">+2.4 <small>(±2.4)</small></td><td class="unclear">+0.7 <small>(±4.9)</small></td></tr>
+<tr><td><i class="c c-paratroopa-g"></i>Paratroopa (Green)</td><td class="g good">+3.3 <small>(±2.4)</small></td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-waluigi"></i>Waluigi</td><td class="g good">+3.0 <small>(±1.0)</small></td><td class="unclear">+2.2 <small>(±2.4)</small></td><td class="g good">+4.4 <small>(±2.2)</small></td><td class="unclear">+4.0 <small>(±4.5)</small></td></tr>
+<tr><td><i class="c c-yoshi"></i>Yoshi</td><td class="g good">+3.4 <small>(±0.9)</small></td><td class="good">+3.6 <small>(±2.4)</small></td><td class="g good">+2.4 <small>(±2.2)</small></td><td class="good">+5.8 <small>(±4.6)</small></td></tr>
+<tr><td><i class="c c-dry-bones-g"></i>Dry Bones (Green)</td><td class="g good">+2.9 <small>(±1.4)</small></td><td class="good">+5.6 <small>(±3.3)</small></td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td class="g good">+3.3 <small>(±1.0)</small></td><td class="good">+5.1 <small>(±2.6)</small></td><td class="g unclear">+0.6 <small>(±2.2)</small></td><td class="unclear">−0.8 <small>(±4.6)</small></td></tr>
+<tr><td><i class="c c-dixie"></i>Dixie</td><td class="g good">+2.4 <small>(±1.5)</small></td><td class="good">+5.2 <small>(±3.7)</small></td><td class="g good">+5.0 <small>(±3.6)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-noki-g"></i>Noki (Green)</td><td class="g good">+2.7 <small>(±1.1)</small></td><td class="unclear">+1.1 <small>(±2.6)</small></td><td class="g good">+3.4 <small>(±3.0)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-peach"></i>Peach</td><td class="g good">+2.8 <small>(±1.7)</small></td><td class="unclear">+2.6 <small>(±4.0)</small></td><td class="g unclear">+1.7 <small>(±2.7)</small></td><td class="unclear">+2.8 <small>(±6.0)</small></td></tr>
+<tr><td><i class="c c-diddy"></i>Diddy</td><td class="g good">+2.0 <small>(±1.4)</small></td><td>too few</td><td class="g good">+3.7 <small>(±2.7)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-luigi"></i>Luigi</td><td class="g good">+2.7 <small>(±1.0)</small></td><td class="unclear">+1.6 <small>(±2.4)</small></td><td class="g unclear">+0.1 <small>(±2.4)</small></td><td class="unclear">+3.3 <small>(±4.9)</small></td></tr>
+<tr><td><i class="c c-toadsworth"></i>Toadsworth</td><td class="g good">+2.3 <small>(±1.1)</small></td><td class="unclear">+1.6 <small>(±2.5)</small></td><td class="g unclear">+1.2 <small>(±2.9)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-pianta-r"></i>Pianta (Red)</td><td class="g unclear">+0.5 <small>(±1.5)</small></td><td class="unclear">+3.8 <small>(±4.5)</small></td><td class="g bad">−5.1 <small>(±3.9)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-king-boo"></i>King Boo</td><td class="g bad">−5.0 <small>(±1.1)</small></td><td class="bad">−8.2 <small>(±2.7)</small></td><td class="g bad">−4.1 <small>(±2.8)</small></td><td class="bad">−6.6 <small>(±5.7)</small></td></tr>
+<tr><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="g bad">−5.1 <small>(±1.9)</small></td><td class="bad">−6.5 <small>(±4.5)</small></td><td class="g bad">−5.6 <small>(±3.7)</small></td><td class="unclear">+1.7 <small>(±6.5)</small></td></tr>
+<tr><td><i class="c c-petey"></i>Petey</td><td class="g bad">−7.5 <small>(±1.1)</small></td><td class="bad">−8.9 <small>(±3.0)</small></td><td class="g unclear">−2.5 <small>(±2.7)</small></td><td class="unclear">−2.6 <small>(±5.7)</small></td></tr>
+<tr><td><i class="c c-bro-h"></i>Hammer Bro</td><td class="g bad">−8.7 <small>(±1.7)</small></td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-bro-f"></i>Fire Bro</td><td class="g bad">−9.9 <small>(±2.6)</small></td><td class="bad">−8.5 <small>(±5.3)</small></td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-bowser"></i>Bowser</td><td class="g bad">−15.2 <small>(±1.1)</small></td><td class="bad">−18.3 <small>(±2.9)</small></td><td class="g bad">−9.4 <small>(±2.8)</small></td><td class="bad">−13.6 <small>(±5.9)</small></td></tr>
 </tbody>
 </table></div>
-<p><strong>Peach Garden hurts the power hitters and helps most of the others.</strong> Bowser loses 15 runs in Superstars Off, 7 in Superstars On and 13 in Big Balla. Petey, King Boo and the Bros lose as well. Contact hitters and star swingers go up, partly because everyone is compared with the average hitter in the same park, and that average drops when the power goes away. Waluigi, Toadette, Yoshi and Diddy gain in all three modes. Birdo, Boo, Magikoopa and Yoshi gain the most among regular Superstars Off picks.</p>
+<p><strong>Peach Garden hurts the power hitters and helps most of the others.</strong> Bowser loses 15 runs in Superstars Off and 9 in Superstars On and Big Balla. King Boo and Boomerang Bro lose 4 to 6 in both. Petey, Hammer Bro and Fire Bro lose 7 to 10 in Superstars Off. In the other modes Petey only leans down, and the other two don't have enough plate appearances. Contact hitters and star swingers go up, partly because everyone is compared with the average hitter in the same park, and that average drops when the power goes away. Waluigi, Toadette, Yoshi, Diddy, Dixie and Green Noki clearly gain in both groups. Birdo, Boo, Magikoopa and Yoshi gain the most among regular Superstars Off picks.</p>
 <p>The Peach Garden paper shows bigger numbers for the same thing because it compares Peach Garden with the other five stadiums. Here it's compared with the average of all six.</p>
 <h3>DK Jungle</h3>
 <p>The corners are as short as Wario Palace's, and the fence is lower, under 4. With hazards on, Klaptraps and barrels stop fielders on 2 to 4 of every 100 fair balls, the most of any stadium.</p>
 <div class="scroll"><table>
-<thead><tr><th rowspan="2">Hitter</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On</th><th colspan="2" class="g top">Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
+<thead><tr><th rowspan="2">Hitter</th><th colspan="2" class="g top">Superstars Off</th><th colspan="2" class="g top">Superstars On + Big Balla</th></tr><tr><th class="g">All</th><th>Top matchups</th><th class="g">All</th><th>Top matchups</th></tr></thead>
 <tbody>
-<tr><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="g good">+6.0 <small>(±2.1)</small></td><td class="good">+9.4 <small>(±5.2)</small></td><td class="g unclear">+4.6 <small>(±4.6)</small></td><td class="unclear">+1.6 <small>(±9.6)</small></td><td class="g unclear">−1.3 <small>(±6.2)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-king-boo"></i>King Boo</td><td class="g good">+5.0 <small>(±1.1)</small></td><td class="good">+5.5 <small>(±2.5)</small></td><td class="g unclear">−0.9 <small>(±3.4)</small></td><td class="unclear">+0.4 <small>(±8.2)</small></td><td class="g unclear">+1.1 <small>(±4.1)</small></td><td class="unclear">+1.3 <small>(±8.7)</small></td></tr>
-<tr><td><i class="c c-bro-h"></i>Hammer Bro</td><td class="g good">+4.4 <small>(±1.5)</small></td><td>too few</td><td class="g unclear">+0.3 <small>(±6.7)</small></td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
-<tr><td><i class="c c-bowser"></i>Bowser</td><td class="g good">+3.9 <small>(±1.0)</small></td><td class="good">+3.5 <small>(±2.0)</small></td><td class="g good">+3.8 <small>(±3.6)</small></td><td class="good">+9.8 <small>(±8.8)</small></td><td class="g good">+4.4 <small>(±3.7)</small></td><td class="unclear">+0.7 <small>(±8.8)</small></td></tr>
-<tr><td><i class="c c-wario"></i>Wario</td><td class="g good">+1.4 <small>(±1.0)</small></td><td class="unclear">+1.9 <small>(±2.2)</small></td><td class="g good">+3.9 <small>(±3.7)</small></td><td class="unclear">−1.7 <small>(±8.4)</small></td><td class="g unclear">−3.0 <small>(±3.7)</small></td><td class="unclear">−4.3 <small>(±9.0)</small></td></tr>
-<tr><td><i class="c c-petey"></i>Petey</td><td class="g good">+2.0 <small>(±1.1)</small></td><td class="unclear">+2.2 <small>(±2.7)</small></td><td class="g bad">−3.6 <small>(±3.4)</small></td><td class="unclear">−1.5 <small>(±8.7)</small></td><td class="g unclear">−0.4 <small>(±3.9)</small></td><td class="unclear">+0.3 <small>(±9.6)</small></td></tr>
-<tr><td><i class="c c-diddy"></i>Diddy</td><td class="g unclear">−0.6 <small>(±1.3)</small></td><td>too few</td><td class="g bad">−5.6 <small>(±5.3)</small></td><td>too few</td><td class="g unclear">−2.6 <small>(±3.6)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-mario"></i>Mario</td><td class="g unclear">−0.8 <small>(±0.9)</small></td><td class="unclear">−2.1 <small>(±2.1)</small></td><td class="g bad">−3.6 <small>(±3.1)</small></td><td class="unclear">−3.4 <small>(±6.9)</small></td><td class="g unclear">−3.2 <small>(±3.4)</small></td><td class="unclear">+3.7 <small>(±8.1)</small></td></tr>
-<tr><td><i class="c c-daisy"></i>Daisy</td><td class="g bad">−2.9 <small>(±2.1)</small></td><td>too few</td><td class="g unclear">−2.4 <small>(±5.0)</small></td><td>too few</td><td class="g good">+5.0 <small>(±4.0)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-birdo"></i>Birdo</td><td class="g bad">−2.3 <small>(±1.0)</small></td><td class="unclear">−0.8 <small>(±2.3)</small></td><td class="g unclear">−0.9 <small>(±3.2)</small></td><td class="unclear">−2.9 <small>(±7.0)</small></td><td class="g unclear">+0.5 <small>(±3.3)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td class="g bad">−2.5 <small>(±0.8)</small></td><td class="bad">−3.0 <small>(±1.8)</small></td><td class="g unclear">+1.9 <small>(±2.9)</small></td><td class="unclear">+0.1 <small>(±6.6)</small></td><td class="g unclear">+0.3 <small>(±3.5)</small></td><td class="unclear">−1.8 <small>(±7.9)</small></td></tr>
-<tr><td><i class="c c-dry-bones-g"></i>Dry Bones (Green)</td><td class="g bad">−2.2 <small>(±1.2)</small></td><td class="unclear">−2.1 <small>(±2.5)</small></td><td class="g">too few</td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
-<tr><td><i class="c c-toadsworth"></i>Toadsworth</td><td class="g bad">−2.3 <small>(±0.9)</small></td><td class="unclear">−1.7 <small>(±1.9)</small></td><td class="g unclear">−2.0 <small>(±4.0)</small></td><td class="unclear">−2.1 <small>(±8.8)</small></td><td class="g unclear">+0.3 <small>(±4.0)</small></td><td>too few</td></tr>
-<tr><td><i class="c c-paratroopa-g"></i>Paratroopa (Green)</td><td class="g bad">−3.5 <small>(±2.0)</small></td><td>too few</td><td class="g">too few</td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="g good">+6.0 <small>(±2.1)</small></td><td class="good">+9.4 <small>(±5.2)</small></td><td class="g unclear">+2.8 <small>(±3.4)</small></td><td class="unclear">+0.6 <small>(±6.8)</small></td></tr>
+<tr><td><i class="c c-bro-h"></i>Hammer Bro</td><td class="g good">+4.4 <small>(±1.5)</small></td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-king-boo"></i>King Boo</td><td class="g good">+5.0 <small>(±1.1)</small></td><td class="good">+5.5 <small>(±2.5)</small></td><td class="g unclear">−0.1 <small>(±2.6)</small></td><td class="unclear">+0.8 <small>(±6.0)</small></td></tr>
+<tr><td><i class="c c-bowser"></i>Bowser</td><td class="g good">+3.9 <small>(±1.0)</small></td><td class="good">+3.5 <small>(±2.0)</small></td><td class="g good">+4.0 <small>(±2.5)</small></td><td class="unclear">+5.7 <small>(±5.9)</small></td></tr>
+<tr><td><i class="c c-diddy"></i>Diddy</td><td class="g unclear">−0.6 <small>(±1.3)</small></td><td>too few</td><td class="g bad">−3.8 <small>(±2.8)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-daisy"></i>Daisy</td><td class="g bad">−2.9 <small>(±2.1)</small></td><td>too few</td><td class="g unclear">+2.0 <small>(±2.8)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-mario"></i>Mario</td><td class="g unclear">−0.8 <small>(±0.9)</small></td><td class="unclear">−2.1 <small>(±2.1)</small></td><td class="g bad">−3.4 <small>(±2.2)</small></td><td class="unclear">−0.2 <small>(±5.2)</small></td></tr>
+<tr><td><i class="c c-boo"></i>Boo</td><td class="g bad">−1.8 <small>(±0.9)</small></td><td class="bad">−2.2 <small>(±2.0)</small></td><td class="g good">+3.2 <small>(±2.3)</small></td><td class="good">+6.4 <small>(±5.5)</small></td></tr>
+<tr><td><i class="c c-birdo"></i>Birdo</td><td class="g bad">−2.3 <small>(±1.0)</small></td><td class="unclear">−0.8 <small>(±2.3)</small></td><td class="g unclear">−0.4 <small>(±2.2)</small></td><td class="unclear">−3.4 <small>(±5.1)</small></td></tr>
+<tr><td><i class="c c-magikoopa-b"></i>Magikoopa</td><td class="g bad">−2.5 <small>(±0.8)</small></td><td class="bad">−3.0 <small>(±1.8)</small></td><td class="g unclear">+1.3 <small>(±2.0)</small></td><td class="unclear">−0.7 <small>(±4.7)</small></td></tr>
+<tr><td><i class="c c-toadsworth"></i>Toadsworth</td><td class="g bad">−2.3 <small>(±0.9)</small></td><td class="unclear">−1.7 <small>(±1.9)</small></td><td class="g unclear">−0.9 <small>(±2.6)</small></td><td>too few</td></tr>
+<tr><td><i class="c c-dry-bones-g"></i>Dry Bones (Green)</td><td class="g bad">−2.2 <small>(±1.2)</small></td><td class="unclear">−2.1 <small>(±2.5)</small></td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-paratroopa-g"></i>Paratroopa (Green)</td><td class="g bad">−3.5 <small>(±2.0)</small></td><td>too few</td><td class="g">too few</td><td>too few</td></tr>
+<tr><td><i class="c c-monty"></i>Monty</td><td class="g">too few</td><td>too few</td><td class="g bad">−3.7 <small>(±3.4)</small></td><td>too few</td></tr>
 </tbody>
 </table></div>
-<p><strong>DK Jungle helps the same power hitters as Wario Palace.</strong> Boomerang Bro, King Boo, Hammer Bro and Bowser gain 4 to 6 runs in Superstars Off. Bowser's boost is about the same in the other modes. DK isn't in the table because he gets no clear boost here in any mode, and in Superstars Off he is one of the steadiest hitters across all six.</p>
-<h2>The ones that hold up in every mode</h2>
-<p>These hitters clearly move the same way in Superstars Off and in the other two modes put together, and lean that way in Superstars On and Big Balla separately too.</p>
+<p><strong>DK Jungle helps the same power hitters as Wario Palace.</strong> Boomerang Bro, King Boo, Hammer Bro and Bowser gain 4 to 6 runs in Superstars Off. Bowser is the only one whose boost is also clear in Superstars On and Big Balla, and it's the same size. DK isn't in the table because he gets no clear boost here in either group, and in Superstars Off he is one of the steadiest hitters across all six.</p>
+<h2>The ones that hold up in both</h2>
+<p>These hitters clearly move the same way in Superstars Off and in Superstars On and Big Balla.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Stadium</th>
 <th>Hitter</th>
 <th>Superstars Off</th>
-<th>Superstars On and Big Balla together</th>
+<th>Superstars On + Big Balla</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>Mario Stadium</td><td><i class="c c-diddy"></i>Diddy</td><td class="good">+1.7 <small>(±1.0)</small></td><td class="good">+4.0 <small>(±1.9)</small></td></tr>
-<tr><td>Mario Stadium</td><td><i class="c c-bowser"></i>Bowser</td><td class="good">+2.1 <small>(±0.9)</small></td><td class="good">+2.5 <small>(±2.0)</small></td></tr>
-<tr><td>Bowser Castle</td><td><i class="c c-birdo"></i>Birdo</td><td class="bad">−1.2 <small>(±1.0)</small></td><td class="bad">−2.6 <small>(±2.2)</small></td></tr>
-<tr><td>Bowser Castle</td><td><i class="c c-boo"></i>Boo</td><td class="bad">−2.7 <small>(±0.9)</small></td><td class="bad">−3.1 <small>(±2.3)</small></td></tr>
-<tr><td>Wario Palace</td><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="good">+4.5 <small>(±2.3)</small></td><td class="good">+4.4 <small>(±3.2)</small></td></tr>
-<tr><td>Wario Palace</td><td><i class="c c-king-boo"></i>King Boo</td><td class="good">+3.3 <small>(±1.1)</small></td><td class="good">+3.9 <small>(±2.5)</small></td></tr>
-<tr><td>Wario Palace</td><td><i class="c c-bowser"></i>Bowser</td><td class="good">+4.3 <small>(±1.0)</small></td><td class="good">+2.7 <small>(±2.5)</small></td></tr>
-<tr><td>Peach Garden</td><td><i class="c c-toadette"></i>Toadette</td><td class="good">+3.1 <small>(±1.8)</small></td><td class="good">+5.3 <small>(±2.2)</small></td></tr>
-<tr><td>Peach Garden</td><td><i class="c c-waluigi"></i>Waluigi</td><td class="good">+3.0 <small>(±1.0)</small></td><td class="good">+4.5 <small>(±2.0)</small></td></tr>
-<tr><td>Peach Garden</td><td><i class="c c-diddy"></i>Diddy</td><td class="good">+2.0 <small>(±1.4)</small></td><td class="good">+3.8 <small>(±2.4)</small></td></tr>
-<tr><td>Peach Garden</td><td><i class="c c-yoshi"></i>Yoshi</td><td class="good">+3.4 <small>(±0.9)</small></td><td class="good">+2.4 <small>(±2.1)</small></td></tr>
-<tr><td>Peach Garden</td><td><i class="c c-petey"></i>Petey</td><td class="bad">−7.5 <small>(±1.1)</small></td><td class="bad">−2.6 <small>(±2.4)</small></td></tr>
-<tr><td>Peach Garden</td><td><i class="c c-king-boo"></i>King Boo</td><td class="bad">−5.0 <small>(±1.1)</small></td><td class="bad">−4.4 <small>(±2.4)</small></td></tr>
-<tr><td>Peach Garden</td><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="bad">−5.1 <small>(±1.9)</small></td><td class="bad">−5.5 <small>(±3.3)</small></td></tr>
-<tr><td>Peach Garden</td><td><i class="c c-bowser"></i>Bowser</td><td class="bad">−15.2 <small>(±1.1)</small></td><td class="bad">−10.1 <small>(±2.3)</small></td></tr>
-<tr><td>DK Jungle</td><td><i class="c c-bowser"></i>Bowser</td><td class="good">+3.9 <small>(±1.0)</small></td><td class="good">+4.1 <small>(±2.6)</small></td></tr>
+<tr><td>Mario Stadium</td><td><i class="c c-diddy"></i>Diddy</td><td class="good">+1.7 <small>(±1.0)</small></td><td class="good">+4.3 <small>(±1.9)</small></td></tr>
+<tr><td>Mario Stadium</td><td><i class="c c-bowser"></i>Bowser</td><td class="good">+2.1 <small>(±0.9)</small></td><td class="good">+2.4 <small>(±2.0)</small></td></tr>
+<tr><td>Bowser Castle</td><td><i class="c c-birdo"></i>Birdo</td><td class="bad">−1.2 <small>(±1.0)</small></td><td class="bad">−2.8 <small>(±2.2)</small></td></tr>
+<tr><td>Bowser Castle</td><td><i class="c c-boo"></i>Boo</td><td class="bad">−2.7 <small>(±0.9)</small></td><td class="bad">−3.0 <small>(±2.3)</small></td></tr>
+<tr><td>Bowser Castle</td><td><i class="c c-dixie"></i>Dixie</td><td class="bad">−1.5 <small>(±1.3)</small></td><td class="bad">−3.7 <small>(±3.5)</small></td></tr>
+<tr><td>Wario Palace</td><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="good">+4.5 <small>(±2.3)</small></td><td class="good">+4.6 <small>(±3.1)</small></td></tr>
+<tr><td>Wario Palace</td><td><i class="c c-king-boo"></i>King Boo</td><td class="good">+3.3 <small>(±1.1)</small></td><td class="good">+4.1 <small>(±2.4)</small></td></tr>
+<tr><td>Wario Palace</td><td><i class="c c-bowser"></i>Bowser</td><td class="good">+4.3 <small>(±1.0)</small></td><td class="good">+2.6 <small>(±2.4)</small></td></tr>
+<tr><td>Peach Garden</td><td><i class="c c-toadette"></i>Toadette</td><td class="good">+3.1 <small>(±1.8)</small></td><td class="good">+5.2 <small>(±2.3)</small></td></tr>
+<tr><td>Peach Garden</td><td><i class="c c-dixie"></i>Dixie</td><td class="good">+2.4 <small>(±1.5)</small></td><td class="good">+5.0 <small>(±3.6)</small></td></tr>
+<tr><td>Peach Garden</td><td><i class="c c-waluigi"></i>Waluigi</td><td class="good">+3.0 <small>(±1.0)</small></td><td class="good">+4.4 <small>(±2.2)</small></td></tr>
+<tr><td>Peach Garden</td><td><i class="c c-diddy"></i>Diddy</td><td class="good">+2.0 <small>(±1.4)</small></td><td class="good">+3.7 <small>(±2.7)</small></td></tr>
+<tr><td>Peach Garden</td><td><i class="c c-noki-g"></i>Noki (Green)</td><td class="good">+2.7 <small>(±1.1)</small></td><td class="good">+3.4 <small>(±3.0)</small></td></tr>
+<tr><td>Peach Garden</td><td><i class="c c-yoshi"></i>Yoshi</td><td class="good">+3.4 <small>(±0.9)</small></td><td class="good">+2.4 <small>(±2.2)</small></td></tr>
+<tr><td>Peach Garden</td><td><i class="c c-king-boo"></i>King Boo</td><td class="bad">−5.0 <small>(±1.1)</small></td><td class="bad">−4.1 <small>(±2.8)</small></td></tr>
+<tr><td>Peach Garden</td><td><i class="c c-bro-b"></i>Boomerang Bro</td><td class="bad">−5.1 <small>(±1.9)</small></td><td class="bad">−5.6 <small>(±3.7)</small></td></tr>
+<tr><td>Peach Garden</td><td><i class="c c-bowser"></i>Bowser</td><td class="bad">−15.2 <small>(±1.1)</small></td><td class="bad">−9.4 <small>(±2.8)</small></td></tr>
+<tr><td>DK Jungle</td><td><i class="c c-bowser"></i>Bowser</td><td class="good">+3.9 <small>(±1.0)</small></td><td class="good">+4.0 <small>(±2.5)</small></td></tr>
 </tbody>
 </table></div>
 <h2>Power hitters by stadium</h2>
@@ -651,7 +614,7 @@ h3:has(+ .type), h2 { clear: both; }
 </table></div>
 <p><strong>Bowser and Petey hit home runs at about the same rate everywhere except Peach Garden.</strong> King Boo and Hammer Bro depend more on the stadium. King Boo homers on 12% to 13% of his plate appearances at Wario Palace and DK Jungle, and on 7% to 8% at Mario Stadium, Yoshi Park and Bowser Castle.</p>
 <h2>Every hitter in Superstars Off</h2>
-<p>The first number is how good the hitter is on average, in runs per 100 plate appearances above the average hitter. The rest are the boosts and nerfs. This table is for all players. We left out the same lists for Superstars On and Big Balla, because most of those numbers are too loose to lean on. The hitters who clearly move in those modes are in the stadium tables above.</p>
+<p>The first number is how good the hitter is on average, in runs per 100 plate appearances above the average hitter. The rest are the boosts and nerfs. This table is for all players. We left out the same list for Superstars On and Big Balla, because most of those numbers are too loose to lean on. The hitters who clearly move there are in the stadium tables above.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -700,20 +663,20 @@ h3:has(+ .type), h2 { clear: both; }
 <li><strong>Superstars Off is solid.</strong> When we split the games into two random halves, the boosts in one half matched the other closely (correlation .89).</li>
 <li><strong>The fences explain most of it.</strong> Running every hitter's balls through each stadium, without looking at how that hitter did there, gives nearly the same boosts in Superstars Off (correlation .87).</li>
 <li><strong>Skill level doesn't change the picture.</strong> In Superstars Off, boosts in top matchups line up with those for all players (correlation .91), and so do the ones where neither player is a top player (.93).</li>
-<li><strong>Superstars On and Big Balla are much looser.</strong> The two halves only match a little (.28 and .27), and with this many cells about 1 in 20 would look clear by luck. A number that shows up in one of those modes and nowhere else could easily be noise.</li>
+<li><strong>Superstars On and Big Balla are looser, even combined.</strong> The two random halves match only partly (correlation .41), and with this many cells about 1 in 20 would look clear by luck. A number that shows up there but not in Superstars Off could easily be noise.</li>
 </ul>
 <h2>Limits</h2>
 <ul>
-<li>This is hitting only. We checked pitching and fielding too. Pitchers showed no stadium boost we could trust in any mode. Fielders barely moved: at most about 0.2 outs per 9 in Superstars Off, and nothing reliable in the other modes.</li>
+<li>This is hitting only.</li>
 <li>Stadiums are mostly random in Superstars Off, though in many seasons Yoshi Park could be vetoed. In the other modes players often pick, so people who like a stadium play there more. We adjust for how good the players are, but not for how well they know a stadium.</li>
 <li>Boosts compare a hitter with the average hitter in the same stadium. When the power hitters drop at Peach Garden, everyone else goes up a little without hitting any better.</li>
 <li>Descriptions of what each hazard does come from the <a href="https://www.mariowiki.com/MSB">Super Mario Wiki</a>. How much they change the results is measured from the games.</li>
 </ul>
 <h2>Biggest takeaways</h2>
 <ul>
-<li><strong>Power hitters lose value at Peach Garden.</strong> Bowser loses 15 runs per 100 plate appearances in Superstars Off, 7 in Superstars On and 13 in Big Balla. Petey, King Boo and the Bros lose there too.</li>
-<li><strong>Waluigi, Toadette, Yoshi and Diddy gain at Peach Garden in all three modes.</strong></li>
-<li><strong>Wario Palace and DK Jungle are the power stadiums.</strong> Their short corners boost King Boo and Boomerang Bro by 3 to 6 runs in Superstars Off, and Bowser gains at both in every mode.</li>
+<li><strong>Power hitters lose value at Peach Garden.</strong> Bowser loses 15 runs per 100 plate appearances in Superstars Off and 9 in Superstars On and Big Balla. King Boo and Boomerang Bro lose there in both too.</li>
+<li><strong>Waluigi, Toadette, Yoshi, Diddy, Dixie and Green Noki gain at Peach Garden in both groups.</strong></li>
+<li><strong>Wario Palace and DK Jungle are the power stadiums.</strong> Their short corners boost King Boo and Boomerang Bro by 3 to 6 runs in Superstars Off, and Bowser gains at both in all the modes.</li>
 <li><strong>Bowser Castle is two different stadiums.</strong> With hazards off it's Bowser's best one, at +6.8. With hazards on, about two thirds of the home runs are gone and so is his boost.</li>
 <li><strong>DK is about the same hitter everywhere.</strong> In Superstars Off he never moves more than 2 runs from his average.</li>
 </ul>
